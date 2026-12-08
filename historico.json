@@ -43,5 +43,80 @@
     "decisao": "rejeitada",
     "data": "2026-12-08",
     "motivo": "Duplica Hallmark e Taste Skill (UI sem cara de IA), tem marketing difícil de verificar, cópias repetidas da mesma skill e achados médios (chave Azure em lockfile, MCP pago) sem explicação."
+  },
+  "expo/skills": {
+    "decisao": "aprovada",
+    "data": "2026-12-08",
+    "motivo": "Skills do time da Expo com fluxos e comandos verificáveis para apps React Native, sem sobreposição no README."
+  },
+  "cloudflare/skills": {
+    "decisao": "aprovada",
+    "data": "2026-12-08",
+    "motivo": "Pacote oficial da Cloudflare com instruções verificáveis (dry-run, escolha entre cf e Wrangler, service token) e instalação clara."
+  },
+  "supabase/agent-skills": {
+    "decisao": "aprovada",
+    "data": "2026-12-08",
+    "motivo": "Regras de segurança e RLS específicas do Supabase, verificáveis, com instalação documentada e sem equivalente no README."
+  },
+  "flutter/agent-plugins": {
+    "decisao": "rejeitada",
+    "data": "2026-12-08",
+    "motivo": "Skills de boa qualidade, mas o repositório não traz comando de instalação (só remete à documentação externa) e as skills foram geradas por modelo."
+  },
+  "github/awesome-copilot": {
+    "decisao": "rejeitada",
+    "data": "2026-12-08",
+    "motivo": "Coletânea enorme e heterogênea de contribuições da comunidade, com muitos achados médios e várias skills genéricas ou de prompt longo."
+  },
+  "google-labs-code/stitch-skills": {
+    "decisao": "rejeitada",
+    "data": "2026-12-08",
+    "motivo": "Skills específicas, mas dependem do serviço Stitch com chave de API, e a design-md se sobrepõe ao Awesome DESIGN.md já no README."
+  },
+  "samber/cc-skills-golang": {
+    "decisao": "rejeitada",
+    "data": "2026-12-08",
+    "motivo": "Conteúdo técnico forte, mas há achados médios sem explicação segura (instrução de execução sem perguntar no CLAUDE.md e em referência de skill) e o README faz propaganda ('No AI slop here')."
+  },
+  "tt-a1i/archify": {
+    "decisao": "rejeitada",
+    "data": "2026-12-08",
+    "motivo": "README cheio de marketing (selos, patrocinadores, números de instalações) e muitos achados médios; a instalação delega ao próprio agente ler um arquivo remoto."
+  },
+  "juliusbrussee/caveman": {
+    "decisao": "bloqueada",
+    "data": "2026-12-08",
+    "motivo": "baixa e executa script direto"
+  },
+  "usestrix/strix": {
+    "decisao": "bloqueada",
+    "data": "2026-12-08",
+    "motivo": "lê credenciais ou carteiras"
+  },
+  "googlechrome/modern-web-guidance": {
+    "decisao": "radar",
+    "data": "2026-12-08",
+    "motivo": "listado em Para você olhar"
+  },
+  "confident-ai/deepeval": {
+    "decisao": "radar",
+    "data": "2026-12-08",
+    "motivo": "listado em Para você olhar"
+  },
+  "huggingface/skills": {
+    "decisao": "radar",
+    "data": "2026-12-08",
+    "motivo": "listado em Para você olhar"
+  },
+  "wonderwhy-er/desktopcommandermcp": {
+    "decisao": "radar",
+    "data": "2026-12-08",
+    "motivo": "listado em Para você olhar"
+  },
+  "eigenwise/atomic-agents": {
+    "decisao": "radar",
+    "data": "2026-12-08",
+    "motivo": "listado em Para você olhar"
   }
 }
