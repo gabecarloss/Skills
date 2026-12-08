@@ -29,6 +29,7 @@ Uma **skill** é um pacote de instruções, às vezes com scripts, que ensina o 
 3. [📋 Visão geral](#visão-geral)
 4. [📥 Como instalar](#como-instalar)
 5. Detalhes por categoria
+   - [🆕 Em avaliação](#em-avaliação)
    - [🔒 Segurança](#segurança)
    - [🎨 Frontend](#frontend)
    - [🗄️ Backend](#backend)
@@ -219,6 +220,55 @@ Cada card traz o comando certo para aquela skill. Os comandos seguem três forma
 
 > [!WARNING]
 > Uma skill pode rodar comandos no seu computador. Instale só pelo repositório indicado no card e leia os avisos antes.
+
+[↑ Índice](#índice)
+
+---
+
+## Em avaliação
+
+> [!NOTE]
+> Sugestões do robô semanal que ainda não testei. Teste antes de usar.
+
+### Go Skills (samber)
+🧪 **Pouco avaliada** · 💰 Grátis · 🧩 Claude Code, Codex, Gemini CLI, Copilot, Cursor, OpenCode e Antigravity
+
+> Cerca de 48 skills para projetos Go: estilo, erros, testes, banco, segurança, CI e bibliotecas populares.
+
+**O que faz:** dá ao agente regras diretas para escrever Go de produção. Por exemplo, consultas SQL sempre parametrizadas, `context` em toda chamada ao banco, `-race` obrigatório no CI e `SilenceUsage` nos comandos Cobra. Tem skills para `database/sql`, `sqlx` e `pgx`, para Cobra e Viper, gRPC, GitHub Actions, GoReleaser, observabilidade e várias bibliotecas. O repositório traz avaliações das skills.
+
+**Quando usar:** ao escrever, revisar ou depurar código Go, ao montar a CI de um projeto Go ou ao criar um CLI com Cobra.
+
+> [!NOTE]
+> As skills se referenciam entre si, então o README recomenda instalar todas as de uso geral juntas. A skill de CI usa `goreleaser` e `gh`. O README diz que o repositório foi iniciado com Claude Code e depois revisado por uma pessoa.
+
+**Instalar:**
+```bash
+npx skills add https://github.com/samber/cc-skills-golang --all
+```
+Para uma skill só:
+```bash
+npx skills add https://github.com/samber/cc-skills-golang --skill golang-performance
+```
+🔗 [samber/cc-skills-golang](https://github.com/samber/cc-skills-golang) · MIT
+
+### Firebase Agent Skills
+🧪 **Pouco avaliada** · 💰 Grátis · 🧩 Claude Code, Codex, Gemini CLI, Kimi, Cursor e outros
+
+> Skills para o agente trabalhar com Firebase: banco, regras de segurança, autenticação, hosting e IA.
+
+**O que faz:** cobre Firestore (detecta a edição Standard ou Enterprise antes de escrever código), Auth, Hosting, Crashlytics, Remote Config e Firebase AI Logic. Inclui uma skill que audita regras de segurança do Firestore à procura de brechas, como a diferença entre `create` e `update`, e outra que migra uma Firebase Extension para Cloud Functions. Os comandos rodam via `npx -y firebase-tools@latest`, e o agente consulta a documentação para achar os nomes de modelos Gemini atuais.
+
+**Quando usar:** ao adicionar Firestore a um app, ao escrever ou revisar `firestore.rules`, ao ligar Gemini a um app mobile ou web, ou ao trocar uma Extension por Functions.
+
+> [!NOTE]
+> Precisa de Node.js 20 ou mais novo. As regras de segurança que a skill gera são tratadas como protótipo, e a própria skill manda o agente avisar que você deve revisá-las.
+
+**Instalar:**
+```bash
+npx skills add firebase/skills
+```
+🔗 [firebase/agent-skills](https://github.com/firebase/agent-skills) · Apache-2.0
 
 [↑ Índice](#índice)
 
