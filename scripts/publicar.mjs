@@ -21,6 +21,7 @@ const TOKEN = /sk-ant-[\w-]{10,}|\bgh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}
 
 const aprovadas = [];
 const rejeitadas = [];
+const cardsInvalidos = []; // aprovadas cujo card falhou só no formato: não entram no histórico
 const falhas = [];
 
 if (cand.candidatos.length && (!res || res.is_error || !res.structured_output)) {
@@ -49,7 +50,7 @@ for (const a of res?.structured_output?.candidatos ?? []) {
     continue;
   }
   const erro = validarCard(a.card, c.repo) ?? (TOKEN.test(JSON.stringify(a)) ? 'contém algo parecido com um token' : null);
-  if (erro) { rejeitadas.push({ ...base, motivo: `card recusado pela validação: ${erro}` }); continue; }
+  if (erro) { cardsInvalidos.push({ ...base, erro }); continue; }
   aprovadas.push({ ...base, card: a.card.trim() });
 }
 
@@ -112,6 +113,10 @@ aprovadas.forEach(a => L.push(`- **[${a.repo}](https://github.com/${a.repo})** (
   (a.concorrente ? ` Concorre com: ${a.concorrente}.` : '') + (a.achados_medios ? ` Achados médios: ${a.achados_medios}` : '')));
 if (!aprovadas.length) L.push('- nenhuma');
 if (excedentes.length) L.push('', `Passaram no corte, mas ficaram para a próxima semana (limite de ${MAX_APROVADAS}): ${excedentes.map(e => e.repo).join(', ')}`);
+if (cardsInvalidos.length) {
+  L.push('', `### ⚠️ Aprovadas, mas com card fora do formato (${cardsInvalidos.length})`, 'Voltam a ser avaliadas na próxima semana.');
+  cardsInvalidos.forEach(c => L.push(`- ${c.repo} (${c.soma}/10): ${c.erro}`));
+}
 L.push('', `### ❌ Rejeitadas na avaliação (${rejeitadas.length})`);
 rejeitadas.forEach(r => L.push(`- ${r.repo} (${r.soma}/10): ${r.motivo}`));
 L.push('', `### ⛔ Bloqueadas pela varredura (${cand.bloqueados.length})`);

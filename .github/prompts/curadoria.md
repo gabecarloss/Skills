@@ -33,7 +33,7 @@ Escreva em português, no mesmo formato dos exemplos, começando por `### Nome`:
 - avisos em `> [!NOTE]` ou `> [!WARNING]` quando houver algo a saber (custo pago, hooks, achados médios, dependências, repositório novo);
 - `**Instalar:**` com o comando tirado do README do próprio repositório, num bloco de código;
 - última linha `🔗 [dono/repo](https://github.com/dono/repo)` seguida de ` · <licença>` quando houver licença.
-Não invente números, comandos nem compatibilidades que não estejam no dossiê. Não use links além do repositório do candidato.
+Não invente números, comandos nem compatibilidades que não estejam no dossiê. O card só pode ter URLs (`http...`) que apontem para o repositório do candidato ou para skills.sh, inclusive dentro de avisos e de crase. Cite qualquer outro serviço pelo nome, sem endereço: escreva "o servidor MCP oficial da Cloudflare", não `https://mcp.cloudflare.com/mcp`. Um card com outra URL é descartado.
 
 Antes de responder, use a skill `humanizer` na prosa de cada card (frase de resumo, O que faz, Quando usar, avisos). Não mude comandos, links, números, nomes nem a linha do selo.
 
