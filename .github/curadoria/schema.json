@@ -1,0 +1,38 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["candidatos"],
+  "properties": {
+    "candidatos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["repo", "decisao", "motivo", "concorrente", "criterios", "achados_medios", "card"],
+        "properties": {
+          "repo": { "type": "string", "description": "dono/repo exatamente como no título do dossiê" },
+          "decisao": { "type": "string", "enum": ["aprovada", "rejeitada"] },
+          "motivo": { "type": "string" },
+          "concorrente": { "type": "string" },
+          "criterios": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["criterio", "nota", "trecho"],
+              "properties": {
+                "criterio": { "type": "string", "enum": ["problema_concreto", "instrucoes_especificas", "instalacao_documentada", "nao_duplica", "sem_slop"] },
+                "nota": { "type": "integer", "minimum": 0, "maximum": 2 },
+                "trecho": { "type": "string" }
+              }
+            }
+          },
+          "achados_medios": { "type": "string" },
+          "card": { "type": "string" }
+        }
+      }
+    }
+  }
+}

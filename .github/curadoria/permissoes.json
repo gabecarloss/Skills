@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "defaultMode": "dontAsk",
+    "allow": [
+      "Read(./.curadoria/**)",
+      "Skill(humanizer)"
+    ],
+    "deny": [
+      "Read(./.git/**)",
+      "Read(./.github/**)",
+      "Read(./node_modules/**)",
+      "Read(//proc/**)",
+      "Read(//sys/**)",
+      "Read(//etc/**)",
+      "Read(//tmp/**)",
+      "Read(//run/**)",
+      "Read(//var/**)",
+      "Read(~/.claude/**)",
+      "Read(~/.ssh/**)",
+      "Read(~/.config/**)",
+      "Edit",
+      "Write",
+      "Bash",
+      "WebFetch",
+      "WebSearch"
+    ]
+  }
+}

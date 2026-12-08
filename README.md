@@ -2,6 +2,15 @@
 
 Coleção pessoal de skills para agentes de código (Claude Code, Codex, Cursor etc.) que testei e achei úteis.
 
+Uma **skill** é um pacote de instruções, às vezes com scripts, que ensina o agente a fazer uma tarefa específica, como revisar uma interface ou editar um vídeo. O agente usa a skill quando o seu pedido combina com ela, ou quando você a chama pelo nome.
+
+### Como usar esta lista
+
+1. **Ache a skill.** Se você sabe o que quer fazer, comece por [Quero... → use](#quero--use). Para ver tudo por área, use a [Visão geral](#visão-geral).
+2. **Leia o card.** O selo diz quanto confiar, o 💰 diz se há custo e os blocos de aviso dizem o que pode dar errado.
+3. **Instale com o comando do card.** É a primeira vez? Veja [Como instalar](#como-instalar).
+4. **Evite instalar duas skills que fazem a mesma coisa.** Confira [Escolha uma](#escolha-uma-não-instale-juntas).
+
 | Selo | Significado |
 |:---:|---|
 | ⭐ | **Recomendada**: boa adoção e avaliação independente |
@@ -18,7 +27,8 @@ Coleção pessoal de skills para agentes de código (Claude Code, Codex, Cursor 
 1. [🧭 Por onde começar](#por-onde-começar)
 2. [⚖️ Escolha uma (não instale juntas)](#escolha-uma-não-instale-juntas)
 3. [📋 Visão geral](#visão-geral)
-4. Detalhes por categoria
+4. [📥 Como instalar](#como-instalar)
+5. Detalhes por categoria
    - [🔒 Segurança](#segurança)
    - [🎨 Frontend](#frontend)
    - [🗄️ Backend](#backend)
@@ -31,6 +41,7 @@ Coleção pessoal de skills para agentes de código (Claude Code, Codex, Cursor 
    - [📝 Produtividade](#produtividade)
    - [📣 Marketing](#marketing)
    - [📦 Kits completos](#kits-completos)
+6. [🤖 Como esta lista é mantida](#como-esta-lista-é-mantida)
 
 ---
 
@@ -182,6 +193,34 @@ Algumas skills resolvem o mesmo problema. Usar duas ao mesmo tempo duplica instr
 | Skill | Para quê | Custo | |
 |---|---|---|:---:|
 | [ECC](#ecc-everything-claude-code) | Sistema completo de agentes | Grátis | ✅ |
+
+---
+
+## Como instalar
+
+Cada card traz o comando certo para aquela skill. Os comandos seguem três formatos:
+
+| Formato | Onde funciona | Exemplo |
+|---|---|---|
+| `npx skills add` | Claude Code, Codex, Cursor e dezenas de outros agentes. Precisa do Node.js. | `npx skills add pbakaus/impeccable` |
+| `/plugin` | Só no Claude Code. Pode trazer, além das skills, comandos e hooks. | `/plugin install superpowers@claude-plugins-official` |
+| `git clone` | Qualquer agente que leia uma pasta de skills. Você copia a pasta à mão, como o card explica. | veja o card |
+
+- **Só neste projeto ou em todos:** o `npx skills add` instala no projeto atual. Com `-g` (ou `--global`), a skill vale para todos os projetos.
+- **Uma skill de um pacote grande:** adicione `--skill <nome>`, como em `npx skills add mattpocock/skills --skill=grill-me`. Sem isso, o instalador pergunta quais você quer.
+- **Usar:** peça a tarefa normalmente ou chame a skill pelo nome, com `/nome-da-skill`. Se o agente não a encontrar, abra uma sessão nova.
+
+**Listar, atualizar e remover:**
+| | Instalada com `npx skills` | Instalada como plugin do Claude Code |
+|---|---|---|
+| Listar | `npx skills list` | `claude plugin list` |
+| Atualizar | `npx skills update` | `claude plugin update <plugin>` |
+| Remover | `npx skills remove <skill>` | `claude plugin uninstall <plugin>` |
+
+> [!WARNING]
+> Uma skill pode rodar comandos no seu computador. Instale só pelo repositório indicado no card e leia os avisos antes.
+
+[↑ Índice](#índice)
 
 ---
 
@@ -1372,5 +1411,17 @@ npx skills add https://github.com/coreyhaines31/marketingskills --skill marketin
 /plugin install ecc@ecc
 ```
 🔗 [affaan-m/ECC](https://github.com/affaan-m/ECC) · MIT
+
+[↑ Índice](#índice)
+
+---
+
+## Como esta lista é mantida
+
+Toda semana, um robô procura skills novas no [skills.sh](https://skills.sh) e no GitHub. Ele descarta repositórios com poucas estrelas, criados há pouco tempo, parados há meses ou que parecem cópia de outro mais conhecido. Em seguida, procura sinais de malware no código e pede ao Claude uma avaliação com critérios fixos: se a skill resolve um problema concreto, se as instruções são específicas, se a instalação está documentada e se ela não repete uma skill que já está aqui. O robô só lê os repositórios e nunca instala nem executa nada do que encontra.
+
+As skills que passam chegam como sugestão num Pull Request, na seção **Em avaliação**, com selo 🧪. Elas só entram na lista depois que eu reviso.
+
+O código do robô está em [`scripts/`](scripts/) e em [`.github/workflows/skills-da-semana.yml`](.github/workflows/skills-da-semana.yml).
 
 [↑ Índice](#índice)

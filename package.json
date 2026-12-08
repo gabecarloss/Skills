@@ -1,0 +1,14 @@
+{
+  "name": "skills-curadoria",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "descobrir": "node scripts/descobrir.mjs",
+    "publicar": "node scripts/publicar.mjs",
+    "local": "node scripts/descobrir.mjs && bash scripts/avaliar.sh && node scripts/publicar.mjs --local"
+  },
+  "devDependencies": {
+    "ecc-agentshield": "1.6.0"
+  }
+}
