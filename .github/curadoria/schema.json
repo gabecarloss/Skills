@@ -1,19 +1,45 @@
 {
   "type": "object",
   "additionalProperties": false,
-  "required": ["candidatos"],
+  "required": [
+    "candidatos"
+  ],
   "properties": {
     "candidatos": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["repo", "decisao", "motivo", "concorrente", "criterios", "achados_medios", "card"],
+        "required": [
+          "repo",
+          "decisao",
+          "motivo",
+          "concorrente",
+          "criterios",
+          "achados_medios",
+          "card",
+          "categoria",
+          "para_que",
+          "custo"
+        ],
         "properties": {
-          "repo": { "type": "string", "description": "dono/repo exatamente como no título do dossiê" },
-          "decisao": { "type": "string", "enum": ["aprovada", "rejeitada"] },
-          "motivo": { "type": "string" },
-          "concorrente": { "type": "string" },
+          "repo": {
+            "type": "string",
+            "description": "dono/repo exatamente como no título do dossiê"
+          },
+          "decisao": {
+            "type": "string",
+            "enum": [
+              "aprovada",
+              "rejeitada"
+            ]
+          },
+          "motivo": {
+            "type": "string"
+          },
+          "concorrente": {
+            "type": "string"
+          },
           "criterios": {
             "type": "array",
             "minItems": 5,
@@ -21,16 +47,51 @@
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["criterio", "nota", "trecho"],
+              "required": [
+                "criterio",
+                "nota",
+                "trecho"
+              ],
               "properties": {
-                "criterio": { "type": "string", "enum": ["problema_concreto", "instrucoes_especificas", "instalacao_documentada", "nao_duplica", "sem_slop"] },
-                "nota": { "type": "integer", "minimum": 0, "maximum": 2 },
-                "trecho": { "type": "string" }
+                "criterio": {
+                  "type": "string",
+                  "enum": [
+                    "problema_concreto",
+                    "instrucoes_especificas",
+                    "instalacao_documentada",
+                    "nao_duplica",
+                    "sem_slop"
+                  ]
+                },
+                "nota": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2
+                },
+                "trecho": {
+                  "type": "string"
+                }
               }
             }
           },
-          "achados_medios": { "type": "string" },
-          "card": { "type": "string" }
+          "achados_medios": {
+            "type": "string"
+          },
+          "card": {
+            "type": "string"
+          },
+          "categoria": {
+            "type": "string",
+            "description": "Nome exato de uma das categorias listadas em resumo-readme.md (só aprovadas; vazio nas rejeitadas)"
+          },
+          "para_que": {
+            "type": "string",
+            "description": "Frase curta para a coluna 'Para quê' da Visão geral (só aprovadas)"
+          },
+          "custo": {
+            "type": "string",
+            "description": "Texto curto para a coluna 'Custo', ex.: 'Grátis' ou 'Grátis*' (só aprovadas)"
+          }
         }
       }
     }

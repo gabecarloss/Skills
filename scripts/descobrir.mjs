@@ -7,7 +7,9 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 
 // ---------- Ajuste aqui ----------
-const MIN_STARS = 100;
+const MIN_STARS = 1000;         // e também...
+const MIN_INSTALLS = 10_000;    // ...instalações no skills.sh (as duas são exigidas)
+const MIN_INSTALLS_OFICIAL = 1000; // orgs confiáveis: dispensadas das estrelas e da idade
 const MIN_AGE_DAYS = 21;
 const MAX_IDLE_DAYS = 180;
 const MAX_CANDIDATES = 10;
@@ -70,16 +72,17 @@ const pularPorHistorico = repo => {
 };
 
 // ---------- 2. Fontes ----------
-const found = new Map(); // repo -> { installs, skills:Set, fontes:Set }
+const found = new Map(); // repo -> { skills: Map(nome -> instalações), fontes:Set }
 const add = (repo, fonte, skill, installs = 0) => {
   repo = repo.toLowerCase();
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return;
-  const e = found.get(repo) ?? { installs: 0, skills: new Set(), fontes: new Set() };
-  if (skill) e.skills.add(skill.toLowerCase());
-  e.installs += installs || 0;
+  const e = found.get(repo) ?? { skills: new Map(), fontes: new Set() };
+  if (skill) e.skills.set(skill.toLowerCase(), Math.max(e.skills.get(skill.toLowerCase()) ?? 0, installs || 0));
   e.fontes.add(fonte);
   found.set(repo, e);
 };
+// Instalações do repo = soma das skills distintas (a mesma skill aparece em vários termos)
+const instalacoes = e => [...e.skills.values()].reduce((x, y) => x + y, 0);
 const erros = [];
 
 for (const t of TERMS) {
@@ -164,13 +167,15 @@ for (const [full, e] of found) {
   if (m.isFork) motivos.push('fork');
   if (m.isArchived) motivos.push('arquivado');
   if (!oficial && m.stargazerCount < MIN_STARS) motivos.push(`< ${MIN_STARS} estrelas`);
+  if (instalacoes(e) < (oficial ? MIN_INSTALLS_OFICIAL : MIN_INSTALLS))
+    motivos.push(`< ${(oficial ? MIN_INSTALLS_OFICIAL : MIN_INSTALLS).toLocaleString('pt-BR')} instalações no skills.sh`);
   if (!oficial && age < MIN_AGE_DAYS) motivos.push(`< ${MIN_AGE_DAYS} dias de vida`);
   if (idle > MAX_IDLE_DAYS) motivos.push(`parado há > ${MAX_IDLE_DAYS} dias`);
   if (motivos.length) { filtrados.push({ repo: m.nameWithOwner, motivos }); continue; }
 
   candidatos.push({
     repo: m.nameWithOwner, url: m.url, descricao: m.description ?? '',
-    estrelas: m.stargazerCount, instalacoes: e.installs, skills: [...e.skills],
+    estrelas: m.stargazerCount, instalacoes: instalacoes(e), skills: [...e.skills.keys()],
     criado: m.createdAt.slice(0, 10), ultimo_push: m.pushedAt.slice(0, 10),
     licenca: m.licenseInfo?.spdxId ?? 'sem licença', oficial, fontes: [...e.fontes],
   });
@@ -219,7 +224,8 @@ function resumoReadme(md) {
   const linhas = md.slice(ini, fim).split('\n')
     .filter(l => /^\| \[/.test(l) || l.startsWith('####'))
     .map(l => l.replace(/\]\(#[^)]*\)/g, ']'));
-  return '# Skills que já estão no README\n\n' + linhas.join('\n') + '\n';
+  const cats = [...md.matchAll(/^   - \[\S+ ([^\]]+)\]\(#[^)]+\)$/gm)].map(m => m[1]);
+  return '# Skills que já estão no README\n\n' + linhas.join('\n') + '\n\n## Categorias disponíveis\n' + cats.map(c => `- ${c}`).join('\n') + '\n';
 }
 
 // Um card do README, do "### Título" até o próximo card ou o link do Índice

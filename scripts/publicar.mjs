@@ -3,8 +3,8 @@
 // Uso: node scripts/publicar.mjs [--local]   (--local grava .curadoria/README.md e não mexe no README)
 import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
 
-const MAX_APROVADAS = 5;
-const NOTA_MINIMA = 8;
+const MAX_APROVADAS = 3;
+const NOTA_MINIMA = 10; // só entra com nota máxima nos 5 critérios
 const OUT = '.curadoria';
 const LOCAL = process.argv.includes('--local');
 const hoje = new Date().toISOString().slice(0, 10);
@@ -17,6 +17,12 @@ const historico = ler(`${OUT}/historico.json`, {});
 const resumoReadme = existsSync(`${OUT}/resumo-readme.md`) ? readFileSync(`${OUT}/resumo-readme.md`, 'utf8') : '';
 
 const norm = s => s.replace(/\s+/g, ' ').trim();
+let readme = readFileSync('README.md', 'utf8');
+
+// Categorias = itens de "Detalhes por categoria" no Índice, ex.: "   - [🎨 Frontend](#frontend)"
+const categorias = new Map([...readme.matchAll(/^   - \[(\S+) ([^\]]+)\]\(#[^)]+\)$/gm)].map(m => [m[2], m[1]]));
+// Âncora do GitHub para um título
+const ancora = t => t.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
 const TOKEN = /sk-ant-[\w-]{10,}|\bgh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|[A-Za-z0-9+/]{80,}={0,2}/;
 
 const aprovadas = [];
@@ -49,13 +55,23 @@ for (const a of res?.structured_output?.candidatos ?? []) {
     rejeitadas.push({ ...base, motivo: `não passou no corte (${soma}/10${notas.includes(0) ? ', com nota zero' : ''})${avisos.length ? ': ' + avisos.join('; ') : ''}. ${a.motivo}` });
     continue;
   }
-  const erro = validarCard(a.card, c.repo) ?? (TOKEN.test(JSON.stringify(a)) ? 'contém algo parecido com um token' : null);
+  const erro = validarCard(a.card, c.repo) ?? validarExtras(a) ?? (TOKEN.test(JSON.stringify(a)) ? 'contém algo parecido com um token' : null);
   if (erro) { cardsInvalidos.push({ ...base, erro }); continue; }
-  aprovadas.push({ ...base, card: a.card.trim() });
+  const nome = a.card.trim().split('\n')[0].slice(4).trim();
+  aprovadas.push({ ...base, card: a.card.trim(), nome, categoria: a.categoria, para_que: a.para_que.trim(), custo: a.custo.trim() });
 }
 
 aprovadas.sort((x, y) => y.soma - x.soma || y.estrelas - x.estrelas);
 const excedentes = aprovadas.splice(MAX_APROVADAS);
+
+function validarExtras(a) {
+  if (!categorias.has(a.categoria)) return `categoria desconhecida: ${a.categoria}`;
+  for (const [campo, v] of [['para_que', a.para_que], ['custo', a.custo]])
+    if (!v?.trim() || v.length > 90 || /[|\n]|https?:/.test(v)) return `"${campo}" vazio, longo ou com caracteres proibidos`;
+  const nome = a.card.trim().split('\n')[0].slice(4).trim();
+  if (readme.includes(`\n### ${nome}\n`)) return `já existe um card chamado "${nome}"`;
+  return null;
+}
 
 function validarCard(card, repo) {
   if (!card || card.length > 6000) return 'vazio ou longo demais';
@@ -77,39 +93,45 @@ function validarCard(card, repo) {
   return null;
 }
 
-// ---------- README ----------
-let readme = readFileSync('README.md', 'utf8');
-if (aprovadas.length) {
-  const cards = aprovadas.map(a => a.card).join('\n\n');
-  if (readme.includes('\n## Em avaliação\n')) {
-    const ini = readme.indexOf('\n## Em avaliação\n');
-    const fim = readme.indexOf('\n[↑ Índice](#índice)', ini);
-    readme = readme.slice(0, fim) + '\n' + cards + '\n' + readme.slice(fim);
+// ---------- README: card na seção da categoria e linha na tabela da Visão geral ----------
+for (const a of aprovadas) {
+  // Card: no fim da seção "## Categoria", antes do link do Índice (ou no lugar de "_Nenhuma ainda._")
+  const ini = readme.indexOf(`\n## ${a.categoria}\n`);
+  const fim = readme.indexOf('\n[↑ Índice](#índice)', ini);
+  let secao = readme.slice(ini, fim);
+  secao = secao.includes('\n_Nenhuma ainda._\n')
+    ? secao.replace('\n_Nenhuma ainda._\n', `\n${a.card}\n`)
+    : secao.replace(/\n*$/, '') + `\n\n${a.card}\n`;
+  readme = readme.slice(0, ini) + secao + readme.slice(fim);
+
+  // Linha na tabela da categoria, dentro da Visão geral (cria a tabela se não existir)
+  const linha = `| [${a.nome}](#${ancora(a.nome)}) | ${a.para_que} | ${a.custo} | 🧪 |`;
+  const vgIni = readme.indexOf('\n## Visão geral\n');
+  const vgFim = readme.indexOf('\n---\n', vgIni);
+  let vg = readme.slice(vgIni, vgFim);
+  const titulo = `#### ${categorias.get(a.categoria)} ${a.categoria}\n`;
+  if (vg.includes(titulo)) {
+    const t = vg.indexOf(titulo);
+    const proxima = vg.indexOf('\n\n', t);
+    const corte = proxima < 0 ? vg.length : proxima;
+    vg = vg.slice(0, corte) + '\n' + linha + vg.slice(corte);
   } else {
-    const secao = `## Em avaliação
-
-> [!NOTE]
-> Sugestões do robô semanal que ainda não testei. Teste antes de usar.
-
-${cards}
-
-[↑ Índice](#índice)
-
----
-
-`;
-    readme = readme.replace('\n## Segurança\n', '\n' + secao + '## Segurança\n');
-    readme = readme.replace('   - [🔒 Segurança](#segurança)', '   - [🆕 Em avaliação](#em-avaliação)\n   - [🔒 Segurança](#segurança)');
+    // Nova tabela antes da próxima categoria que já tem tabela, na ordem do Índice
+    const ordem = [...categorias.keys()];
+    const depois = ordem.slice(ordem.indexOf(a.categoria) + 1).map(c => `#### ${categorias.get(c)} ${c}\n`).find(h => vg.includes(h));
+    const tabela = `${titulo}| Skill | Para quê | Custo | |\n|---|---|---|:---:|\n${linha}\n\n`;
+    vg = depois ? vg.replace(depois, tabela + depois) : vg.replace(/\n*$/, '') + '\n\n' + tabela.trimEnd() + '\n';
   }
-  writeFileSync(LOCAL ? `${OUT}/README.md` : 'README.md', readme);
+  readme = readme.slice(0, vgIni) + vg + readme.slice(vgFim);
 }
+if (aprovadas.length) writeFileSync(LOCAL ? `${OUT}/README.md` : 'README.md', readme);
 
 // ---------- Corpo do PR e resumo ----------
 const L = [];
 L.push(`## 🆕 Skills da semana (${hoje})`, '', 'Sugestões do robô. Nada entra sem a sua revisão: teste cada skill antes de trocar o selo 🧪.', '');
 if (falhas.length) L.push('### ⚠️ Problemas', ...falhas.map(f => `- ${f}`), '');
 L.push(`### ✅ Aprovadas (${aprovadas.length})`);
-aprovadas.forEach(a => L.push(`- **[${a.repo}](https://github.com/${a.repo})** (${a.soma}/10: ${a.notas.join('·')}): ${a.motivo}` +
+aprovadas.forEach(a => L.push(`- **[${a.repo}](https://github.com/${a.repo})** → ${a.categoria} (${a.soma}/10): ${a.motivo}` +
   (a.concorrente ? ` Concorre com: ${a.concorrente}.` : '') + (a.achados_medios ? ` Achados médios: ${a.achados_medios}` : '')));
 if (!aprovadas.length) L.push('- nenhuma');
 if (excedentes.length) L.push('', `Passaram no corte, mas ficaram para a próxima semana (limite de ${MAX_APROVADAS}): ${excedentes.map(e => e.repo).join(', ')}`);

@@ -20,13 +20,19 @@ Para cada nota, copie em `trecho` um pedaço **literal** do dossiê (de 20 a 200
 5. `sem_slop`: sem marketing vazio, promessas sem como verificar ("10x mais produtivo"), cópia ou reembalagem de outro repositório. 0 = predominantemente marketing ou reembalagem.
 
 ## Decisão
-- `aprovada` só se nenhum critério tiver nota 0 e a soma for 8 ou mais. O script aplica o mesmo corte e limita a 5 por semana, então seja honesto nas notas: não infle para aprovar.
+- `aprovada` só com nota 2 em **todos** os 5 critérios. A régua é alta de propósito: o README deve ter só as melhores skills de cada área. O script aplica o mesmo corte e limita a 3 por semana, então seja honesto nas notas e não infle nada para aprovar. Na dúvida entre 1 e 2, dê 1.
 - Achados `[médio]` da varredura: só aprove se explicar em `achados_medios` por que são inofensivos (ex.: uma skill de segurança que cita `curl | sh` como exemplo do que detectar). Na dúvida, rejeite. Sem achados médios, deixe vazio.
 - Pacotes grandes (dezenas de skills): avalie pelo conjunto e pelas skills mais instaladas listadas nas Métricas.
 - `motivo`: uma frase, em português, direta.
 
+## Categoria e Visão geral (só para aprovadas; vazio nas rejeitadas)
+- `categoria`: o nome exato de uma das categorias listadas no fim de `.curadoria/resumo-readme.md`. O card vai para essa seção do README.
+- `para_que`: frase curta (até 60 caracteres) para a coluna "Para quê" da tabela, no estilo das linhas do resumo.
+- `custo`: igual à coluna "Custo" das tabelas: "Grátis", ou "Grátis*" quando há parte paga ou restrição.
+Sem URLs e sem o caractere `|` nesses três campos.
+
 ## Card (só para aprovadas; vazio nas rejeitadas)
-Escreva em português, no mesmo formato dos exemplos, começando por `### Nome`:
+Escreva em português, no mesmo formato dos exemplos, começando por `### Nome` (um nome que ainda não exista no README):
 - linha de selo exatamente `🧪 **Pouco avaliada** · 💰 <custo> · 🧩 <agentes compatíveis>`;
 - uma frase de resumo em `> `;
 - `**O que faz:**` e `**Quando usar:**`;
