@@ -2,7 +2,7 @@ name: Skills da semana
 
 on:
   schedule:
-    - cron: '17 1 * * 1'   # domingo, 22h17 de Brasília (segunda, 01h17 UTC)
+    - cron: '7 9 * * 1'    # toda segunda, 6h07 de Brasília (9h07 UTC)
   workflow_dispatch:        # botão para rodar na mão
 
 permissions: {}

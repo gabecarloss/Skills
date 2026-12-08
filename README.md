@@ -1418,7 +1418,7 @@ npx skills add https://github.com/coreyhaines31/marketingskills --skill marketin
 
 ## Como esta lista é mantida
 
-Toda semana, um robô procura skills novas no [skills.sh](https://skills.sh) e no GitHub. Ele descarta repositórios com poucas estrelas, criados há pouco tempo, parados há meses ou que parecem cópia de outro mais conhecido. Em seguida, procura sinais de malware no código e pede ao Claude uma avaliação com critérios fixos: se a skill resolve um problema concreto, se as instruções são específicas, se a instalação está documentada e se ela não repete uma skill que já está aqui. O robô só lê os repositórios e nunca instala nem executa nada do que encontra.
+Toda segunda de manhã, um robô procura skills novas no [skills.sh](https://skills.sh) e no GitHub. Ele descarta repositórios com poucas estrelas, criados há pouco tempo, parados há meses ou que parecem cópia de outro mais conhecido. Em seguida, procura sinais de malware no código e pede ao Claude uma avaliação com critérios fixos: se a skill resolve um problema concreto, se as instruções são específicas, se a instalação está documentada e se ela não repete uma skill que já está aqui. O robô só lê os repositórios e nunca instala nem executa nada do que encontra.
 
 As skills que passam chegam como sugestão num Pull Request, na seção **Em avaliação**, com selo 🧪. Elas só entram na lista depois que eu reviso.
 
