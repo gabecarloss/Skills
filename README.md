@@ -29,6 +29,7 @@ Uma **skill** é um pacote de instruções, às vezes com scripts, que ensina o 
 3. [📋 Visão geral](#visão-geral)
 4. [📥 Como instalar](#como-instalar)
 5. Detalhes por categoria
+   - [🆕 Em avaliação](#em-avaliação)
    - [🔒 Segurança](#segurança)
    - [🎨 Frontend](#frontend)
    - [🗄️ Backend](#backend)
@@ -219,6 +220,103 @@ Cada card traz o comando certo para aquela skill. Os comandos seguem três forma
 
 > [!WARNING]
 > Uma skill pode rodar comandos no seu computador. Instale só pelo repositório indicado no card e leia os avisos antes.
+
+[↑ Índice](#índice)
+
+---
+
+## Em avaliação
+
+> [!NOTE]
+> Sugestões do robô semanal que ainda não testei. Teste antes de usar.
+
+### Cloudflare Skills
+🧪 **Pouco avaliada** · 💰 Grátis · 🧩 Claude Code, Codex, Cursor, VS Code com GitHub Copilot e outros
+
+> Skills oficiais da Cloudflare para o agente construir em Workers, no Agents SDK e no resto da plataforma.
+
+**O que faz:** reúne skills para Workers, Durable Objects, Wrangler, a CLI `cf`, Turnstile, Cloudflare One e outros produtos. A skill principal ajuda a escolher o produto certo para o que você descreve. Se um site atrás da Cloudflare mostra erro 52x, código 1xxx ou um 403, ela indica se o problema está na configuração da Cloudflare ou na origem. A skill da CLI manda pré-visualizar com `--dry-run` e avisa que uma exclusão abortada sai com código 0.
+
+**Quando usar:** ao criar ou publicar um app na Cloudflare, ao escolher entre produtos da plataforma, ao configurar o Turnstile ou ao investigar uma página de erro da Cloudflare.
+
+> [!NOTE]
+> O plugin também instala o servidor MCP oficial da Cloudflare, que dá acesso à API e à documentação atual. A skill do Turnstile usa `curl` na API da Cloudflare e precisa de um token de API, que ela manda configurar fora do chat.
+
+**Instalar:**
+```bash
+/plugin marketplace add cloudflare/skills
+/plugin install cloudflare@cloudflare
+```
+Em outros agentes:
+```bash
+npx skills add https://github.com/cloudflare/skills
+```
+🔗 [cloudflare/skills](https://github.com/cloudflare/skills) · Apache-2.0
+
+### Supabase Agent Skills
+🧪 **Pouco avaliada** · 💰 Grátis · 🧩 Claude Code, GitHub Copilot, Cursor, Cline e outros
+
+> Duas skills da Supabase para o agente trabalhar com Supabase e Postgres sem depender do que lembra de treino.
+
+**O que faz:** a skill `supabase` manda conferir o changelog e a documentação atual antes de implementar e traz um checklist de segurança. Nele estão regras como não usar `user_metadata` em decisões de autorização, usar `security_invoker` em views e lembrar que um UPDATE sem política de SELECT não altera nenhuma linha e não dá erro. A `supabase-postgres-best-practices` reúne regras de índices, conexões, RLS, esquema e bloqueios, com exemplos de SQL errado e certo.
+
+**Quando usar:** ao criar tabelas e migrations, escrever políticas de RLS, depurar login e sessões, ou investigar consultas lentas e conexões esgotadas em Postgres.
+
+> [!NOTE]
+> O plugin inclui o servidor MCP da Supabase, limitado à documentação. A skill `supabase` busca o changelog da Supabase pela internet a cada tarefa.
+
+**Instalar:**
+```bash
+npx skills add supabase/agent-skills
+```
+Ou como plugin do Claude Code:
+```bash
+claude plugin marketplace add supabase/agent-skills
+claude plugin install supabase@supabase-agent-skills
+claude plugin install postgres-best-practices@supabase-agent-skills
+```
+🔗 [supabase/agent-skills](https://github.com/supabase/agent-skills) · MIT
+
+### Firecrawl Workflows
+🧪 **Pouco avaliada** · 💰 Exige conta e chave de API do Firecrawl · 🧩 Claude Code, Codex, Cursor
+
+> Fluxos prontos para o agente pesquisar, auditar e coletar dados da web com o Firecrawl.
+
+**O que faz:** reúne 19 skills de resultado, como auditoria de SEO, relatório de QA de um site no ar, pesquisa aprofundada, base de conhecimento a partir de documentação, listas de leads e extração do design de um site para um `DESIGN.md`. A de SEO exige evidência de cada achado e proíbe inventar nota geral ou prever tráfego. A de leads proíbe adivinhar e-mails e domínios.
+
+**Quando usar:** antes de lançar um site, para auditar o SEO de páginas, salvar um portal de documentação em arquivos ou montar uma lista de contatos de empresas que atendem a seus critérios.
+
+> [!WARNING]
+> Todas as skills pedem a variável `FIRECRAWL_API_KEY`. As de leads usam dados de pessoas e empresas do Firecrawl, que exigem login e a aceitação dos termos do provedor por um administrador.
+
+> [!NOTE]
+> O README do repositório recomenda instalar o catálogo completo com `npx skills add firecrawl/skills`. O comando abaixo instala só estes fluxos.
+
+**Instalar:**
+```bash
+npx skills add firecrawl/firecrawl-workflows
+```
+🔗 [firecrawl/firecrawl-workflows](https://github.com/firecrawl/firecrawl-workflows) · ISC
+
+### Playwright Best Practices
+🧪 **Pouco avaliada** · 💰 Grátis · 🧩 Agentes que aceitam skills, via npx skills
+
+> Guia para o agente escrever, depurar e manter testes Playwright em TypeScript.
+
+**O que faz:** o SKILL.md funciona como índice: conforme a tarefa, o agente abre uma das 57 referências, que cobrem locators, fixtures, autenticação, testes flaky, acessibilidade, regressão visual, CI/CD e sharding. Ela carrega só o que a tarefa pede.
+
+**Quando usar:** ao escrever testes E2E, de componente ou de API, ao consertar um teste instável, ao configurar paralelismo no CI. Você não precisa citar a skill, basta descrever a tarefa, como "conserte este teste de login que falha às vezes".
+
+**Combina com:** Playwright CLI. Ele deixa o agente controlar o navegador, e esta skill diz como escrever o teste.
+
+> [!NOTE]
+> O repositório é de uma empresa de dashboards para Playwright (Currents) e leva a marca dela. O conteúdo das referências é guia de testes e não depende do serviço.
+
+**Instalar:**
+```bash
+npx skills add https://github.com/currents-dev/playwright-best-practices-skill
+```
+🔗 [currents-dev/playwright-best-practices-skill](https://github.com/currents-dev/playwright-best-practices-skill) · MIT
 
 [↑ Índice](#índice)
 
