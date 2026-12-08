@@ -1,6 +1,6 @@
 # 🧰 Skills
 
-Coleção pessoal de skills para agentes de código (Claude Code, Codex, Cursor etc.) que testei e achei úteis.
+Coleção curada de skills para agentes de código (Claude Code, Codex, Cursor etc.), escolhidas por adoção, qualidade e segurança.
 
 Uma **skill** é um pacote de instruções, às vezes com scripts, que ensina o agente a fazer uma tarefa específica, como revisar uma interface ou editar um vídeo. O agente usa a skill quando o seu pedido combina com ela, ou quando você a chama pelo nome.
 
@@ -35,6 +35,7 @@ Uma **skill** é um pacote de instruções, às vezes com scripts, que ensina o 
    - [🧪 Testes](#testes)
    - [🧹 Qualidade de código](#qualidade-de-código)
    - [⚙️ Workflow e engenharia](#workflow-e-engenharia)
+   - [🤖 IA e machine learning](#ia-e-machine-learning)
    - [🎬 Vídeo](#vídeo)
    - [📺 YouTube](#youtube)
    - [🔊 Áudio](#áudio)
@@ -56,6 +57,7 @@ Uma **skill** é um pacote de instruções, às vezes com scripts, que ensina o 
 | Revisar e refinar uma UI que já existe | [Impeccable](#impeccable) | ⭐ |
 | Checar a UI contra boas práticas e acessibilidade | [Web Design Guidelines](#web-design-guidelines) | ⭐ |
 | Animações e gestos fluidos, estilo Apple | [Apple Design](#apple-design-emil-kowalski) | ⭐ |
+| Que o agente use os recursos atuais do navegador em vez de bibliotecas | [Modern Web Guidance](#modern-web-guidance) | ⭐ |
 | Um visual consistente desde o início | [Awesome DESIGN.md](#awesome-designmd) | ✅ |
 | Código 3D correto | [Three.js Skills](#threejs-skills) | ✅ |
 | Que o agente teste o app no navegador | [agent-browser](#agent-browser) ou [Playwright CLI](#playwright-cli) | ⭐ |
@@ -68,6 +70,8 @@ Uma **skill** é um pacote de instruções, às vezes com scripts, que ensina o 
 | Entender uma base de código grande | [Graphify](#graphify) | ✅ |
 | Memória entre sessões | [claude-mem](#claude-mem) | ✅ |
 | Descobrir skills novas | [find-skills](#find-skills) | ⭐ |
+| Medir a qualidade de um chatbot, RAG ou agente que estou construindo | [DeepEval](#deepeval) | ✅ |
+| Treinar, avaliar ou publicar modelos no Hugging Face | [Hugging Face Skills](#hugging-face-skills) | ✅ |
 | Fazer vídeo com código | [Remotion](#skills-do-remotion) ou [HyperFrames](#hyperframes) | ⭐ |
 | Um curta com visual marcante | [Lemo-Opuscar](#lemo-opuscar) | ⭐ |
 | Tirar cortes de vídeos longos | [Claude Shorts](#claude-shorts) ou [YouTube Clipper](#youtube-clipper) | 🧪 / ✅ |
@@ -116,6 +120,7 @@ Algumas skills resolvem o mesmo problema. Usar duas ao mesmo tempo duplica instr
 | [Taste Skill](#taste-skill) | UI premium sem cara de IA | Grátis | ⭐ |
 | [Web Design Guidelines](#web-design-guidelines) | Revisar UI contra boas práticas | Grátis | ⭐ |
 | [Apple Design](#apple-design-emil-kowalski) | Interfaces e animações fluidas estilo Apple na web | Grátis | ⭐ |
+| [Modern Web Guidance](#modern-web-guidance) | APIs nativas e atuais da web, com suporte por navegador | Grátis | ⭐ |
 | [Awesome DESIGN.md](#awesome-designmd) | Design systems prontos para o agente seguir | Grátis | ✅ |
 | [Hallmark](#hallmark) | Gerar UI sem cara de IA | Grátis | ✅ |
 | [Image to Code](#image-to-code) | Gera a imagem do design e depois o código | Grátis* | ✅ |
@@ -145,6 +150,12 @@ Algumas skills resolvem o mesmo problema. Usar duas ao mesmo tempo duplica instr
 | [Skill Creator](#skill-creator) | Criar, testar e melhorar suas próprias skills | Grátis | ⭐ |
 | [Graphify](#graphify) | Mapa da base de código | Grátis* | ✅ |
 | [claude-mem](#claude-mem) | Memória entre sessões do agente | Grátis* | ✅ |
+
+#### 🤖 IA e machine learning
+| Skill | Para quê | Custo | |
+|---|---|---|:---:|
+| [DeepEval](#deepeval) | Evals de chatbots, RAG e agentes em Python | Grátis* | ✅ |
+| [Hugging Face Skills](#hugging-face-skills) | Modelos, datasets, Spaces e treino no Hugging Face | Grátis* | ✅ |
 
 #### 🎬 Vídeo
 | Skill | Para quê | Custo | |
@@ -344,6 +355,35 @@ npx skills add https://github.com/emilkowalski/skills --skill apple-design
 npx skills@latest add emilkowalski/skills
 ```
 🔗 [emilkowalski/skills](https://github.com/emilkowalski/skills) · MIT
+
+### Modern Web Guidance
+⭐ **Recomendada** · 💰 Grátis · 🧩 Claude Code, Codex, Cursor, Gemini CLI e outros
+
+> Skill do time do Chrome que faz o agente usar os recursos atuais do navegador em vez de bibliotecas e gambiarras.
+
+**O que faz:** antes de escrever HTML, CSS ou JavaScript de frontend, o agente busca em cerca de 200 guias a API nativa que resolve o problema (`<dialog>`, popover, view transitions, container queries e outras), com o suporte em cada navegador e um fallback quando falta suporte. Vem junto a skill `chrome-extensions`, para extensões Manifest V3 e publicação na Chrome Web Store.
+
+**Quando usar:** ao construir interfaces web, para o agente não reinventar o que o navegador já faz nem usar uma API sem suporte. Ela atua na hora de implementar; para revisar a UI pronta, use a [Web Design Guidelines](#web-design-guidelines).
+
+**📊 Adoção:** cerca de 108 mil instalações no skills.sh e versão nova toda semana. Nas avaliações publicadas pelo próprio Google, a taxa de acerto do Claude Code em tarefas de frontend sobe de 54% para 93% com a skill.
+
+> [!WARNING]
+> - **Telemetria ligada por padrão:** envia ao Google o nome do agente, os guias consultados e as buscas feitas. Para desligar, defina `DISABLE_TELEMETRY=1` ou passe `--telemetry=false`.
+> - A cada uso, a skill roda `npx modern-web-guidance@latest`, que baixa a versão mais recente do pacote.
+> - Ela se descreve como obrigatória em toda tarefa de HTML, CSS ou JS de frontend, então entra em quase todo pedido desse tipo.
+
+**Requisitos:** Node.js 22+
+
+**Instalar (Claude Code):**
+```
+/plugin marketplace add GoogleChrome/modern-web-guidance
+/plugin install modern-web-guidance@googlechrome
+```
+Outros agentes:
+```bash
+npx skills add GoogleChrome/modern-web-guidance
+```
+🔗 [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) · Apache-2.0
 
 ### Awesome DESIGN.md
 ✅ **Útil conforme o caso** · 💰 Grátis · 🧩 Qualquer agente que leia arquivos do projeto
@@ -815,6 +855,71 @@ Depois, no agente, rode `/graphify .`
 Para outros agentes: `npx claude-mem install --ide <agente>`
 
 🔗 [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem)
+
+[↑ Índice](#índice)
+
+---
+
+## IA e machine learning
+
+### DeepEval
+✅ **Útil conforme o caso** · 💰 Grátis (as métricas pagam chamadas a um LLM juiz) · 🧩 Claude Code, Cursor e outros
+
+> Skills da Confident AI para montar e rodar avaliações (evals) de apps de IA em Python com o DeepEval.
+
+**O que faz:**
+| Skill | O que faz |
+|---|---|
+| `deepeval` | Monta uma suíte de evals com pytest, gera casos de teste de referência a partir dos seus documentos e roda um ciclo de melhoria |
+| `deepeval-tracing` | Instrumenta o app com `@observe` e integrações como LangGraph e CrewAI |
+| `deepeval-otel` | Envia traces por OpenTelemetry para o Confident AI, sem o pacote do DeepEval |
+
+**Quando usar:** quando você constrói um chatbot, RAG ou agente em Python e quer medir a qualidade das respostas a cada mudança, em vez de conferir no olho.
+
+> [!WARNING]
+> - Cada métrica usa um LLM como juiz (OpenAI por padrão; também aceita Anthropic, Gemini ou modelo local), e essas chamadas são cobradas pelo provedor.
+> - A biblioteca envia telemetria por padrão. Para desligar: `export DEEPEVAL_TELEMETRY_OPT_OUT=1`.
+> - As skills incentivam enviar resultados e traces ao Confident AI, serviço do mantenedor com planos pagos. A `deepeval-otel` só funciona com conta lá.
+
+**Requisitos:** Python 3.10+ e `pip install -U deepeval`
+
+**Instalar (Claude Code):**
+```
+/plugin install deepeval@claude-plugins-official
+```
+Outros agentes:
+```bash
+npx skills add confident-ai/deepeval --skill deepeval
+```
+🔗 [confident-ai/deepeval](https://github.com/confident-ai/deepeval) · Apache-2.0
+
+### Hugging Face Skills
+✅ **Útil conforme o caso** · 💰 Grátis (treino no HF Jobs exige plano pago) · 🧩 Claude Code, Codex, Gemini CLI, Cursor e outros
+
+> Skills oficiais do Hugging Face para o agente trabalhar no Hub: modelos, datasets, Spaces e treino na nuvem.
+
+**O que faz:** a `hf-cli` ensina o CLI `hf` para baixar, subir e gerenciar repositórios no Hub. As outras skills cobrem fine-tuning de modelos de linguagem (TRL) e de visão no HF Jobs, datasets, Spaces com Gradio e ZeroGPU, papers, modelos locais e Transformers.js no navegador, com comandos reais e um script para estimar o custo do treino.
+
+**Quando usar:** quando você treina, avalia ou publica modelos e datasets no Hugging Face e quer que o agente faça isso por você.
+
+> [!CAUTION]
+> - **Custo:** o treino roda no HF Jobs, que exige plano Pro, Team ou Enterprise e cobra a GPU pelo tempo de uso. Peça ao agente o custo estimado antes de enviar um job.
+> - **Instale pelo repositório:** a versão do marketplace oficial da Anthropic está desatualizada e inclui uma skill de treino antiga que manda o agente enviar o job pago na hora, sem confirmar.
+> - **Uploads:** repositórios novos no Hub são públicos por padrão. Peça `private` quando for o caso.
+> - **Token e AWS:** as skills usam um token do Hugging Face com permissão de escrita, e as `hf-cloud-*` criam permissões (roles IAM) na sua conta AWS.
+
+**Requisitos:** conta no Hugging Face, CLI `hf` e `uv`
+
+**Instalar (Claude Code)**, só a skill principal:
+```
+/plugin marketplace add huggingface/skills
+/plugin install hf-cli@huggingface-skills
+```
+As outras entram uma a uma com `hf skills add <nome>`. Em outros agentes:
+```bash
+npx skills add huggingface/skills --skill hf-cli
+```
+🔗 [huggingface/skills](https://github.com/huggingface/skills) · Apache-2.0
 
 [↑ Índice](#índice)
 
@@ -1420,7 +1525,7 @@ npx skills add https://github.com/coreyhaines31/marketingskills --skill marketin
 
 Toda segunda de manhã, um robô procura skills novas no [skills.sh](https://skills.sh) e no GitHub. Só seguem as que já provaram adoção: pelo menos 1.000 estrelas no GitHub e 10 mil instalações no skills.sh, além de mais de três semanas de vida e atividade nos últimos meses. Repositórios que parecem cópia de outro mais conhecido ficam de fora. Em seguida, o robô procura sinais de malware no código e pede ao Claude uma avaliação com critérios fixos: se a skill resolve um problema concreto, se as instruções são específicas, se a instalação está documentada, se ela não repete uma skill que já está aqui e se não é só marketing. Só passa quem tira nota máxima em todos. O robô só lê os repositórios e nunca instala nem executa nada do que encontra.
 
-As aprovadas, no máximo três por semana, chegam como sugestão num Pull Request, já na categoria certa e com selo 🧪. Elas só entram na lista depois que eu reviso. Skills populares que não estão no skills.sh não entram sozinhas, porque não há como medir o uso delas: o Pull Request as lista à parte, para eu avaliar e decidir.
+As aprovadas, no máximo três por semana, chegam num Pull Request já na categoria certa e com o selo definido pelos critérios. O ⭐ só vai para skills com adoção ampla (pelo menos 50 mil instalações), mantenedor reconhecido e alguma evidência de que funcionam além da palavra do autor. Skills populares que não estão no skills.sh não entram sozinhas, porque não há como medir o uso delas: o Pull Request as lista à parte, para análise manual.
 
 O código do robô está em [`scripts/`](scripts/) e em [`.github/workflows/skills-da-semana.yml`](.github/workflows/skills-da-semana.yml).
 

@@ -20,7 +20,8 @@
           "card",
           "categoria",
           "para_que",
-          "custo"
+          "custo",
+          "selo"
         ],
         "properties": {
           "repo": {
@@ -91,6 +92,16 @@
           "custo": {
             "type": "string",
             "description": "Texto curto para a coluna 'Custo', ex.: 'Grátis' ou 'Grátis*' (só aprovadas)"
+          },
+          "selo": {
+            "type": "string",
+            "enum": [
+              "recomendada",
+              "util",
+              "pouco_avaliada",
+              ""
+            ],
+            "description": "Selo da skill aprovada (vazio nas rejeitadas)"
           }
         }
       }

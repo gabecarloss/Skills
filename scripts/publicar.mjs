@@ -5,6 +5,11 @@ import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs
 
 const MAX_APROVADAS = 3;
 const NOTA_MINIMA = 10; // só entra com nota máxima nos 5 critérios
+// Selos: o Claude propõe, o script limita. ⭐ exige adoção ampla e algum tempo de vida.
+const SELOS = { recomendada: '⭐ **Recomendada**', util: '✅ **Útil conforme o caso**', pouco_avaliada: '🧪 **Pouco avaliada**' };
+const EMOJI = { recomendada: '⭐', util: '✅', pouco_avaliada: '🧪' };
+const ESTRELA_MIN_INSTALACOES = 50_000;
+const ESTRELA_MIN_DIAS = 90;
 const OUT = '.curadoria';
 const LOCAL = process.argv.includes('--local');
 const hoje = new Date().toISOString().slice(0, 10);
@@ -58,7 +63,12 @@ for (const a of res?.structured_output?.candidatos ?? []) {
   const erro = validarCard(a.card, c.repo) ?? validarExtras(a) ?? (TOKEN.test(JSON.stringify(a)) ? 'contém algo parecido com um token' : null);
   if (erro) { cardsInvalidos.push({ ...base, erro }); continue; }
   const nome = a.card.trim().split('\n')[0].slice(4).trim();
-  aprovadas.push({ ...base, card: a.card.trim(), nome, categoria: a.categoria, para_que: a.para_que.trim(), custo: a.custo.trim() });
+  let selo = SELOS[a.selo] ? a.selo : 'pouco_avaliada';
+  const dias = (Date.now() - Date.parse(c.criado)) / 864e5;
+  if (selo === 'recomendada' && (c.instalacoes < ESTRELA_MIN_INSTALACOES || !(dias >= ESTRELA_MIN_DIAS))) selo = 'util';
+  // A linha de selo do card passa a refletir o selo final
+  const card = a.card.trim().split('\n').map(l => /^(⭐|✅|🧪) \*\*[^*]+\*\* · 💰/.test(l) ? l.replace(/^(⭐|✅|🧪) \*\*[^*]+\*\*/, SELOS[selo]) : l).join('\n');
+  aprovadas.push({ ...base, card, nome, selo, categoria: a.categoria, para_que: a.para_que.trim(), custo: a.custo.trim() });
 }
 
 aprovadas.sort((x, y) => y.soma - x.soma || y.estrelas - x.estrelas);
@@ -77,7 +87,7 @@ function validarCard(card, repo) {
   if (!card || card.length > 6000) return 'vazio ou longo demais';
   const linhas = card.trim().split('\n');
   if (!/^### \S/.test(linhas[0])) return 'não começa com "### Nome"';
-  if (!linhas.some(l => l.startsWith('🧪 **Pouco avaliada** · 💰'))) return 'sem a linha de selo 🧪';
+  if (!linhas.some(l => /^(⭐|✅|🧪) \*\*[^*]+\*\* · 💰/.test(l))) return 'sem a linha de selo (⭐, ✅ ou 🧪)';
   for (const parte of ['**O que faz:**', '**Quando usar:**', '**Instalar'])
     if (!card.includes(parte)) return `sem "${parte}"`;
   if (/^#{1,2} /m.test(card.replace(/```[\s\S]*?```/g, ''))) return 'tem título de seção (# ou ##) fora de bloco de código';
@@ -105,7 +115,7 @@ for (const a of aprovadas) {
   readme = readme.slice(0, ini) + secao + readme.slice(fim);
 
   // Linha na tabela da categoria, dentro da Visão geral (cria a tabela se não existir)
-  const linha = `| [${a.nome}](#${ancora(a.nome)}) | ${a.para_que} | ${a.custo} | 🧪 |`;
+  const linha = `| [${a.nome}](#${ancora(a.nome)}) | ${a.para_que} | ${a.custo} | ${EMOJI[a.selo]} |`;
   const vgIni = readme.indexOf('\n## Visão geral\n');
   const vgFim = readme.indexOf('\n---\n', vgIni);
   let vg = readme.slice(vgIni, vgFim);
@@ -128,10 +138,10 @@ if (aprovadas.length) writeFileSync(LOCAL ? `${OUT}/README.md` : 'README.md', re
 
 // ---------- Corpo do PR e resumo ----------
 const L = [];
-L.push(`## 🆕 Skills da semana (${hoje})`, '', 'Sugestões do robô. Nada entra sem a sua revisão: teste cada skill antes de trocar o selo 🧪.', '');
+L.push(`## 🆕 Skills da semana (${hoje})`, '', 'Sugestões do robô, já com selo e categoria. Ao aprovar este PR, elas entram no README.', '');
 if (falhas.length) L.push('### ⚠️ Problemas', ...falhas.map(f => `- ${f}`), '');
 L.push(`### ✅ Aprovadas (${aprovadas.length})`);
-aprovadas.forEach(a => L.push(`- **[${a.repo}](https://github.com/${a.repo})** → ${a.categoria} (${a.soma}/10): ${a.motivo}` +
+aprovadas.forEach(a => L.push(`- ${EMOJI[a.selo]} **[${a.repo}](https://github.com/${a.repo})** → ${a.categoria} (${a.soma}/10): ${a.motivo}` +
   (a.concorrente ? ` Concorre com: ${a.concorrente}.` : '') + (a.achados_medios ? ` Achados médios: ${a.achados_medios}` : '')));
 if (!aprovadas.length) L.push('- nenhuma');
 if (excedentes.length) L.push('', `Passaram no corte, mas ficaram para a próxima semana (limite de ${MAX_APROVADAS}): ${excedentes.map(e => e.repo).join(', ')}`);

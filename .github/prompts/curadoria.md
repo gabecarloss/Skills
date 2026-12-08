@@ -25,6 +25,11 @@ Para cada nota, copie em `trecho` um pedaço **literal** do dossiê (de 20 a 200
 - Pacotes grandes (dezenas de skills): avalie pelo conjunto e pelas skills mais instaladas listadas nas Métricas.
 - `motivo`: uma frase, em português, direta.
 
+## Selo (só para aprovadas; vazio nas rejeitadas)
+- `recomendada` (⭐): adoção ampla (veja instalações e estrelas nas Métricas), mantenedor oficial ou reconhecido, instruções de alta qualidade e alguma evidência de que funciona além da palavra do autor (evals publicados, testes, uso por muita gente). O script só aceita ⭐ com pelo menos 50 mil instalações e 90 dias de vida; abaixo disso, vira ✅.
+- `util` (✅): boa e confiável, mas de nicho, com custo relevante ou dependente de um serviço específico.
+- `pouco_avaliada` (🧪): passou nos critérios, mas há pouca evidência de uso ou o repositório é recente.
+
 ## Categoria e Visão geral (só para aprovadas; vazio nas rejeitadas)
 - `categoria`: o nome exato de uma das categorias listadas no fim de `.curadoria/resumo-readme.md`. O card vai para essa seção do README.
 - `para_que`: frase curta (até 60 caracteres) para a coluna "Para quê" da tabela, no estilo das linhas do resumo.
@@ -33,7 +38,7 @@ Sem URLs e sem o caractere `|` nesses três campos.
 
 ## Card (só para aprovadas; vazio nas rejeitadas)
 Escreva em português, no mesmo formato dos exemplos, começando por `### Nome` (um nome que ainda não exista no README):
-- linha de selo exatamente `🧪 **Pouco avaliada** · 💰 <custo> · 🧩 <agentes compatíveis>`;
+- linha de selo exatamente `<selo> · 💰 <custo> · 🧩 <agentes compatíveis>`, em que `<selo>` é `⭐ **Recomendada**`, `✅ **Útil conforme o caso**` ou `🧪 **Pouco avaliada**`, conforme o campo `selo`;
 - uma frase de resumo em `> `;
 - `**O que faz:**` e `**Quando usar:**`;
 - avisos em `> [!NOTE]` ou `> [!WARNING]` quando houver algo a saber (custo pago, hooks, achados médios, dependências, repositório novo);

@@ -40,6 +40,25 @@ if (!token) {
 if (!token) { console.error('Defina GITHUB_TOKEN (ou faça gh auth login).'); process.exit(1); }
 const ghHeaders = { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` };
 
+const dormir = ms => new Promise(r => setTimeout(r, ms));
+
+// skills.sh aceita 30 requisições por minuto: uma a cada 2,1 s, e espera o retry-after se receber 429
+let ultimaChamada = 0;
+async function skillsSh(q) {
+  for (let tentativa = 0; tentativa < 3; tentativa++) {
+    const espera = ultimaChamada + 2100 - Date.now();
+    if (espera > 0) await dormir(espera);
+    ultimaChamada = Date.now();
+    const r = await fetch(`https://skills.sh/api/search?q=${encodeURIComponent(q)}`);
+    if (r.status === 429) { await dormir((Number(r.headers.get('retry-after')) || 60) * 1000); continue; }
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const d = await r.json();
+    if (!Array.isArray(d.skills)) throw new Error('formato inesperado da API do skills.sh');
+    return d.skills;
+  }
+  throw new Error('limite de requisições do skills.sh');
+}
+
 async function getJson(url, opts = {}) {
   const r = await fetch(url, opts);
   if (!r.ok) throw new Error(`HTTP ${r.status} em ${url}`);
@@ -92,9 +111,7 @@ const erros = [];
 
 for (const t of TERMS) {
   try {
-    const d = await getJson(`https://skills.sh/api/search?q=${encodeURIComponent(t)}`);
-    if (!Array.isArray(d.skills)) throw new Error('formato inesperado da API do skills.sh');
-    for (const s of d.skills) add(s.source, 'skills.sh', s.name, s.installs);
+    for (const s of await skillsSh(t)) add(s.source, 'skills.sh', s.name, s.installs);
   } catch (e) { erros.push(`skills.sh "${t}": ${e.message}`); }
 }
 const desde = new Date(now - 365 * DAY).toISOString().slice(0, 10);
@@ -133,6 +150,24 @@ for (let i = 0; i < repos.length; i += 50) {
   });
   parte.forEach((r, j) => { if (d.data?.[`r${j}`]) meta.set(r, d.data[`r${j}`]); });
 }
+// Repos que chegaram sem instalações (marketplace ou tópicos) podem estar no skills.sh sem ter
+// aparecido nos termos de busca: consulta pelo nome do repo antes de classificar
+// Só para quem passaria nos outros filtros, para caber no limite de requisições
+const semInstalacoes = [...found].filter(([r, e]) => {
+  const m = meta.get(r);
+  if (!m || known.has(r) || instalacoes(e) > 0 || pularPorHistorico(r)) return false;
+  const oficial = TRUSTED_OWNERS.includes(r.split('/')[0]);
+  return !m.isFork && !m.isArchived && (now - Date.parse(m.pushedAt)) / DAY <= MAX_IDLE_DAYS
+    && (oficial || m.stargazerCount >= MIN_STARS);
+});
+console.log(`Consultando o skills.sh para ${semInstalacoes.length} repos sem instalações...`);
+for (const [r] of semInstalacoes) {
+  const atual = meta.get(r)?.nameWithOwner?.toLowerCase() ?? r; // repos renomeados aparecem com o nome atual
+  try {
+    for (const s of await skillsSh(atual.split('/')[1])) if ([r, atual].includes(s.source?.toLowerCase())) add(r, 'skills.sh', s.name, s.installs);
+  } catch (e) { erros.push(`skills.sh "${r}": ${e.message}`); }
+}
+
 // Repos renomeados ou transferidos: o nome atual também conta como "já no README"
 for (const k of [...known]) { const n = meta.get(k)?.nameWithOwner?.toLowerCase(); if (n) known.add(n); }
 
