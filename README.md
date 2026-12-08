@@ -48,8 +48,11 @@ Coleção pessoal de skills para agentes de código (Claude Code, Codex, Cursor 
 | Código 3D correto | [Three.js Skills](#threejs-skills) | ✅ |
 | Que o agente teste o app no navegador | [agent-browser](#agent-browser) ou [Playwright CLI](#playwright-cli) | ⭐ |
 | Menos código desnecessário | [Ponytail](#ponytail) | ⭐ |
-| Ser interrogado antes do agente codar | [Grilling](#grilling-grill-me-e-grill-with-docs) | ⭐ |
+| Que o agente use a documentação atual das bibliotecas | [Context7](#context7) | ⭐ |
+| Esclarecer o pedido antes do agente codar | [Grilling](#grilling-grill-me-e-grill-with-docs) ou [Brainstorming](#brainstorming) | ⭐ |
 | Que o agente siga um processo de engenharia | [Superpowers](#superpowers) (automático) ou [Matt Pocock Skills](#matt-pocock-skills) (sob demanda) | ⭐ |
+| Criar ou melhorar minhas próprias skills | [Skill Creator](#skill-creator) | ⭐ |
+| Escrever um prompt pronto para colar em outra IA | [Prompt Master](#prompt-master) | ✅ |
 | Entender uma base de código grande | [Graphify](#graphify) | ✅ |
 | Memória entre sessões | [claude-mem](#claude-mem) | ✅ |
 | Descobrir skills novas | [find-skills](#find-skills) | ⭐ |
@@ -59,6 +62,7 @@ Coleção pessoal de skills para agentes de código (Claude Code, Codex, Cursor 
 | Efeitos sonoros por texto | [Earshot](#earshot) | 🧪 |
 | Tirar a cara de IA de um texto | [Humanizer](#humanizer) | ⭐ |
 | Que o agente trabalhe no meu Obsidian | [Obsidian Skills](#obsidian-skills) | ⭐ |
+| Ler ou gerar PDF, Word, PowerPoint e Excel | [Documentos](#documentos-pdf-word-powerpoint-e-excel) | ⭐ |
 | Aprender um tema ao longo de semanas | [teach](#teach-matt-pocock) | ✅ |
 | Saber o que estão falando de um tema agora | [last30days](#last30days) | ✅ |
 | Fazer o marketing do meu produto | [Corey Haines Marketing Skills](#corey-haines-marketing-skills) | ⭐ |
@@ -74,6 +78,7 @@ Algumas skills resolvem o mesmo problema. Usar duas ao mesmo tempo duplica instr
 | **Design de UI** | Taste Skill · Impeccable · Hallmark | **Taste**: a mais detalhada, porém mais lenta e cara. **Impeccable**: melhor para criticar e refinar. **Hallmark**: foco em gerar telas novas. A **Web Design Guidelines** só revisa, então combina com qualquer uma delas. |
 | **Navegador** | agent-browser · Playwright CLI | **agent-browser**: mais rápido e econômico. **Playwright CLI**: caminho oficial se você já usa Playwright nos testes. |
 | **Processo de engenharia** | Superpowers · Matt Pocock Skills | **Superpowers**: age sozinho em toda sessão. **Matt Pocock**: comandos que você chama quando quer. |
+| **Esclarecer o pedido antes de codar** | Grilling · Brainstorming | **Grilling**: entrevista longa, sob demanda, que registra as decisões no repo. **Brainstorming**: automático, termina em especificação e plano. Já vem no Superpowers. |
 | **Memória entre sessões** | claude-mem · ECC | O ECC já tem memória própria. Se usar o ECC, dispense o claude-mem. |
 | **Base para vídeo** | Remotion · HyperFrames | **Remotion**: React, mas empresas acima de certo porte pagam licença. **HyperFrames**: HTML, sem cobrança para empresas. |
 
@@ -110,6 +115,7 @@ Algumas skills resolvem o mesmo problema. Usar duas ao mesmo tempo duplica instr
 | Skill | Para quê | Custo | |
 |---|---|---|:---:|
 | [Ponytail](#ponytail) | Menos código desnecessário | Grátis | ⭐ |
+| [Context7](#context7) | Documentação atual das bibliotecas, sem APIs inventadas | Grátis | ⭐ |
 
 #### ⚙️ Workflow e engenharia
 | Skill | Para quê | Custo | |
@@ -118,6 +124,9 @@ Algumas skills resolvem o mesmo problema. Usar duas ao mesmo tempo duplica instr
 | [Grilling](#grilling-grill-me-e-grill-with-docs) | Agente te interroga antes de codar | Grátis | ⭐ |
 | [find-skills](#find-skills) | Agente busca e instala skills para você | Grátis | ⭐ |
 | [Superpowers](#superpowers) | Processo de engenharia completo | Grátis | ⭐ |
+| [Brainstorming](#brainstorming) | Design aprovado com você antes de qualquer código | Grátis | ⭐ |
+| [Skill Creator](#skill-creator) | Criar, testar e melhorar suas próprias skills | Grátis | ⭐ |
+| [Prompt Master](#prompt-master) | Transforma ideias soltas em um prompt pronto para qualquer IA | Grátis | ✅ |
 | [Graphify](#graphify) | Mapa da base de código | Grátis* | ✅ |
 | [claude-mem](#claude-mem) | Memória entre sessões do agente | Grátis* | ✅ |
 
@@ -146,6 +155,7 @@ Algumas skills resolvem o mesmo problema. Usar duas ao mesmo tempo duplica instr
 |---|---|---|:---:|
 | [Humanizer](#humanizer) | Tira a "cara de IA" dos textos | Grátis | ⭐ |
 | [Obsidian Skills](#obsidian-skills) | Agente lê e escreve no seu vault do Obsidian | Grátis | ⭐ |
+| [Documentos](#documentos-pdf-word-powerpoint-e-excel) | Ler e gerar PDF, Word, PowerPoint e Excel de verdade | Grátis | ⭐ |
 | [teach](#teach-matt-pocock) | Agente te ensina um tema ao longo de várias sessões | Grátis | ✅ |
 | [last30days](#last30days) | O que estão falando de um tema nos últimos 30 dias | Grátis* | ✅ |
 
@@ -448,6 +458,43 @@ brew install agent-browser
 ```
 🔗 [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) · MIT
 
+### Context7
+⭐ **Recomendada** · 💰 Grátis (com conta; o login aumenta os limites) · 🧩 Claude Code, Cursor, OpenCode e qualquer agente com terminal ou MCP
+
+> Busca a documentação atual da biblioteca antes de o agente escrever código, para ele não inventar APIs nem usar versões antigas.
+
+**O que faz:** quando você vai usar uma biblioteca, o agente consulta a documentação atualizada dela num índice hospedado pela Upstash, em vez de confiar no que aprendeu no treino. Funciona de dois jeitos:
+| Modo | Como funciona |
+|---|---|
+| **Skill + CLI** (`ctx7`) | O agente roda `ctx7 library` e `ctx7 docs` no terminal. Não precisa de MCP. |
+| **Servidor MCP** | O agente chama as ferramentas do Context7 diretamente |
+
+Dá para apontar a biblioteca exata no pedido, como *"use context7 com /vercel/next.js para o app router"*. O `ctx7` também busca, instala e gera skills (`ctx7 skills search`, `ctx7 skills suggest`), o que ajuda na curadoria deste repositório.
+
+**Quando usar:** em projetos com bibliotecas que mudam rápido, ou quando você vai atualizar para uma versão mais nova que o conhecimento do modelo.
+
+**📊 Resultado real:** num teste independente com uma versão de SDK mais nova que o modelo, o Claude Code acertou 0 de 9 tentativas sem o Context7 e 7 de 9 com ele.
+
+**MCP ou CLI?** Os dois gastam pouco contexto. Use o MCP onde o agente suporta MCP, e a skill com CLI em qualquer agente que tenha terminal.
+
+> [!WARNING]
+> - O setup faz login na sua conta Context7 e cria uma chave de API.
+> - Suas consultas vão para os servidores do Context7, então evite colar código confidencial nos pedidos.
+> - Existem cópias do repositório em outras contas. Use o da `upstash`.
+
+**Instalar (Claude Code)** — escolha CLI ou MCP; com `--cli`, vai direto para a skill:
+```bash
+npx ctx7 setup --claude
+```
+Ou como plugin:
+```
+/plugin marketplace add upstash/context7
+/plugin install context7@context7-marketplace
+```
+Outros agentes: troque `--claude` por `--cursor`, `--opencode` ou `--universal`. Para remover: `npx ctx7 remove`.
+
+🔗 [upstash/context7](https://github.com/upstash/context7) · MIT
+
 [↑ Índice](#índice)
 
 ---
@@ -498,6 +545,8 @@ Escolha as skills (inclua `setup-matt-pocock-skills`) e rode `/setup-matt-pocock
 
 **Quando usar:** antes de começar uma feature ou mudança grande. É o primeiro passo do fluxo do Matt: **grill-with-docs → spec → tickets → implementação → code review**.
 
+**Grilling x Brainstorming:** os dois esclarecem o pedido antes de codar. O Grilling é sob demanda e registra as decisões no repo. O [Brainstorming](#brainstorming) é automático e termina em especificação e plano. Escolha um.
+
 > [!IMPORTANT]
 > O `grill-with-docs` só funciona junto com as skills `grilling` e `domain-modeling`, então instale as três. Ele escreve arquivos no repositório e só roda quando você digita o comando.
 
@@ -532,7 +581,7 @@ npx skills add vercel-labs/skills --skill find-skills
 
 > Pacote do Jesse Vincent (obra) que dá ao agente um processo de engenharia disciplinado, aplicado sozinho em toda sessão.
 
-**O que faz:** brainstorming para refinar o design antes de codar (`/superpowers:brainstorm`), planejamento e execução em etapas, TDD, debugging sistemático, pedir e receber code review, e uma skill para criar e testar suas próprias skills. Ao iniciar cada sessão, um hook carrega a skill `using-superpowers`, então o agente encontra e usa a skill certa para cada tarefa sem você precisar chamar.
+**O que faz:** brainstorming para refinar o design antes de codar (`/superpowers:brainstorm`, veja o card [Brainstorming](#brainstorming)), planejamento e execução em etapas, TDD, debugging sistemático, pedir e receber code review, e uma skill para criar e testar suas próprias skills. Ao iniciar cada sessão, um hook carrega a skill `using-superpowers`, então o agente encontra e usa a skill certa para cada tarefa sem você precisar chamar.
 
 **Quando usar:** quando você quer que o agente siga sempre o mesmo método (entender, planejar, testar, revisar) em vez de sair codando.
 
@@ -549,6 +598,125 @@ Alternativa:
 /plugin install superpowers@superpowers-marketplace
 ```
 🔗 [obra/superpowers](https://github.com/obra/superpowers)
+
+### Brainstorming
+⭐ **Recomendada** · 💰 Grátis · 🧩 Claude Code, Codex, Cursor, Copilot, Gemini CLI e outros
+
+> A skill de design colaborativo do Superpowers, instalada sozinha. Nenhuma linha de código antes de você aprovar o design.
+
+**O que faz:** antes de criar qualquer coisa, o agente verifica o que realmente sabe do pedido. Se for simples e claro, ele faz e pronto. Se faltar algo importante, ele trava a implementação e conduz uma conversa: explora o contexto do projeto, faz perguntas de esclarecimento, propõe abordagens, apresenta o design, escreve a especificação, revisa com você e só segue com o seu aval. Pode usar um apoio visual para mockups, diagramas e comparação de layouts. No fim, chama a skill `writing-plans` para transformar a especificação num plano de implementação.
+
+**Quando usar:** antes de qualquer feature, componente ou mudança de comportamento em que o "o quê" e o "por quê" ainda não estão claros.
+
+**📊 Adoção:** cerca de 458 mil instalações no skills.sh, aprovada nas três auditorias de segurança do site (Gen Agent Trust Hub, Socket e Snyk).
+
+> [!IMPORTANT]
+> - **Se você já usa o [Superpowers](#superpowers),** não instale de novo: ela já vem no pacote.
+> - **Instalada sozinha,** ela chama a `writing-plans` no final, então instale as duas.
+> - **Ela concorre com o [Grilling](#grilling-grill-me-e-grill-with-docs):** os dois esclarecem o pedido antes de codar, então escolha um.
+
+> [!WARNING]
+> Existem dezenas de cópias com o mesmo nome no skills.sh. Instale do `obra/superpowers`.
+
+**Instalar:**
+```bash
+npx skills add https://github.com/obra/superpowers --skill brainstorming --skill writing-plans
+```
+🔗 [obra/superpowers](https://github.com/obra/superpowers)
+
+### Skill Creator
+⭐ **Recomendada** · 💰 Grátis · 🧩 Claude Code (completa), claude.ai (versão reduzida), Codex, Cursor e outros
+
+> Skill oficial da Anthropic para criar, testar e melhorar as suas próprias skills, com evidência de que a skill funciona.
+
+**O que faz:** conduz o ciclo inteiro de criação de uma skill:
+1. **Entende o que você quer.** Faz perguntas, ou extrai da conversa um processo que você acabou de fazer com o agente.
+2. **Escreve o rascunho.** Monta o SKILL.md e as pastas de apoio (`scripts/`, `references/`, `assets/`) no padrão certo.
+3. **Testa.** Cria de 2 a 3 pedidos realistas e roda cada um com e sem a skill, para comparar.
+4. **Mostra os resultados.** Gera um visualizador em HTML com as saídas lado a lado, onde você deixa comentários, e um benchmark com taxa de acerto, tempo e tokens.
+5. **Melhora.** Reescreve a skill com base no seu feedback e repete até ficar bom.
+
+No fim, ainda otimiza a descrição (o texto que decide quando o agente usa a skill), testando pedidos que deveriam e que não deveriam acioná-la.
+
+**Quando usar:** para transformar um processo que você repete em uma skill, para consertar uma skill que o agente ignora ou usa errado, ou para provar com números que uma versão nova é melhor que a antiga. Ex.: `/skill-creator`, *"transforme o que fizemos agora em uma skill"* ou *"minha skill de deploy quase nunca é usada, melhore a descrição"*.
+
+**Modos:**
+| Pedido | O que ela faz |
+|---|---|
+| Criar do zero | Entrevista → rascunho → testes → sua revisão → nova versão |
+| Melhorar uma existente | Guarda uma cópia da versão antiga e compara com a nova |
+| Otimizar a descrição | Cria 20 pedidos de teste, separa parte para validação e roda até 5 rodadas, escolhendo a melhor versão pelos pedidos de validação |
+| Comparação cega | Um agente independente julga duas saídas sem saber qual é qual |
+
+**Onde funciona melhor:**
+| Ambiente | O que dá para fazer |
+|---|---|
+| Claude Code | Tudo: testes em paralelo, comparação com e sem a skill, benchmark, visualizador e otimização da descrição |
+| claude.ai | Rascunho, testes um por um e revisão na própria conversa. Sem benchmark, sem comparação com e sem a skill e sem otimização da descrição. |
+| Outros agentes | O rascunho funciona. O ciclo de avaliação depende do `claude -p`, do Claude Code. |
+
+> [!NOTE]
+> Gasta bastante. Cada rodada roda cada teste duas vezes (com e sem a skill), e a otimização da descrição repete cada pedido três vezes por rodada. Se você só quer um rascunho rápido, diga isso: ela pula a avaliação.
+
+> [!WARNING]
+> Também vem dentro do pacote `example-skills` do repositório `anthropics/skills`. Instale por um caminho só, senão ela aparece duplicada e gasta contexto. Foi relatado que o `claude plugin update` pode dizer que ela já está na última versão sem atualizar de fato. Na dúvida, desinstale e instale de novo.
+
+**Combina com:** o [Superpowers](#superpowers), que tem a própria skill de criar e testar skills (escolha uma das duas para isso). Os testes dela também servem de evidência antes de dar ⭐ a uma skill sua.
+
+**Requisitos:** Python (para o benchmark, o visualizador e o empacotamento)
+
+**Instalar (Claude Code):**
+```
+/plugin install skill-creator@claude-plugins-official
+```
+Outros agentes:
+```bash
+npx skills add anthropics/claude-plugins-official --skill skill-creator
+```
+🔗 [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) · Apache-2.0
+
+### Prompt Master
+✅ **Útil conforme o caso** · 💰 Grátis · 🧩 claude.ai (recomendado pelo autor), Claude Code e outros
+
+> Transforma um pedido solto em um prompt enxuto e pronto para a ferramenta de IA que você vai usar.
+
+**O que faz:** recebe uma ideia bagunçada e devolve um único prompt otimizado, em oito passos:
+1. Detecta para qual ferramenta é o prompt.
+2. Extrai a intenção: tarefa, entrada, saída, restrições, critério de pronto etc.
+3. Faz **no máximo 3 perguntas** quando falta algo essencial.
+4. Escolhe sozinho o modelo de prompt certo.
+5. Aplica só técnicas seguras.
+6. Confere os modelos mais recentes quando o pedido depende disso.
+7. Corta toda palavra que não muda o resultado.
+8. Entrega um bloco pronto para copiar, com uma linha explicando a estratégia.
+
+Tem perfis para mais de 30 ferramentas (Claude Code, Cursor, Codex, ChatGPT, Midjourney, Sora, ElevenLabs, n8n e outras) e detecta 37 padrões que fazem você gastar créditos à toa, como pedido vago, falta de critério de pronto ou agente sem limite de arquivos. Em conversas longas, monta um "bloco de memória" com as decisões já tomadas, para o próximo prompt não contradizer o que veio antes.
+
+**Quando usar:** quando você vai pedir algo grande a um agente (ou a outra IA) e quer acertar na primeira tentativa. Ex.: *"escreva um prompt para o Claude Code criar uma API REST, me pergunte o que precisar"* ou `/prompt-master` seguido da ideia.
+
+**Diferença para Grilling e Brainstorming:** o Prompt Master gera um **prompt** para você colar em outra ferramenta, com poucas perguntas. O [Grilling](#grilling-grill-me-e-grill-with-docs) e o [Brainstorming](#brainstorming) mantêm a conversa até fechar o plano e depois executam no próprio agente.
+
+**📊 Adoção:** cerca de 16 mil estrelas no GitHub. Passou nas 3 varreduras de segurança do Skillselion. Não há teste independente de eficácia, por isso o selo ✅.
+
+> [!NOTE]
+> Está na versão 1.8.0, já atualizada para os modelos atuais. Exclui de propósito técnicas que tendem a gerar respostas imprevisíveis, como Tree of Thought e encadeamento de prompts.
+
+> [!WARNING]
+> Há outras skills com o mesmo nome no skills.sh, de outros autores. Instale do repositório `nidhinjs`.
+
+**Instalar:**
+- **claude.ai** (recomendado pelo autor): baixe o repo como ZIP e envie como skill nas configurações.
+- **Claude Code:**
+  ```bash
+  mkdir -p ~/.claude/skills
+  git clone https://github.com/nidhinjs/prompt-master.git ~/.claude/skills/prompt-master
+  ```
+- **Outros agentes:**
+  ```bash
+  npx skills add https://github.com/nidhinjs/prompt-master --skill prompt-master
+  ```
+
+🔗 [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) · MIT
 
 ### Graphify
 ✅ **Útil conforme o caso** · 💰 Leitura do código grátis; documentos gastam do seu plano
@@ -886,6 +1054,35 @@ Alternativa:
 npx skills add https://github.com/kepano/obsidian-skills
 ```
 🔗 [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills) · MIT
+
+### Documentos: PDF, Word, PowerPoint e Excel
+⭐ **Recomendada** · 💰 Grátis · 🧩 Claude Code, claude.ai (já incluídas nos planos pagos) e API
+
+> As skills oficiais que a própria Anthropic usa por baixo dos panos para o Claude criar e editar documentos.
+
+**O que fazem:** ensinam o agente a trabalhar com arquivos reais em vez de improvisar:
+| Skill | Para quê |
+|---|---|
+| `pdf` | Extrair texto, tabelas e campos de formulário, preencher formulários, juntar e dividir PDFs |
+| `docx` | Criar e editar documentos do Word, incluindo comentários e controle de alterações |
+| `pptx` | Criar e editar apresentações, inclusive a partir de um modelo |
+| `xlsx` | Criar e editar planilhas com fórmulas e formatação |
+
+**Quando usar:** sempre que o agente precisa ler dados de um documento sem inventar nada, ou entregar um arquivo de verdade. Ex.: *"use a skill de PDF para extrair os campos do formulário em contratos/proposta.pdf"*.
+
+> [!NOTE]
+> São **source-available, não open source**: dá para usar e estudar, mas não para copiar e redistribuir como quiser. A Anthropic avisa que o comportamento no Claude pode ser diferente do que está nesses arquivos.
+
+> [!WARNING]
+> - O marketplace tem dois plugins, `document-skills` e `example-skills`, e os dois instalam a mesma lista completa de skills. Instale só um, senão as skills aparecem duplicadas e gastam contexto.
+> - No claude.ai elas já vêm incluídas nos planos pagos, então não precisa instalar.
+
+**Instalar (Claude Code):**
+```
+/plugin marketplace add anthropics/skills
+/plugin install document-skills@anthropic-agent-skills
+```
+🔗 [anthropics/skills](https://github.com/anthropics/skills) (`skills/pdf`, `skills/docx`, `skills/pptx`, `skills/xlsx`)
 
 ### teach (Matt Pocock)
 ✅ **Útil conforme o caso** · 💰 Grátis · 🧩 Claude Code, Codex e outros
