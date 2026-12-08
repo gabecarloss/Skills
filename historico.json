@@ -73,15 +73,5 @@
     "decisao": "rejeitada",
     "data": "2026-12-08",
     "motivo": "Duplica Hallmark e Taste Skill (UI sem cara de IA), tem marketing difícil de verificar, cópias repetidas da mesma skill e achados médios (chave Azure em lockfile, MCP pago) sem explicação."
-  },
-  "tt-a1i/archify": {
-    "decisao": "bloqueada",
-    "data": "2026-12-08",
-    "motivo": "baixa e executa script direto"
-  },
-  "github/awesome-copilot": {
-    "decisao": "bloqueada",
-    "data": "2026-12-08",
-    "motivo": "baixa e executa script direto"
   }
 }
