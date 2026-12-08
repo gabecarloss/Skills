@@ -125,8 +125,8 @@ Algumas skills resolvem o mesmo problema. Usar duas ao mesmo tempo duplica instr
 #### 🗄️ Backend
 | Skill | Para quê | Custo | |
 |---|---|---|:---:|
-| [Cloudflare Skills](#cloudflare-skills) | Construir e operar apps na Cloudflare (Workers e mais) | Grátis* | 🧪 |
-| [Supabase Agent Skills](#supabase-agent-skills) | Auth, RLS e Postgres no Supabase sem armadilhas | Grátis | 🧪 |
+| [Cloudflare Skills](#cloudflare-skills) | Construir e operar apps na Cloudflare (Workers e mais) | Grátis* | ✅ |
+| [Supabase Agent Skills](#supabase-agent-skills) | Auth, RLS e Postgres no Supabase sem armadilhas | Grátis | ✅ |
 
 #### 🧪 Testes
 | Skill | Para quê | Custo | |
@@ -455,7 +455,7 @@ claude plugin install expo@claude-plugins-official
 ## Backend
 
 ### Cloudflare Skills
-🧪 **Pouco avaliada** · 💰 Grátis* · 🧩 Claude Code, Codex, Cursor, VS Code/GitHub Copilot, OpenCode
+✅ **Pouco avaliada** · 💰 Grátis* · 🧩 Claude Code, Codex, Cursor, VS Code/GitHub Copilot, OpenCode
 
 > Skills oficiais da Cloudflare para criar apps em Workers, no Agents SDK e no resto da plataforma.
 
@@ -478,7 +478,7 @@ No Claude Code, também dá para usar o marketplace de plugins:
 🔗 [cloudflare/skills](https://github.com/cloudflare/skills) · Apache-2.0
 
 ### Supabase Agent Skills
-🧪 **Pouco avaliada** · 💰 Grátis · 🧩 Claude Code, GitHub Copilot, Cursor, Cline e outros
+✅ **Pouco avaliada** · 💰 Grátis · 🧩 Claude Code, GitHub Copilot, Cursor, Cline e outros
 
 > Skills da Supabase para trabalhar com Auth, RLS, Edge Functions e Postgres sem cair em armadilhas de segurança.
 
