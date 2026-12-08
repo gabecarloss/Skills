@@ -1,1603 +1,1878 @@
-# 🧰 Skills
+# Agent Skills
 
-Coleção curada de skills para agentes de código (Claude Code, Codex, Cursor etc.), escolhidas por adoção, qualidade e segurança.
+A curated list of skills for coding agents such as Claude Code, Codex and Cursor, selected for adoption, quality and security.
 
-Uma **skill** é um pacote de instruções, às vezes com scripts, que ensina o agente a fazer uma tarefa específica, como revisar uma interface ou editar um vídeo. O agente usa a skill quando o seu pedido combina com ela, ou quando você a chama pelo nome.
-
-### Como usar esta lista
-
-1. **Ache a skill.** Se você sabe o que quer fazer, comece por [Quero... → use](#quero--use). Para ver tudo por área, use a [Visão geral](#visão-geral).
-2. **Leia o card.** O selo diz quanto confiar, o 💰 diz se há custo e os blocos de aviso dizem o que pode dar errado.
-3. **Instale com o comando do card.** É a primeira vez? Veja [Como instalar](#como-instalar).
-4. **Evite instalar duas skills que fazem a mesma coisa.** Confira [Escolha uma](#escolha-uma-não-instale-juntas).
-
-| Selo | Significado |
-|:---:|---|
-| ⭐ | **Recomendada**: boa adoção e avaliação independente |
-| ✅ | **Útil conforme o caso** |
-| 🧪 | **Pouco avaliada**: teste antes |
+A **skill** is a package of instructions, sometimes with scripts, that teaches an agent how to do a specific task, such as reviewing an interface or editing a video. The agent uses a skill when your request matches it, or when you call it by name. Skills are grouped by category, and each entry gives the install command, the cost, a rating and the known caveats. New entries must show real adoption (at least 1,000 GitHub stars and 10,000 installs on skills.sh), pass a static malware scan and get the top score in an AI review with a fixed rubric. A bot looks for candidates every week and proposes them in a pull request. Nothing is merged automatically.
 
 > [!WARNING]
-> Instale sempre pelo repositório oficial listado aqui. Já foram encontradas cópias falsas de skills e plugins populares com malware.
+> Install only from the repository linked in each entry. Fake copies of popular skills and plugins that contain malware have been found.
 
----
+## Contents
 
-## Índice
-
-1. [🧭 Por onde começar](#por-onde-começar)
-2. [⚖️ Escolha uma (não instale juntas)](#escolha-uma-não-instale-juntas)
-3. [📋 Visão geral](#visão-geral)
-4. [📥 Como instalar](#como-instalar)
-5. Detalhes por categoria
-   - [🔒 Segurança](#segurança)
+- [Quick start](#quick-start)
+- [Find a skill by goal](#find-a-skill-by-goal)
+- [Pick one, not both](#pick-one-not-both)
+- [Catalog](#catalog)
+   - [🔒 Security](#security)
    - [🎨 Frontend](#frontend)
    - [🗄️ Backend](#backend)
-   - [🧪 Testes](#testes)
-   - [🧹 Qualidade de código](#qualidade-de-código)
-   - [⚙️ Workflow e engenharia](#workflow-e-engenharia)
-   - [🤖 IA e machine learning](#ia-e-machine-learning)
-   - [🎬 Vídeo](#vídeo)
+   - [🧪 Testing](#testing)
+   - [🧹 Code quality](#code-quality)
+   - [⚙️ Workflow and engineering](#workflow-and-engineering)
+   - [🤖 AI and machine learning](#ai-and-machine-learning)
+   - [🎬 Video](#video)
    - [📺 YouTube](#youtube)
-   - [🔊 Áudio](#áudio)
-   - [📝 Produtividade](#produtividade)
+   - [🔊 Audio](#audio)
+   - [📝 Productivity](#productivity)
    - [📣 Marketing](#marketing)
-   - [📦 Kits completos](#kits-completos)
-6. [🤖 Como esta lista é mantida](#como-esta-lista-é-mantida)
+   - [📦 Complete kits](#complete-kits)
+- [Installing skills](#installing-skills)
+- [How this list is maintained](#how-this-list-is-maintained)
 
----
+## Quick start
 
-## Por onde começar
+1. **Find a skill.** If you know the task, start with [Find a skill by goal](#find-a-skill-by-goal). To browse by area, open the [Catalog](#catalog).
+2. **Read the entry.** Expand the skill below its category table. The rating says how much to trust it, the cost says whether anything is paid, and the notes say what can go wrong.
+3. **Install with the command in the entry.** First time? See [Installing skills](#installing-skills).
+4. **Avoid installing two skills that do the same job.** Check [Pick one, not both](#pick-one-not-both).
 
-### Quero... → use
+| Rating | Meaning |
+|---|---|
+| ⭐ Recommended | Wide adoption and independent or published evidence that it works |
+| ✅ Situational | Solid, but niche, paid in part, or tied to a specific service |
+| 🧪 Unproven | Little evidence yet, test before relying on it |
 
-| Quero... | Use | |
-|---|---|:---:|
-| Auditar a segurança do meu código | [Cloudflare Security Audit](#cloudflare-security-audit) | ⭐ |
-| Criar uma UI nova sem cara de IA | [Taste Skill](#taste-skill) (mais caprichada) ou [Hallmark](#hallmark) (mais rápida) | ⭐ / ✅ |
-| Revisar e refinar uma UI que já existe | [Impeccable](#impeccable) | ⭐ |
-| Checar a UI contra boas práticas e acessibilidade | [Web Design Guidelines](#web-design-guidelines) | ⭐ |
-| Animações e gestos fluidos, estilo Apple | [Apple Design](#apple-design-emil-kowalski) | ⭐ |
-| Que o agente use os recursos atuais do navegador em vez de bibliotecas | [Modern Web Guidance](#modern-web-guidance) | ⭐ |
-| Um visual consistente desde o início | [Awesome DESIGN.md](#awesome-designmd) | ✅ |
-| Código 3D correto | [Three.js Skills](#threejs-skills) | ✅ |
-| Que o agente teste o app no navegador | [agent-browser](#agent-browser) ou [Playwright CLI](#playwright-cli) | ⭐ |
-| Menos código desnecessário | [Ponytail](#ponytail) | ⭐ |
-| Que o agente use a documentação atual das bibliotecas | [Context7](#context7) | ⭐ |
-| Esclarecer o pedido antes do agente codar | [Grilling](#grilling-grill-me-e-grill-with-docs) ou [Brainstorming](#brainstorming) | ⭐ |
-| Escrever um prompt pronto para colar em outra IA | [Prompt Master](#prompt-master) | ✅ |
-| Que o agente siga um processo de engenharia | [Superpowers](#superpowers) (automático) ou [Matt Pocock Skills](#matt-pocock-skills) (sob demanda) | ⭐ |
-| Criar ou melhorar minhas próprias skills | [Skill Creator](#skill-creator) | ⭐ |
-| Entender uma base de código grande | [Graphify](#graphify) | ✅ |
-| Memória entre sessões | [claude-mem](#claude-mem) | ✅ |
-| Descobrir skills novas | [find-skills](#find-skills) | ⭐ |
-| Medir a qualidade de um chatbot, RAG ou agente que estou construindo | [DeepEval](#deepeval) | ✅ |
-| Treinar, avaliar ou publicar modelos no Hugging Face | [Hugging Face Skills](#hugging-face-skills) | ✅ |
-| Fazer vídeo com código | [Remotion](#skills-do-remotion) ou [HyperFrames](#hyperframes) | ⭐ |
-| Um curta com visual marcante | [Lemo-Opuscar](#lemo-opuscar) | ⭐ |
-| Tirar cortes de vídeos longos | [Claude Shorts](#claude-shorts) ou [YouTube Clipper](#youtube-clipper) | 🧪 / ✅ |
-| Que o agente assista a um vídeo (imagem e fala) | [Claude Video](#claude-video) | ⭐ |
-| Pegar a transcrição de um vídeo do YouTube | [Baoyu YouTube Transcript](#baoyu-youtube-transcript) | ⭐ |
-| Roteiro, título e retenção para o meu canal | [YouTube Agent Skill](#youtube-agent-skill) | 🧪 |
-| Efeitos sonoros por texto | [Earshot](#earshot) | 🧪 |
-| Tirar a cara de IA de um texto | [Humanizer](#humanizer) | ⭐ |
-| Que o agente trabalhe no meu Obsidian | [Obsidian Skills](#obsidian-skills) | ⭐ |
-| Ler ou gerar PDF, Word, PowerPoint e Excel | [Documentos](#documentos-pdf-word-powerpoint-e-excel) | ⭐ |
-| Aprender um tema ao longo de semanas | [teach](#teach-matt-pocock) | ✅ |
-| Saber o que estão falando de um tema agora | [last30days](#last30days) | ✅ |
-| Fazer o marketing do meu produto | [Corey Haines Marketing Skills](#corey-haines-marketing-skills) | ⭐ |
+## Find a skill by goal
 
----
-
-## Escolha uma (não instale juntas)
-
-Algumas skills resolvem o mesmo problema. Usar duas ao mesmo tempo duplica instruções e gasta tokens à toa.
-
-| Problema | Opções | Como decidir |
+| I want to… | Use | Rating |
 |---|---|---|
-| **Design de UI** | Taste Skill · Impeccable · Hallmark | **Taste**: a mais detalhada, porém mais lenta e cara. **Impeccable**: melhor para criticar e refinar. **Hallmark**: foco em gerar telas novas. A **Web Design Guidelines** só revisa, então combina com qualquer uma delas. |
-| **Navegador** | agent-browser · Playwright CLI | **agent-browser**: mais rápido e econômico. **Playwright CLI**: caminho oficial se você já usa Playwright nos testes. |
-| **Processo de engenharia** | Superpowers · Matt Pocock Skills | **Superpowers**: age sozinho em toda sessão. **Matt Pocock**: comandos que você chama quando quer. |
-| **Esclarecer o pedido antes de codar** | Grilling · Brainstorming | **Grilling**: entrevista longa, sob demanda, que registra as decisões no repo. **Brainstorming**: automático, termina em especificação e plano. Já vem no Superpowers. |
-| **Memória entre sessões** | claude-mem · ECC | O ECC já tem memória própria. Se usar o ECC, dispense o claude-mem. |
-| **Base para vídeo** | Remotion · HyperFrames | **Remotion**: React, mas empresas acima de certo porte pagam licença. **HyperFrames**: HTML, sem cobrança para empresas. |
-| **Cortes para Shorts** | Claude Shorts · YouTube Clipper | **Claude Shorts**: dá nota aos trechos e serve melhor para conteúdo em português. **YouTube Clipper**: mais usado, mas as instruções são em chinês e as legendas bilíngues são chinês–inglês. |
+| Audit the security of my code | [Cloudflare Security Audit](#security) | ⭐ Recommended |
+| Build a new UI that does not look AI-made | [Taste Skill](#frontend) (more polished) or [Hallmark](#frontend) (faster) | ⭐ Recommended / ✅ Situational |
+| Review and refine an existing UI | [Impeccable](#frontend) | ⭐ Recommended |
+| Check a UI against best practices and accessibility | [Web Design Guidelines](#frontend) | ⭐ Recommended |
+| Fluid, Apple-style animations and gestures | [Apple Design](#frontend) | ⭐ Recommended |
+| Have the agent use current browser features instead of libraries | [Modern Web Guidance](#frontend) | ⭐ Recommended |
+| A consistent look from the start | [Awesome DESIGN.md](#frontend) | ✅ Situational |
+| Correct 3D code | [Three.js Skills](#frontend) | ✅ Situational |
+| Have the agent test the app in a browser | [agent-browser](#testing) or [Playwright CLI](#testing) | ⭐ Recommended |
+| Less unnecessary code | [Ponytail](#code-quality) | ⭐ Recommended |
+| Have the agent use current library documentation | [Context7](#code-quality) | ⭐ Recommended |
+| Clarify the request before the agent writes code | [Grilling](#workflow-and-engineering) or [Brainstorming](#workflow-and-engineering) | ⭐ Recommended |
+| Write a ready-to-paste prompt for another AI tool | [Prompt Master](#workflow-and-engineering) | ✅ Situational |
+| Have the agent follow an engineering process | [Superpowers](#workflow-and-engineering) (automatic) or [Matt Pocock Skills](#workflow-and-engineering) (on demand) | ⭐ Recommended |
+| Create or improve my own skills | [Skill Creator](#workflow-and-engineering) | ⭐ Recommended |
+| Understand a large codebase | [Graphify](#workflow-and-engineering) | ✅ Situational |
+| Memory across sessions | [claude-mem](#workflow-and-engineering) | ✅ Situational |
+| Discover new skills | [find-skills](#workflow-and-engineering) | ⭐ Recommended |
+| Measure the quality of a chatbot, RAG app or agent I am building | [DeepEval](#ai-and-machine-learning) | ✅ Situational |
+| Train, evaluate or publish models on Hugging Face | [Hugging Face Skills](#ai-and-machine-learning) | ✅ Situational |
+| Make video with code | [Remotion Skills](#video) or [HyperFrames](#video) | ⭐ Recommended |
+| A short film with a striking look | [Lemo-Opuscar](#video) | ⭐ Recommended |
+| Cut clips from long videos | [Claude Shorts](#video) or [YouTube Clipper](#youtube) | 🧪 Unproven / ✅ Situational |
+| Have the agent watch a video (frames and speech) | [Claude Video](#youtube) | ⭐ Recommended |
+| Get the transcript of a YouTube video | [Baoyu YouTube Transcript](#youtube) | ⭐ Recommended |
+| Script, title and retention for my channel | [YouTube Agent Skill](#youtube) | 🧪 Unproven |
+| Sound effects from text | [Earshot](#audio) | 🧪 Unproven |
+| Make a text sound less AI-written | [Humanizer](#productivity) | ⭐ Recommended |
+| Have the agent work in my Obsidian vault | [Obsidian Skills](#productivity) | ⭐ Recommended |
+| Read or create PDF, Word, PowerPoint and Excel files | [Document skills](#productivity) | ⭐ Recommended |
+| Learn a topic over several weeks | [teach](#productivity) | ✅ Situational |
+| Find out what people are saying about a topic right now | [last30days](#productivity) | ✅ Situational |
+| Market my product | [Corey Haines Marketing Skills](#marketing) | ⭐ Recommended |
 
----
+## Pick one, not both
 
-## Visão geral
+Some skills solve the same problem. Running two at once duplicates instructions and wastes tokens.
 
-`*` = tem partes opcionais pagas ou restrições (veja o detalhe de cada uma).
-
-#### 🔒 Segurança
-| Skill | Para quê | Custo | |
-|---|---|---|:---:|
-| [Cloudflare Security Audit](#cloudflare-security-audit) | Auditoria de segurança a fundo | Grátis | ⭐ |
-
-#### 🎨 Frontend
-| Skill | Para quê | Custo | |
-|---|---|---|:---:|
-| [Impeccable](#impeccable) | Revisar e refinar o design da UI | Grátis | ⭐ |
-| [Taste Skill](#taste-skill) | UI premium sem cara de IA | Grátis | ⭐ |
-| [Web Design Guidelines](#web-design-guidelines) | Revisar UI contra boas práticas | Grátis | ⭐ |
-| [Apple Design](#apple-design-emil-kowalski) | Interfaces e animações fluidas estilo Apple na web | Grátis | ⭐ |
-| [Modern Web Guidance](#modern-web-guidance) | APIs nativas e atuais da web, com suporte por navegador | Grátis | ⭐ |
-| [Awesome DESIGN.md](#awesome-designmd) | Design systems prontos para o agente seguir | Grátis | ✅ |
-| [Hallmark](#hallmark) | Gerar UI sem cara de IA | Grátis | ✅ |
-| [Image to Code](#image-to-code) | Gera a imagem do design e depois o código | Grátis* | ✅ |
-| [Three.js Skills](#threejs-skills) | Código 3D correto | Grátis | ✅ |
-| [Expo Skills](#expo-skills) | Apps Expo e React Native: do código ao EAS | Grátis* | 🧪 |
-
-#### 🗄️ Backend
-| Skill | Para quê | Custo | |
-|---|---|---|:---:|
-| [Cloudflare Skills](#cloudflare-skills) | Construir e operar apps na Cloudflare (Workers e mais) | Grátis* | ✅ |
-| [Supabase Agent Skills](#supabase-agent-skills) | Auth, RLS e Postgres no Supabase sem armadilhas | Grátis | ✅ |
-
-#### 🧪 Testes
-| Skill | Para quê | Custo | |
-|---|---|---|:---:|
-| [Playwright CLI](#playwright-cli) | Agente controla o navegador para testar | Grátis | ⭐ |
-| [agent-browser](#agent-browser) | Agente controla o navegador (rápido, em Rust) | Grátis* | ⭐ |
-
-#### 🧹 Qualidade de código
-| Skill | Para quê | Custo | |
-|---|---|---|:---:|
-| [Ponytail](#ponytail) | Menos código desnecessário | Grátis | ⭐ |
-| [Context7](#context7) | Documentação atual das bibliotecas, sem APIs inventadas | Grátis | ⭐ |
-
-#### ⚙️ Workflow e engenharia
-| Skill | Para quê | Custo | |
-|---|---|---|:---:|
-| [Matt Pocock Skills](#matt-pocock-skills) | TDD, diagnóstico, PRD | Grátis | ⭐ |
-| [Grilling](#grilling-grill-me-e-grill-with-docs) | Agente te interroga antes de codar | Grátis | ⭐ |
-| [find-skills](#find-skills) | Agente busca e instala skills para você | Grátis | ⭐ |
-| [Superpowers](#superpowers) | Processo de engenharia completo | Grátis | ⭐ |
-| [Brainstorming](#brainstorming) | Design aprovado com você antes de qualquer código | Grátis | ⭐ |
-| [Prompt Master](#prompt-master) | Transforma ideias soltas em um prompt pronto para qualquer IA | Grátis | ✅ |
-| [Skill Creator](#skill-creator) | Criar, testar e melhorar suas próprias skills | Grátis | ⭐ |
-| [Graphify](#graphify) | Mapa da base de código | Grátis* | ✅ |
-| [claude-mem](#claude-mem) | Memória entre sessões do agente | Grátis* | ✅ |
-
-#### 🤖 IA e machine learning
-| Skill | Para quê | Custo | |
-|---|---|---|:---:|
-| [DeepEval](#deepeval) | Evals de chatbots, RAG e agentes em Python | Grátis* | ✅ |
-| [Hugging Face Skills](#hugging-face-skills) | Modelos, datasets, Spaces e treino no Hugging Face | Grátis* | ✅ |
-
-#### 🎬 Vídeo
-| Skill | Para quê | Custo | |
-|---|---|---|:---:|
-| [Skills do Remotion](#skills-do-remotion) | Vídeo com React | Grátis* | ⭐ |
-| [HyperFrames](#hyperframes) | Vídeo com HTML | Grátis* | ⭐ |
-| [Lemo-Opuscar](#lemo-opuscar) | Curtas feitos só com código, em dezenas de estilos | Grátis | ⭐ |
-| [FFmpeg Skill](#ffmpeg-skill) | Edição local com FFmpeg | Grátis | 🧪 |
-| [Claude Shorts](#claude-shorts) | Cortes de vídeos longos | Grátis* | 🧪 |
-| [explainroo](#explainroo) | Vídeos explicativos narrados | Grátis* | 🧪 |
-| [Ghost Editor](#ghost-editor) | Reels de cabeça falante (Mac) | Grátis* | 🧪 |
-| [motion-video-kit](#motion-video-kit) | Comerciais para empresas | Grátis* | 🧪 |
-| [Motion Skills](#motion-skills) | Pacotes por tipo de vídeo | Grátis* | 🧪 |
-| [Awesome Claude Video Skills](#awesome-claude-video-skills) | Índice de skills de vídeo | Grátis | 🧪 |
-
-#### 📺 YouTube
-| Skill | Para quê | Custo | |
-|---|---|---|:---:|
-| [Claude Video](#claude-video) | O agente assiste a qualquer vídeo: quadros e transcrição | Grátis* | ⭐ |
-| [Baoyu YouTube Transcript](#baoyu-youtube-transcript) | Transcrição organizada em frases, com capítulos e falantes | Grátis | ⭐ |
-| [YouTube Agent Skill](#youtube-agent-skill) | Roteiro, título, retenção e mais para o seu canal | Grátis | 🧪 |
-| [YouTube Clipper](#youtube-clipper) | Cortes legendados de vídeos longos | Grátis | ✅ |
-
-#### 🔊 Áudio
-| Skill | Para quê | Custo | |
-|---|---|---|:---:|
-| [Earshot](#earshot) | Efeitos sonoros por texto | Grátis | 🧪 |
-| [Real SFX](#real-sfx-real-sound) | Trilha sonora realista | Grátis | 🧪 |
-
-#### 📝 Produtividade
-| Skill | Para quê | Custo | |
-|---|---|---|:---:|
-| [Humanizer](#humanizer) | Tira a "cara de IA" dos textos | Grátis | ⭐ |
-| [Obsidian Skills](#obsidian-skills) | Agente lê e escreve no seu vault do Obsidian | Grátis | ⭐ |
-| [Documentos](#documentos-pdf-word-powerpoint-e-excel) | Ler e gerar PDF, Word, PowerPoint e Excel de verdade | Grátis | ⭐ |
-| [teach](#teach-matt-pocock) | Agente te ensina um tema ao longo de várias sessões | Grátis | ✅ |
-| [last30days](#last30days) | O que estão falando de um tema nos últimos 30 dias | Grátis* | ✅ |
-
-#### 📣 Marketing
-| Skill | Para quê | Custo | |
-|---|---|---|:---:|
-| [Corey Haines Marketing Skills](#corey-haines-marketing-skills) | Pacote com dezenas de skills de marketing | Grátis | ⭐ |
-| [Marketing Psychology](#marketing-psychology) | Psicologia e vieses aplicados a marketing | Grátis | ✅ |
-
-#### 📦 Kits completos
-| Skill | Para quê | Custo | |
-|---|---|---|:---:|
-| [ECC](#ecc-everything-claude-code) | Sistema completo de agentes | Grátis | ✅ |
-
----
-
-## Como instalar
-
-Cada card traz o comando certo para aquela skill. Os comandos seguem três formatos:
-
-| Formato | Onde funciona | Exemplo |
+| Problem | Options | How to choose |
 |---|---|---|
-| `npx skills add` | Claude Code, Codex, Cursor e dezenas de outros agentes. Precisa do Node.js. | `npx skills add pbakaus/impeccable` |
-| `/plugin` | Só no Claude Code. Pode trazer, além das skills, comandos e hooks. | `/plugin install superpowers@claude-plugins-official` |
-| `git clone` | Qualquer agente que leia uma pasta de skills. Você copia a pasta à mão, como o card explica. | veja o card |
+| **UI design** | Taste Skill · Impeccable · Hallmark | **Taste**: the most detailed, but slower and more expensive. **Impeccable**: best for critiquing and refining. **Hallmark**: focused on generating new screens. **Web Design Guidelines** only reviews, so it pairs with any of them. |
+| **Browser** | agent-browser · Playwright CLI | **agent-browser**: faster and cheaper. **Playwright CLI**: the official route if you already use Playwright in your tests. |
+| **Engineering process** | Superpowers · Matt Pocock Skills | **Superpowers**: acts on its own in every session. **Matt Pocock**: commands you call when you want them. |
+| **Clarifying the request before coding** | Grilling · Brainstorming | **Grilling**: a long, on-demand interview that records decisions in the repository. **Brainstorming**: automatic, ends in a spec and a plan. Already included in Superpowers. |
+| **Memory across sessions** | claude-mem · ECC | ECC has its own memory. If you use ECC, skip claude-mem. |
+| **Base for video** | Remotion · HyperFrames | **Remotion**: React, but companies above a certain size pay for a license. **HyperFrames**: HTML, no charge for companies. |
+| **Clips for Shorts** | Claude Shorts · YouTube Clipper | **Claude Shorts**: scores the segments and works better for Portuguese-language content. **YouTube Clipper**: more widely used, but its instructions are in Chinese and its bilingual subtitles are Chinese–English. |
 
-- **Só neste projeto ou em todos:** o `npx skills add` instala no projeto atual. Com `-g` (ou `--global`), a skill vale para todos os projetos.
-- **Uma skill de um pacote grande:** adicione `--skill <nome>`, como em `npx skills add mattpocock/skills --skill=grill-me`. Sem isso, o instalador pergunta quais você quer.
-- **Usar:** peça a tarefa normalmente ou chame a skill pelo nome, com `/nome-da-skill`. Se o agente não a encontrar, abra uma sessão nova.
+## Catalog
 
-**Listar, atualizar e remover:**
-| | Instalada com `npx skills` | Instalada como plugin do Claude Code |
-|---|---|---|
-| Listar | `npx skills list` | `claude plugin list` |
-| Atualizar | `npx skills update` | `claude plugin update <plugin>` |
-| Remover | `npx skills remove <skill>` | `claude plugin uninstall <plugin>` |
+Each category has an overview table and one expandable entry per skill. `*` in the Cost column means optional paid parts or restrictions, explained in the entry.
 
-> [!WARNING]
-> Uma skill pode rodar comandos no seu computador. Instale só pelo repositório indicado no card e leia os avisos antes.
+## Security
 
-[↑ Índice](#índice)
+| Skill | What it does | Cost | Rating |
+|---|---|---|---|
+| [Cloudflare Security Audit](https://github.com/cloudflare/security-audit-skill) | In-depth security audit | Free | ⭐ Recommended |
 
----
+<details>
+<summary><b>Cloudflare Security Audit</b>: in-depth security audit</summary>
 
-## Segurança
+**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Codex, Copilot and others
 
-### Cloudflare Security Audit
-⭐ **Recomendada** · 💰 Grátis · 🧩 Claude Code, Codex, Copilot e outros
+Turns the agent into a security auditor focused on exploitable flaws with real impact.
 
-> Transforma o agente em um auditor de segurança focado em falhas exploráveis e com impacto real.
+**What it does:** runs in six phases with isolated subagents (reconnaissance, bug hunting, validation, report, structured output and independent verification). It produces a schema-validated JSON report, and the findings are checked by an agent that took no part in the search, which reduces false positives.
 
-**O que faz:** roda em seis fases com subagentes isolados (reconhecimento, caça às falhas, validação, relatório, saída estruturada e verificação independente). Gera um relatório em JSON validado por schema, com achados conferidos por um agente que não participou da busca, o que reduz falsos positivos.
-
-**Quando usar:** para uma revisão de segurança a fundo de apps web, APIs, serviços, CLIs, bibliotecas ou daemons. Abra o agente no repositório e peça uma auditoria. Para uma checagem rápida antes de um release, uma skill de checklist sai mais barata.
+**When to use:** for an in-depth security review of web apps, APIs, services, CLIs, libraries or daemons. Open the agent in the repository and ask for an audit. For a quick check before a release, a checklist skill is cheaper.
 
 > [!CAUTION]
-> Use só em código e sistemas seus ou que você tem autorização para auditar. Os resultados ficam fora do projeto, em `~/security-audit-skill/<repo>/run-N`.
+> Use it only on code and systems you own or are authorized to audit. Results are stored outside the project, in `~/security-audit-skill/<repo>/run-N`.
 
-**Instalar** (adicione `--global` para todos os projetos):
+**Install** (add `--global` for all projects)
+
 ```bash
 npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit
 ```
-🔗 [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) · MIT
 
-[↑ Índice](#índice)
+**Repository:** [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) · MIT
 
----
+</details>
+
+[↑ Back to top](#contents)
 
 ## Frontend
 
-### Impeccable
-⭐ **Recomendada** · 💰 Grátis · 🧩 Claude Code, Cursor, Codex, Gemini CLI e outros
+| Skill | What it does | Cost | Rating |
+|---|---|---|---|
+| [Impeccable](https://github.com/pbakaus/impeccable) | Review and refine UI design | Free | ⭐ Recommended |
+| [Taste Skill](https://github.com/Leonxlnx/taste-skill) | Premium UI that does not look AI-made | Free | ⭐ Recommended |
+| [Web Design Guidelines](https://github.com/vercel-labs/agent-skills) | Review UI against best practices | Free | ⭐ Recommended |
+| [Apple Design](https://github.com/emilkowalski/skills) | Fluid, Apple-style interfaces and animations on the web | Free | ⭐ Recommended |
+| [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) | Current native web APIs, with per-browser support | Free | ⭐ Recommended |
+| [Awesome DESIGN.md](https://github.com/VoltAgent/awesome-design-md) | Ready-made design systems for the agent to follow | Free | ✅ Situational |
+| [Hallmark](https://github.com/Nutlope/hallmark) | Generate UI that does not look AI-made | Free | ✅ Situational |
+| [Image to Code](https://github.com/Leonxlnx/taste-skill) | Generates a design image first, then the code | Free* | ✅ Situational |
+| [Three.js Skills](https://github.com/CloudAI-X/threejs-skills) | Correct 3D code | Free | ✅ Situational |
+| [Expo Skills](https://github.com/expo/skills) | Expo and React Native apps, from code to EAS | Free* | 🧪 Unproven |
 
-> Dá ao agente vocabulário e critério de designer para planejar, revisar e refinar interfaces.
+<details>
+<summary><b>Impeccable</b>: review and refine UI design</summary>
 
-**O que faz:** cobre tipografia, cor, espaçamento, responsividade e interações, com mais de 20 comandos e um detector local de antipadrões visuais.
+**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Cursor, Codex, Gemini CLI and others
 
-**Quando usar:** para dar acabamento a uma UI existente, revisá-la ou planejar uma nova. Comece com `/impeccable teach`, que configura o contexto de design do projeto.
+Gives the agent a designer's vocabulary and judgment to plan, review and refine interfaces.
 
-**Comandos principais:**
-| Comando | O que faz |
+**What it does:** covers typography, color, spacing, responsiveness and interactions, with more than 20 commands and a local detector for visual anti-patterns.
+
+**When to use:** to polish or review an existing UI, or to plan a new one. Start with `/impeccable teach`, which sets up the project's design context.
+
+**Commands:**
+
+| Command | What it does |
 |---|---|
-| `shape` | Planeja antes do código |
-| `audit` · `critique` | Avaliam a UI |
-| `polish` | Refina |
-| `document` | Gera um DESIGN.md |
-| `extract` | Puxa componentes e tokens para o design system |
+| `shape` | Plans before code |
+| `audit` · `critique` | Evaluate the UI |
+| `polish` | Refines |
+| `document` | Generates a DESIGN.md |
+| `extract` | Pulls components and tokens into the design system |
 
-**Instalar:**
+**Install**
+
 ```bash
 npx skills add pbakaus/impeccable
 ```
-No Claude Code também dá com `/plugin marketplace add pbakaus/impeccable`.
 
-🔗 [pbakaus/impeccable](https://github.com/pbakaus/impeccable) · Apache-2.0
+In Claude Code you can also use `/plugin marketplace add pbakaus/impeccable`.
 
-### Taste Skill
-⭐ **Recomendada** · 💰 Grátis, sem chave de API · 🧩 Claude Code, Codex, Cursor, Gemini CLI, Windsurf, Copilot e outros
+**Repository:** [pbakaus/impeccable](https://github.com/pbakaus/impeccable) · Apache-2.0
 
-> Skill "anti-slop" que faz o agente entregar interfaces com cara de premium em vez de genéricas.
+</details>
 
-**O que faz:** lê o briefing antes de desenhar e cobre layout, tipografia, cores, espaçamento e motion, com uma checagem final antes de entregar. Funciona com qualquer framework (React, Vue, Svelte etc.).
+<details>
+<summary><b>Taste Skill</b>: premium UI that does not look AI-made</summary>
 
-**Quando usar:** em landing pages, portfólios e redesigns. Rende mais se você der referências, palavras de "vibe" e o público-alvo no pedido.
+**Rating:** ⭐ Recommended · **Cost:** Free, no API key · **Works with:** Claude Code, Codex, Cursor, Gemini CLI, Windsurf, Copilot and others
+
+An "anti-slop" skill that makes the agent deliver interfaces that look premium instead of generic.
+
+**What it does:** reads the brief before designing and covers layout, typography, color, spacing and motion, with a final check before delivery. Works with any framework (React, Vue, Svelte and others).
+
+**When to use:** for landing pages, portfolios and redesigns. It works best when the request includes references, "vibe" words and the target audience.
+
+**Requirements:** Node 22+ and Chrome, Edge or Chromium
 
 > [!NOTE]
-> **Custo de uso:** é a mais detalhada das três skills de design (o SKILL.md tem cerca de 1.200 linhas), por isso é mais lenta e cara. Num teste independente, levou 13 turnos e US$ 2,28, contra 2 turnos e US$ 0,98 sem a skill. Veja [Escolha uma](#escolha-uma-não-instale-juntas).
+> **Usage cost:** it is the most detailed of the three design skills (the SKILL.md has about 1,200 lines), so it is slower and more expensive. In an independent test it took 13 turns and US$ 2.28, against 2 turns and US$ 0.98 without the skill. See [Pick one, not both](#pick-one-not-both).
 
 > [!WARNING]
-> A versão padrão (v2) é marcada como experimental. Para a original, instale `design-taste-frontend-v1`.
+> The default version (v2) is marked as experimental. For the original, install `design-taste-frontend-v1`.
 
-**Requisitos:** Node 22+ e Chrome, Edge ou Chromium
+**Install**
 
-**Instalar:**
 ```bash
 npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"
 ```
-🔗 [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)
 
-### Web Design Guidelines
-⭐ **Recomendada** · 💰 Grátis · 🧩 Claude Code, Codex, Cursor e outros
+**Repository:** [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)
 
-> Skill da Vercel que revisa o código da sua interface contra as Web Interface Guidelines dela.
+</details>
 
-**O que faz:** confere acessibilidade, UX, hierarquia visual, interações e formulários. A cada revisão, baixa a versão mais recente das regras, lê os arquivos que você indicar e aponta os problemas no formato `arquivo:linha`.
+<details>
+<summary><b>Web Design Guidelines</b>: review UI against best practices</summary>
 
-**Quando usar:** antes de publicar uma página, ou quando você pedir "revise minha UI", "cheque a acessibilidade" ou "audite o design". Se você não indicar arquivos, ela pergunta quais revisar.
+**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Codex, Cursor and others
 
-**Combina com:** Impeccable ou Taste. Ela só revisa e não desenha nada, então uma cria e a outra confere.
+Vercel's skill that reviews your interface code against its Web Interface Guidelines.
+
+**What it does:** checks accessibility, UX, visual hierarchy, interactions and forms. On each review it downloads the latest version of the rules, reads the files you point to and reports problems as `file:line`.
+
+**When to use:** before publishing a page, or when you ask "review my UI", "check accessibility" or "audit the design". If you do not name any files, it asks which ones to review.
+
+**Pairs well with:** Impeccable or Taste. It only reviews and never designs, so one creates and the other checks.
 
 > [!NOTE]
-> Precisa de internet, porque busca as regras atualizadas a cada uso.
+> Needs internet access, because it fetches the updated rules on every use.
 
-**Instalar:**
+**Install**
+
 ```bash
 npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines
 ```
-🔗 [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · MIT
 
-### Apple Design (Emil Kowalski)
-⭐ **Recomendada** · 💰 Grátis · 🧩 Claude Code, Codex, Cursor e outros
+**Repository:** [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · MIT
 
-> Traz para a web os princípios de interface e movimento que a Apple apresenta na WWDC.
+</details>
 
-**O que faz:** baseada principalmente na palestra "Designing Fluid Interfaces". Cobre interfaces guiadas por gestos, animações com mola (spring) que podem ser interrompidas no meio, continuidade de velocidade e inércia ao soltar um arraste, consistência espacial, materiais translúcidos e profundidade, tipografia (tamanho óptico, espaçamento entre letras e linhas) e respeito ao modo de movimento reduzido. Tudo com CSS, Pointer Events, `requestAnimationFrame` e bibliotecas como Motion/Framer Motion.
+<details>
+<summary><b>Apple Design (Emil Kowalski)</b>: fluid, Apple-style web motion</summary>
 
-**Quando usar:** ao construir ou revisar uma gaveta (sheet) arrastável, ações de deslizar, menus por gesto ou qualquer animação que precise parecer "física" e natural.
+**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Codex, Cursor and others
+
+Brings the interface and motion principles Apple presents at WWDC to the web.
+
+**What it does:** based mainly on the talk "Designing Fluid Interfaces". Covers gesture-driven interfaces, spring animations that can be interrupted midway, velocity continuity and momentum when a drag is released, spatial consistency, translucent materials and depth, typography (optical size, letter spacing and line height) and support for reduced motion. Everything uses CSS, Pointer Events, `requestAnimationFrame` and libraries such as Motion/Framer Motion.
+
+**When to use:** when building or reviewing a draggable sheet, swipe actions, gesture menus or any animation that should feel physical and natural.
+
+**Pairs well with** other skills by the same author:
+- `emil-design-eng`: the main one, about animation and design
+- `animate`: creates an animation with the right curve and duration
+- `review-animations` · `improve-animations`: audit the project's animations
+- `pick-ui-library`: picks reliable libraries instead of reinventing components
 
 > [!TIP]
-> Chamada sem uma pergunta concreta, ela só responde que está pronta, então já peça a interação que você quer. É para web: para apps nativos de iPhone e Mac, use a Apple HIG Skills.
+> Called without a concrete question, it only replies that it is ready, so ask for the interaction you want right away. It is for the web: for native iPhone and Mac apps, use Apple HIG Skills.
 
-**Combina com** outras skills do mesmo autor:
-- `emil-design-eng`: a principal, sobre animação e design
-- `animate`: cria uma animação escolhendo curva e duração certas
-- `review-animations` · `improve-animations`: auditam as animações do projeto
-- `pick-ui-library`: escolhe bibliotecas confiáveis em vez de reinventar componentes
+**Install**
 
-**Instalar:**
 ```bash
 npx skills add https://github.com/emilkowalski/skills --skill apple-design
-# ou o pacote inteiro:
+# or the whole pack:
 npx skills@latest add emilkowalski/skills
 ```
-🔗 [emilkowalski/skills](https://github.com/emilkowalski/skills) · MIT
 
-### Modern Web Guidance
-⭐ **Recomendada** · 💰 Grátis · 🧩 Claude Code, Codex, Cursor, Gemini CLI e outros
+**Repository:** [emilkowalski/skills](https://github.com/emilkowalski/skills) · MIT
 
-> Skill do time do Chrome que faz o agente usar os recursos atuais do navegador em vez de bibliotecas e gambiarras.
+</details>
 
-**O que faz:** antes de escrever HTML, CSS ou JavaScript de frontend, o agente busca em cerca de 200 guias a API nativa que resolve o problema (`<dialog>`, popover, view transitions, container queries e outras), com o suporte em cada navegador e um fallback quando falta suporte. Vem junto a skill `chrome-extensions`, para extensões Manifest V3 e publicação na Chrome Web Store.
+<details>
+<summary><b>Modern Web Guidance</b>: current native web APIs</summary>
 
-**Quando usar:** ao construir interfaces web, para o agente não reinventar o que o navegador já faz nem usar uma API sem suporte. Ela atua na hora de implementar; para revisar a UI pronta, use a [Web Design Guidelines](#web-design-guidelines).
+**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Codex, Cursor, Gemini CLI and others
 
-**📊 Adoção:** cerca de 108 mil instalações no skills.sh e versão nova toda semana. Nas avaliações publicadas pelo próprio Google, a taxa de acerto do Claude Code em tarefas de frontend sobe de 54% para 93% com a skill.
+A skill from the Chrome team that makes the agent use current browser features instead of libraries and workarounds.
+
+**What it does:** before writing frontend HTML, CSS or JavaScript, the agent searches about 200 guides for the native API that solves the problem (`<dialog>`, popover, view transitions, container queries and others), with support in each browser and a fallback where support is missing. It ships with a `chrome-extensions` skill for Manifest V3 extensions and Chrome Web Store publishing.
+
+**When to use:** when building web interfaces, so the agent does not reinvent what the browser already does or use an unsupported API. It acts while implementing; to review a finished UI, use Web Design Guidelines.
+
+**Adoption:** about 108k installs on skills.sh and a new version every week. In Google's own published evaluations, Claude Code's success rate on frontend tasks rises from 54% to 93% with the skill.
+
+**Requirements:** Node.js 22+
 
 > [!WARNING]
-> - **Telemetria ligada por padrão:** envia ao Google o nome do agente, os guias consultados e as buscas feitas. Para desligar, defina `DISABLE_TELEMETRY=1` ou passe `--telemetry=false`.
-> - A cada uso, a skill roda `npx modern-web-guidance@latest`, que baixa a versão mais recente do pacote.
-> - Ela se descreve como obrigatória em toda tarefa de HTML, CSS ou JS de frontend, então entra em quase todo pedido desse tipo.
+> - **Telemetry is on by default:** it sends Google the agent name, the guides consulted and the searches made. To turn it off, set `DISABLE_TELEMETRY=1` or pass `--telemetry=false`.
+> - On every use the skill runs `npx modern-web-guidance@latest`, which downloads the latest version of the package.
+> - It describes itself as mandatory for every frontend HTML, CSS or JS task, so it loads on almost every request of that kind.
 
-**Requisitos:** Node.js 22+
+**Install** (Claude Code)
 
-**Instalar (Claude Code):**
 ```
 /plugin marketplace add GoogleChrome/modern-web-guidance
 /plugin install modern-web-guidance@googlechrome
 ```
-Outros agentes:
+
+Other agents:
+
 ```bash
 npx skills add GoogleChrome/modern-web-guidance
 ```
-🔗 [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) · Apache-2.0
 
-### Awesome DESIGN.md
-✅ **Útil conforme o caso** · 💰 Grátis · 🧩 Qualquer agente que leia arquivos do projeto
+**Repository:** [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) · Apache-2.0
 
-> Biblioteca de arquivos DESIGN.md inspirados no visual de empresas conhecidas (Stripe, Linear, Vercel, Claude, Figma, IBM e outras).
+</details>
 
-**O que faz:** um DESIGN.md é um arquivo Markdown na raiz do projeto com os tokens de design (cores, tipografia, espaçamento) e a filosofia visual, que o agente segue ao criar interfaces. Trocar o arquivo muda o estilo do resultado sem mudar o prompt.
+<details>
+<summary><b>Awesome DESIGN.md</b>: ready-made design systems</summary>
 
-**Quando usar:** quando você quer um visual consistente e definido desde o início, em vez de deixar o agente escolher. Bom para MVPs, dashboards e landing pages.
+**Rating:** ✅ Situational · **Cost:** Free · **Works with:** any agent that reads project files
 
-**Como usar:**
-1. Escolha um estilo no repo (ou em getdesign.md)
-2. Salve como `DESIGN.md` na raiz do projeto
-3. Peça ao agente: *"construa esta página seguindo o DESIGN.md"*
+A library of DESIGN.md files inspired by the look of well-known companies (Stripe, Linear, Vercel, Claude, Figma, IBM and others).
 
-**Combina com:** Impeccable (`/impeccable document` gera um DESIGN.md do seu próprio projeto) e Web Design Guidelines (para revisar o resultado).
+**What it does:** a DESIGN.md is a Markdown file at the project root with the design tokens (colors, typography, spacing) and the visual philosophy, which the agent follows when building interfaces. Swapping the file changes the style of the result without changing the prompt.
+
+**When to use:** when you want a consistent, defined look from the start instead of letting the agent choose. Good for MVPs, dashboards and landing pages.
+
+**How to use:**
+1. Pick a style in the repository (or at getdesign.md).
+2. Save it as `DESIGN.md` at the project root.
+3. Ask the agent: *"build this page following DESIGN.md"*.
+
+**Pairs well with:** Impeccable (`/impeccable document` generates a DESIGN.md for your own project) and Web Design Guidelines (to review the result).
 
 > [!WARNING]
-> Use como ponto de partida e adapte à sua marca. Copiar o visual de uma empresa real em um produto público pode gerar problema de marca.
+> Use it as a starting point and adapt it to your brand. Copying a real company's look in a public product can cause trademark problems.
 
-**Instalar:** nada a instalar, é só copiar o arquivo.
+**Install:** nothing to install, just copy the file.
 
-🔗 [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md)
+**Repository:** [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md)
 
-### Hallmark
-✅ **Útil conforme o caso** · 💰 Grátis · 🧩 Claude Code, Codex, Cursor, OpenCode
+</details>
 
-> Impede que o agente gere interfaces com cara de "feitas por IA".
+<details>
+<summary><b>Hallmark</b>: generate UI that does not look AI-made</summary>
 
-**O que faz:** evita layouts, cores e tipografia genéricos e traz 50 temas prontos.
+**Rating:** ✅ Situational · **Cost:** Free · **Works with:** Claude Code, Codex, Cursor, OpenCode
 
-**Quando usar:** ao criar um app ou landing page nova, ou com os comandos `audit`, `redesign` e `study`. Foca em gerar telas novas, enquanto o Impeccable foca em criticar e refinar. Na maioria dos casos, uma das duas basta.
+Stops the agent from generating interfaces that look "made by AI".
 
-**Instalar ou atualizar:**
+**What it does:** avoids generic layouts, colors and typography, and includes 50 ready-made themes.
+
+**When to use:** when creating a new app or landing page, or with the `audit`, `redesign` and `study` commands. It focuses on generating new screens, while Impeccable focuses on critique and refinement. In most cases one of the two is enough.
+
+**Install** (also updates)
+
 ```bash
 npx skills add nutlope/hallmark
 ```
-🔗 [Nutlope/hallmark](https://github.com/Nutlope/hallmark) · MIT
 
-### Image to Code
-✅ **Útil conforme o caso** · 💰 Grátis (o gerador de imagens pode ser pago) · 🧩 Codex e Claude Code
+**Repository:** [Nutlope/hallmark](https://github.com/Nutlope/hallmark) · MIT
 
-> Gera primeiro uma imagem do design e só depois escreve o código, fiel a ela.
+</details>
 
-**O que faz:** antes de escrever código, o agente gera uma imagem da página, analisa essa imagem e implementa o frontend mantendo layout, espaçamento, ordem das seções, tipografia e estilo dos componentes. Assim o resultado não descamba para layouts genéricos.
+<details>
+<summary><b>Image to Code</b>: design image first, then code</summary>
 
-**Quando usar:** em landing pages, hero sections e páginas onde a fidelidade visual importa mais que a velocidade.
+**Rating:** ✅ Situational · **Cost:** Free (the image generator may be paid) · **Works with:** Codex and Claude Code
+
+Generates an image of the design first and only then writes code that matches it.
+
+**What it does:** before writing code, the agent generates an image of the page, analyzes it and implements the frontend keeping the layout, spacing, section order, typography and component style. This keeps the result from sliding into generic layouts.
+
+**When to use:** for landing pages, hero sections and pages where visual fidelity matters more than speed.
+
+**Pairs well with:** Taste Skill, by the same author.
 
 > [!WARNING]
-> Apesar do nome, ela **não** transforma um print seu em código: ela gera o design primeiro. A geração de imagem é obrigatória. Sem um gerador disponível, ela só descreve o design e a qualidade cai. Foi escrita pensando no Codex, que já gera imagens. No Claude Code, você precisa conectar um gerador.
+> Despite the name, it does **not** turn your screenshot into code: it generates the design first. Image generation is required. Without a generator available, it only describes the design and quality drops. It was written with Codex in mind, which already generates images. In Claude Code you need to connect a generator.
 
-**Combina com:** Taste Skill, do mesmo autor.
+**Install**
 
-**Instalar:**
 ```bash
 npx skills add https://github.com/Leonxlnx/taste-skill --skill image-to-code
 ```
-🔗 [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (`skills/image-to-code-skill`) · MIT
 
-### Three.js Skills
-✅ **Útil conforme o caso** · 💰 Grátis
+**Repository:** [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (`skills/image-to-code-skill`) · MIT
 
-> Conhecimento preciso da API do Three.js para o agente parar de inventar código 3D.
+</details>
 
-**O que faz:** cobre construtores, imports, padrões e performance, dividido por tema: fundamentos, loaders (GLTF, Draco), animação, shaders, pós-processamento e interação.
+<details>
+<summary><b>Three.js Skills</b>: correct 3D code</summary>
 
-**Quando usar:** em projetos web com cenas 3D, modelos, shaders ou efeitos.
+**Rating:** ✅ Situational · **Cost:** Free
 
-**Instalar:** clone o repo e copie a pasta `.claude/skills` para o seu projeto.
+Accurate knowledge of the Three.js API so the agent stops inventing 3D code.
 
-🔗 [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) · MIT
+**What it does:** covers constructors, imports, patterns and performance, split by topic: fundamentals, loaders (GLTF, Draco), animation, shaders, post-processing and interaction.
 
-### Expo Skills
-🧪 **Pouco avaliada** · 💰 Grátis* · 🧩 Claude Code, Codex, Cursor, OpenCode, GitHub Copilot, Windsurf, Gemini e outros
+**When to use:** in web projects with 3D scenes, models, shaders or effects.
 
-> Skills da Expo para criar, publicar, atualizar e depurar apps Expo e React Native.
+**Install:** clone the repository and copy the `.claude/skills` folder into your project.
 
-**O que faz:** reúne skills para Expo Router, animações, UI nativa, busca de dados, módulos nativos, upgrade de SDK e EAS (builds, lojas, EAS Update, workflows). A skill de EAS Update manda usar `update:configure` em vez de escrever `updates.url` e `runtimeVersion` à mão, e explica quando basta uma atualização OTA e quando é preciso um novo build.
+**Repository:** [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) · MIT
 
-**Quando usar:** em qualquer tarefa com Expo ou EAS, como montar telas com Expo Router, configurar atualizações OTA, subir para a TestFlight ou migrar de SDK. A skill `expo-overview` serve de porta de entrada e indica a skill certa.
+</details>
+
+<details>
+<summary><b>Expo Skills</b>: Expo and React Native, from code to EAS</summary>
+
+**Rating:** 🧪 Unproven · **Cost:** Free* · **Works with:** Claude Code, Codex, Cursor, OpenCode, GitHub Copilot, Windsurf, Gemini and others
+
+Expo's skills to build, publish, update and debug Expo and React Native apps.
+
+**What it does:** skills for Expo Router, animations, native UI, data fetching, native modules, SDK upgrades and EAS (builds, stores, EAS Update, workflows). The EAS Update skill says to use `update:configure` instead of writing `updates.url` and `runtimeVersion` by hand, and explains when an OTA update is enough and when a new build is needed.
+
+**When to use:** for any Expo or EAS task, such as building screens with Expo Router, setting up OTA updates, uploading to TestFlight or upgrading the SDK. The `expo-overview` skill is the entry point and points to the right skill.
 
 > [!NOTE]
-> As skills do grupo de serviços usam o EAS, que tem plano gratuito e limites ou planos pagos. Cada uma abre com um aviso de custo. Builds locais são gratuitos.
+> - The service skills use EAS, which has a free plan with limits and paid plans. Each one opens with a cost notice. Local builds are free.
+> - The plugin includes Expo's MCP server, which connects to an external address.
 
-> [!NOTE]
-> O plugin inclui o servidor MCP da Expo, que se conecta a um endereço externo.
+**Install**
 
-**Instalar:**
 ```bash
 npx skills@latest add expo/skills --skill '*'
 ```
-No Claude Code, também dá para instalar o plugin:
+
+In Claude Code you can also install the plugin:
+
 ```bash
 claude plugin install expo@claude-plugins-official
 ```
-🔗 [expo/skills](https://github.com/expo/skills) · MIT
 
-[↑ Índice](#índice)
+**Repository:** [expo/skills](https://github.com/expo/skills) · MIT
 
----
+</details>
+
+[↑ Back to top](#contents)
 
 ## Backend
 
-### Cloudflare Skills
-✅ **Útil conforme o caso** · 💰 Grátis* · 🧩 Claude Code, Codex, Cursor, VS Code/GitHub Copilot, OpenCode
+| Skill | What it does | Cost | Rating |
+|---|---|---|---|
+| [Cloudflare Skills](https://github.com/cloudflare/skills) | Build and run apps on Cloudflare (Workers and more) | Free* | ✅ Situational |
+| [Supabase Agent Skills](https://github.com/supabase/agent-skills) | Auth, RLS and Postgres on Supabase without the usual traps | Free | ✅ Situational |
 
-> Skills oficiais da Cloudflare para criar apps em Workers, no Agents SDK e no resto da plataforma.
+<details>
+<summary><b>Cloudflare Skills</b>: build and run apps on Cloudflare</summary>
 
-**O que faz:** ajuda o agente a escolher os produtos da Cloudflare para o que você descreve e a decidir entre a CLI `cf` e o Wrangler conforme o projeto. Cobre Workers, Durable Objects, Turnstile, Cloudflare One e outros. Manda consultar a documentação atual antes de citar limites ou campos de API e usar `--dry-run` antes de comandos que alteram recursos.
+**Rating:** ✅ Situational · **Cost:** Free* · **Works with:** Claude Code, Codex, Cursor, VS Code/GitHub Copilot, OpenCode
 
-**Quando usar:** ao começar ou manter um projeto na Cloudflare, ao investigar uma página de erro 52x ou 1xxx, ou quando um agente precisa acessar uma URL protegida pelo Cloudflare Access usando service token.
+Cloudflare's official skills for building apps on Workers, the Agents SDK and the rest of the platform.
+
+**What it does:** helps the agent pick Cloudflare products for what you describe and choose between the `cf` CLI and Wrangler for each project. Covers Workers, Durable Objects, Turnstile, Cloudflare One and others. It tells the agent to check the current documentation before quoting limits or API fields, and to use `--dry-run` before commands that change resources.
+
+**When to use:** when starting or maintaining a project on Cloudflare, investigating a 52x or 1xxx error page, or when an agent needs to reach a URL protected by Cloudflare Access with a service token.
 
 > [!NOTE]
-> O plugin inclui o servidor MCP oficial da Cloudflare, que se conecta a um endereço externo. As skills são gratuitas, mas os produtos da plataforma têm preços próprios.
+> The plugin includes Cloudflare's official MCP server, which connects to an external address. The skills are free, but the platform's products have their own pricing.
 
-**Instalar:**
+**Install**
+
 ```bash
 npx skills add https://github.com/cloudflare/skills
 ```
-No Claude Code, também dá para usar o marketplace de plugins:
-```bash
+
+In Claude Code you can also use the plugin marketplace:
+
+```
 /plugin marketplace add cloudflare/skills
 /plugin install cloudflare@cloudflare
 ```
-🔗 [cloudflare/skills](https://github.com/cloudflare/skills) · Apache-2.0
 
-### Supabase Agent Skills
-✅ **Útil conforme o caso** · 💰 Grátis · 🧩 Claude Code, GitHub Copilot, Cursor, Cline e outros
+**Repository:** [cloudflare/skills](https://github.com/cloudflare/skills) · Apache-2.0
 
-> Skills da Supabase para trabalhar com Auth, RLS, Edge Functions e Postgres sem cair em armadilhas de segurança.
+</details>
 
-**O que faz:** a skill `supabase` manda conferir o changelog e a documentação atual antes de implementar, verificar cada correção com uma consulta de teste e seguir um checklist de segurança. O checklist inclui não usar `user_metadata` em decisões de autorização, ativar RLS nas tabelas expostas e criar views com `security_invoker`. A `supabase-postgres-best-practices` traz regras de índices, conexões, bloqueios e RLS, com exemplos de SQL errado e certo.
+<details>
+<summary><b>Supabase Agent Skills</b>: Auth, RLS and Postgres on Supabase</summary>
 
-**Quando usar:** ao mexer em qualquer produto da Supabase, ao depurar login, sessões, JWT ou RLS, ao escrever migrations e ao investigar consultas lentas.
+**Rating:** ✅ Situational · **Cost:** Free · **Works with:** Claude Code, GitHub Copilot, Cursor, Cline and others
+
+Supabase's skills for working with Auth, RLS, Edge Functions and Postgres without falling into security traps.
+
+**What it does:** the `supabase` skill tells the agent to check the changelog and current documentation before implementing, verify each fix with a test query and follow a security checklist. The checklist includes not using `user_metadata` in authorization decisions, enabling RLS on exposed tables and creating views with `security_invoker`. `supabase-postgres-best-practices` adds rules on indexes, connections, locking and RLS, with examples of wrong and right SQL.
+
+**When to use:** when working with any Supabase product, debugging login, sessions, JWT or RLS, writing migrations or investigating slow queries.
 
 > [!NOTE]
-> O plugin inclui o servidor MCP da Supabase, que se conecta a um endereço externo.
+> The plugin includes Supabase's MCP server, which connects to an external address.
 
-**Instalar:**
+**Install**
+
 ```bash
 npx skills add supabase/agent-skills
 ```
-🔗 [supabase/agent-skills](https://github.com/supabase/agent-skills) · MIT
 
-[↑ Índice](#índice)
+**Repository:** [supabase/agent-skills](https://github.com/supabase/agent-skills) · MIT
 
----
+</details>
 
-## Testes
+[↑ Back to top](#contents)
 
-> 💡 **agent-browser** e **Playwright CLI** fazem praticamente o mesmo trabalho. Escolha um.
+## Testing
 
-### Playwright CLI
-⭐ **Recomendada** · 💰 Grátis · 🧩 Claude Code, GitHub Copilot, Cursor e outros
+| Skill | What it does | Cost | Rating |
+|---|---|---|---|
+| [Playwright CLI](https://github.com/microsoft/playwright-cli) | The agent drives a browser to test | Free | ⭐ Recommended |
+| [agent-browser](https://github.com/vercel-labs/agent-browser) | The agent drives a browser (fast, written in Rust) | Free* | ⭐ Recommended |
 
-> Skill oficial da Microsoft para o agente controlar um navegador de verdade.
+> [!TIP]
+> **agent-browser** and **Playwright CLI** do almost the same job. Pick one.
 
-**O que faz:** ensina o agente a usar o `playwright-cli` para abrir páginas, clicar, preencher formulários, tirar screenshots, ler o console e as requisições de rede e rodar código Playwright direto na página. A árvore de acessibilidade é salva em disco e o agente recebe só um resumo, o que gasta bem menos tokens que o Playwright MCP.
+<details>
+<summary><b>Playwright CLI</b>: the agent drives a browser to test</summary>
 
-**Quando usar:** para o agente testar o que acabou de construir (fluxos, formulários, validações), reproduzir bugs, conferir a UI visualmente ou automatizar tarefas em sites.
+**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, GitHub Copilot, Cursor and others
+
+Microsoft's official skill for the agent to control a real browser.
+
+**What it does:** teaches the agent to use `playwright-cli` to open pages, click, fill in forms, take screenshots, read the console and network requests, and run Playwright code directly on the page. The accessibility tree is saved to disk and the agent receives only a summary, which uses far fewer tokens than the Playwright MCP.
+
+**When to use:** for the agent to test what it just built (flows, forms, validation), reproduce bugs, check the UI visually or automate tasks on websites.
+
+**Requirements:** Node and a browser installed by Playwright (`npx playwright install chromium`)
 
 > [!NOTE]
-> **CLI x MCP:** os dois fazem a mesma coisa, mas a Microsoft fez o CLI pensando em agentes de código, por ser mais econômico. Use um só.
+> **CLI vs MCP:** both do the same thing, but Microsoft built the CLI for coding agents because it is cheaper to run. Use only one.
 
-**Requisitos:** Node e um navegador instalado pelo Playwright (`npx playwright install chromium`)
+**Install** (in the current project)
 
-**Instalar** (no projeto atual):
 ```bash
 npm install -g @playwright/cli
 playwright-cli install --skills
-# alternativa:
+# alternative:
 npx skills add https://github.com/microsoft/playwright-cli --skill playwright-cli
 ```
-🔗 [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli)
 
-### agent-browser
-⭐ **Recomendada** · 💰 Grátis e local (integrações na nuvem são pagas e opcionais) · 🧩 Claude Code, Codex, Cursor e qualquer agente que leia SKILL.md
+**Repository:** [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli)
 
-> CLI da Vercel, feita em Rust, para o agente controlar um Chrome de verdade. É a skill mais instalada do skills.sh.
+</details>
 
-**O que faz:** abre páginas, clica, preenche formulários, extrai texto e dados, tira screenshots e espera elementos. Em vez de ler o HTML bruto, o agente recebe uma "foto" da árvore de acessibilidade com referências curtas para cada elemento (`@e1`, `@e2`...) e usa essas referências para interagir, gastando cerca de 200 a 400 tokens por página. Não depende de Playwright nem Puppeteer.
+<details>
+<summary><b>agent-browser</b>: fast browser control, written in Rust</summary>
 
-**Quando usar:** para testar fluxos de ponta a ponta em um site rodando, automatizar tarefas web de vários passos ou extrair dados de páginas atrás de um login seu.
+**Rating:** ⭐ Recommended · **Cost:** Free and local (cloud integrations are paid and optional) · **Works with:** Claude Code, Codex, Cursor and any agent that reads SKILL.md
 
-**Por que esta e não o Playwright CLI:** é mais rápida e econômica. Prefira o Playwright CLI se você já usa Playwright nos testes.
+Vercel's CLI, written in Rust, for the agent to control a real Chrome. It is the most installed skill on skills.sh.
+
+**What it does:** opens pages, clicks, fills in forms, extracts text and data, takes screenshots and waits for elements. Instead of reading raw HTML, the agent gets a snapshot of the accessibility tree with short references for each element (`@e1`, `@e2`...) and uses them to interact, spending about 200 to 400 tokens per page. It does not depend on Playwright or Puppeteer.
+
+**When to use:** to test end-to-end flows on a running site, automate multi-step web tasks or extract data from pages behind your own login.
+
+**Compared with Playwright CLI:** faster and cheaper. Prefer Playwright CLI if you already use Playwright in your tests.
 
 > [!NOTE]
-> A skill instalada é só um ponteiro. As instruções vêm do próprio CLI (`agent-browser skills get core`), então ficam sempre em dia com a versão instalada. As integrações com Vercel Sandbox e AWS AgentCore são pagas.
+> The installed skill is only a pointer. The instructions come from the CLI itself (`agent-browser skills get core`), so they always match the installed version. The Vercel Sandbox and AWS AgentCore integrations are paid.
 
-**Instalar** (baixa o Chrome na primeira vez):
+**Install** (downloads Chrome the first time)
+
 ```bash
 npm i -g agent-browser && agent-browser install
 npx skills add vercel-labs/agent-browser
-# no Mac também dá com:
+# on a Mac you can also use:
 brew install agent-browser
 ```
-🔗 [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) · Apache-2.0
 
-[↑ Índice](#índice)
+**Repository:** [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) · Apache-2.0
 
----
+</details>
 
-## Qualidade de código
+[↑ Back to top](#contents)
 
-### Ponytail
-⭐ **Recomendada** · 💰 Grátis · 🧩 Claude Code, Codex, Cursor, OpenCode, Gemini e outros
+## Code quality
 
-> Faz o agente escrever o mínimo de código necessário.
+| Skill | What it does | Cost | Rating |
+|---|---|---|---|
+| [Ponytail](https://github.com/DietrichGebert/ponytail) | Less unnecessary code | Free | ⭐ Recommended |
+| [Context7](https://github.com/upstash/context7) | Current library docs, no invented APIs | Free | ⭐ Recommended |
 
-**O que faz:** prioriza o que já existe (HTML nativo, biblioteca padrão, dependências do projeto), mantendo validação, tratamento de erros, segurança e acessibilidade. Os atalhos ficam marcados com um comentário `ponytail:`.
+<details>
+<summary><b>Ponytail</b>: less unnecessary code</summary>
 
-**Quando usar:** quando o agente cria abstrações, classes e libs desnecessárias, ou para gastar menos tokens e tempo.
+**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Codex, Cursor, OpenCode, Gemini and others
 
-**Comandos:**
-| Comando | O que faz |
+Makes the agent write the minimum code needed.
+
+**What it does:** prefers what already exists (native HTML, the standard library, the project's dependencies) while keeping validation, error handling, security and accessibility. Shortcuts are marked with a `ponytail:` comment.
+
+**When to use:** when the agent creates unnecessary abstractions, classes and libraries, or to save tokens and time.
+
+**Commands:**
+
+| Command | What it does |
 |---|---|
-| `/ponytail` | Ativa (`/ponytail off` desliga) |
-| `/ponytail-review` · `/ponytail-audit` | Apontam o que cortar |
-| `/ponytail-debt` | Lista atalhos pendentes |
-| `/ponytail-help` | Ajuda |
+| `/ponytail` | Turns it on (`/ponytail off` turns it off) |
+| `/ponytail-review` · `/ponytail-audit` | Point out what to cut |
+| `/ponytail-debt` | Lists pending shortcuts |
+| `/ponytail-help` | Help |
 
-**📊 Resultado real:** o autor diz que o código cai cerca de 54%. Um teste independente da JetBrains mediu cerca de 15% a menos de código e 10% a menos de custo, com ganho maior onde o agente exageraria.
+**Evidence:** the author says code shrinks by about 54%. An independent JetBrains test measured about 15% less code and 10% lower cost, with larger gains where the agent would otherwise overbuild.
 
-**Instalar (Claude Code)** — precisa do Node no PATH:
+**Install** (Claude Code, needs Node on the PATH)
+
 ```
 /plugin marketplace add DietrichGebert/ponytail
 /plugin install ponytail@ponytail
 ```
-🔗 [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) · MIT
 
-### Context7
-⭐ **Recomendada** · 💰 Grátis (com conta; o login aumenta os limites) · 🧩 Claude Code, Cursor, OpenCode e qualquer agente com terminal ou MCP
+**Repository:** [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) · MIT
 
-> Busca a documentação atual da biblioteca antes de o agente escrever código, para ele não inventar APIs nem usar versões antigas.
+</details>
 
-**O que faz:** quando você vai usar uma biblioteca, o agente consulta a documentação atualizada dela num índice hospedado pela Upstash, em vez de confiar no que aprendeu no treino. Funciona de dois jeitos:
-| Modo | Como funciona |
+<details>
+<summary><b>Context7</b>: current library docs, no invented APIs</summary>
+
+**Rating:** ⭐ Recommended · **Cost:** Free (account required; signing in raises the limits) · **Works with:** Claude Code, Cursor, OpenCode and any agent with a terminal or MCP
+
+Fetches the current documentation of a library before the agent writes code, so it does not invent APIs or use old versions.
+
+**What it does:** when you use a library, the agent looks up its current documentation in an index hosted by Upstash instead of relying on what it learned in training. It works in two ways:
+
+| Mode | How it works |
 |---|---|
-| **Skill + CLI** (`ctx7`) | O agente roda `ctx7 library` e `ctx7 docs` no terminal. Não precisa de MCP. |
-| **Servidor MCP** | O agente chama as ferramentas do Context7 diretamente |
+| **Skill + CLI** (`ctx7`) | The agent runs `ctx7 library` and `ctx7 docs` in the terminal. No MCP needed. |
+| **MCP server** | The agent calls the Context7 tools directly |
 
-Dá para apontar a biblioteca exata no pedido, como *"use context7 com /vercel/next.js para o app router"*. O `ctx7` também busca, instala e gera skills (`ctx7 skills search`, `ctx7 skills suggest`), o que ajuda na curadoria deste repositório.
+You can name the exact library in the request, such as *"use context7 with /vercel/next.js for the app router"*. `ctx7` also searches, installs and generates skills (`ctx7 skills search`, `ctx7 skills suggest`), which helps with curating this repository.
 
-**Quando usar:** em projetos com bibliotecas que mudam rápido, ou quando você vai atualizar para uma versão mais nova que o conhecimento do modelo.
+**When to use:** in projects with fast-moving libraries, or when upgrading to a version newer than the model's knowledge.
 
-**📊 Resultado real:** num teste independente com uma versão de SDK mais nova que o modelo, o Claude Code acertou 0 de 9 tentativas sem o Context7 e 7 de 9 com ele.
+**Evidence:** in an independent test with an SDK version newer than the model, Claude Code got 0 of 9 attempts right without Context7 and 7 of 9 with it.
 
-**MCP ou CLI?** Os dois gastam pouco contexto. Use o MCP onde o agente suporta MCP, e a skill com CLI em qualquer agente que tenha terminal.
+**MCP or CLI?** Both use little context. Use the MCP where the agent supports MCP, and the skill with the CLI in any agent that has a terminal.
 
 > [!WARNING]
-> - O setup faz login na sua conta Context7 e cria uma chave de API.
-> - Suas consultas vão para os servidores do Context7, então evite colar código confidencial nos pedidos.
-> - Existem cópias do repositório em outras contas. Use o da `upstash`.
+> - Setup signs in to your Context7 account and creates an API key.
+> - Your queries go to Context7's servers, so avoid pasting confidential code into requests.
+> - Copies of the repository exist under other accounts. Use the one from `upstash`.
 
-**Instalar (Claude Code)** — escolha CLI ou MCP; com `--cli`, vai direto para a skill:
+**Install** (Claude Code; choose CLI or MCP, and `--cli` goes straight to the skill)
+
 ```bash
 npx ctx7 setup --claude
 ```
-Ou como plugin:
+
+Or as a plugin:
+
 ```
 /plugin marketplace add upstash/context7
 /plugin install context7@context7-marketplace
 ```
-Outros agentes: troque `--claude` por `--cursor`, `--opencode` ou `--universal`. Para remover: `npx ctx7 remove`.
 
-🔗 [upstash/context7](https://github.com/upstash/context7) · MIT
+Other agents: replace `--claude` with `--cursor`, `--opencode` or `--universal`. To remove: `npx ctx7 remove`.
 
-[↑ Índice](#índice)
+**Repository:** [upstash/context7](https://github.com/upstash/context7) · MIT
 
----
+</details>
 
-## Workflow e engenharia
+[↑ Back to top](#contents)
 
-### Matt Pocock Skills
-⭐ **Recomendada** · 💰 Grátis · 🧩 Claude Code, Codex e outros
+## Workflow and engineering
 
-> As skills que o Matt Pocock usa no dia a dia para engenharia de verdade, não vibe coding.
+| Skill | What it does | Cost | Rating |
+|---|---|---|---|
+| [Matt Pocock Skills](https://github.com/mattpocock/skills) | TDD, diagnosis, PRD | Free | ⭐ Recommended |
+| [Grilling](https://github.com/mattpocock/skills) | The agent questions you before coding | Free | ⭐ Recommended |
+| [find-skills](https://github.com/vercel-labs/skills) | The agent finds and installs skills for you | Free | ⭐ Recommended |
+| [Superpowers](https://github.com/obra/superpowers) | A complete engineering process | Free | ⭐ Recommended |
+| [Brainstorming](https://github.com/obra/superpowers) | A design you approve before any code | Free | ⭐ Recommended |
+| [Skill Creator](https://github.com/anthropics/claude-plugins-official) | Create, test and improve your own skills | Free | ⭐ Recommended |
+| [Prompt Master](https://github.com/nidhinjs/prompt-master) | Turns loose ideas into a ready prompt for any AI tool | Free | ✅ Situational |
+| [Graphify](https://github.com/safishamsi/graphify) | A map of the codebase | Free* | ✅ Situational |
+| [claude-mem](https://github.com/thedotmack/claude-mem) | Memory across agent sessions | Free* | ✅ Situational |
 
-**O que faz:** corrige falhas comuns dos agentes, como não entender o pedido ou estruturar mal o código. Você escolhe quais instalar:
+<details>
+<summary><b>Matt Pocock Skills</b>: TDD, diagnosis, PRD</summary>
 
-| Skill | O que faz |
+**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Codex and others
+
+The skills Matt Pocock uses day to day for disciplined engineering work.
+
+**What it does:** fixes common agent failures, such as misreading the request or structuring code poorly. You choose which ones to install:
+
+| Skill | What it does |
 |---|---|
-| `tdd` | Ciclo red-green-refactor, uma fatia vertical por vez |
-| `diagnose` | Investiga bugs difíceis e regressões de performance com método (reproduzir, minimizar, hipóteses, instrumentar, corrigir, teste de regressão) |
-| `to-prd` | Transforma a conversa em um PRD |
-| `improve-codebase-architecture` | Aponta melhorias de design e gera um relatório em HTML |
-| `zoom-out` | Visão de alto nível de um trecho de código desconhecido |
-| `git-guardrails-claude-code` | Hooks que bloqueiam comandos git perigosos (push, reset --hard, clean) |
-| `caveman` | Respostas ultracomprimidas, com cerca de 75% menos tokens |
-| `ask-matt` | Indica qual skill serve para a sua situação |
+| `tdd` | Red-green-refactor cycle, one vertical slice at a time |
+| `diagnose` | Investigates hard bugs and performance regressions methodically (reproduce, minimize, hypothesize, instrument, fix, regression test) |
+| `to-prd` | Turns the conversation into a PRD |
+| `improve-codebase-architecture` | Points out design improvements and produces an HTML report |
+| `zoom-out` | High-level view of an unfamiliar piece of code |
+| `git-guardrails-claude-code` | Hooks that block dangerous git commands (push, reset --hard, clean) |
+| `caveman` | Ultra-compressed replies, with about 75% fewer tokens |
+| `ask-matt` | Tells you which skill fits your situation |
 
-Também fazem parte do pacote: [Grilling](#grilling-grill-me-e-grill-with-docs) e [teach](#teach-matt-pocock).
+[Grilling](#workflow-and-engineering) and [teach](#productivity) are also part of the pack.
 
-**Quando usar:** em projetos sérios, quando você quer que o agente siga um processo (PRD, issues, TDD, diagnóstico) em vez de sair codando. Se você já usa o Superpowers, escolha um dos dois.
+**When to use:** in serious projects, when you want the agent to follow a process (PRD, issues, TDD, diagnosis) before writing code. If you already use Superpowers, pick one of the two.
 
-**Instalar:**
+**Install**
+
 ```bash
 npx skills@latest add mattpocock/skills
 ```
-Escolha as skills (inclua `setup-matt-pocock-skills`) e rode `/setup-matt-pocock-skills` uma vez por repo.
 
-🔗 [mattpocock/skills](https://github.com/mattpocock/skills)
+Pick the skills (include `setup-matt-pocock-skills`) and run `/setup-matt-pocock-skills` once per repository.
 
-### Grilling (grill-me e grill-with-docs)
-⭐ **Recomendada** · 💰 Grátis · 🧩 Claude Code, Codex e outros
+**Repository:** [mattpocock/skills](https://github.com/mattpocock/skills)
 
-> Em vez de sair codando, o agente te interroga sobre o plano até cada decisão estar resolvida.
+</details>
 
-**O que faz:** faz perguntas detalhadas sobre o plano ou design, uma rodada por vez e sempre com uma resposta recomendada, até cada ramo da árvore de decisões estar resolvido. Ataca a causa mais comum de erro do agente: o pedido mal explicado.
+<details>
+<summary><b>Grilling (grill-me and grill-with-docs)</b>: the agent questions you first</summary>
 
-| Comando | O que faz |
+**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Codex and others
+
+Before any code is written, the agent questions you about the plan until every decision is settled.
+
+**What it does:** asks detailed questions about the plan or design, one round at a time and always with a recommended answer, until every branch of the decision tree is resolved. It targets the most common cause of agent mistakes: a poorly explained request.
+
+**Commands:**
+
+| Command | What it does |
 |---|---|
-| `/grill-me` | Só a entrevista. Serve para qualquer plano, inclusive fora de código. |
-| `/grill-with-docs` | A mesma entrevista aplicada ao repositório. Confronta o plano com o modelo de domínio e, conforme as decisões fecham, atualiza o glossário (`CONTEXT.md`) e registra ADRs (`docs/adr/`). |
+| `/grill-me` | The interview only. Works for any plan, including outside code. |
+| `/grill-with-docs` | The same interview applied to the repository. It checks the plan against the domain model and, as decisions close, updates the glossary (`CONTEXT.md`) and records ADRs (`docs/adr/`). |
 
-**Quando usar:** antes de começar uma feature ou mudança grande. É o primeiro passo do fluxo do Matt: **grill-with-docs → spec → tickets → implementação → code review**.
+**When to use:** before starting a feature or a large change. It is the first step of Matt's flow: **grill-with-docs → spec → tickets → implementation → code review**.
 
-**Grilling x Brainstorming:** os dois esclarecem o pedido antes de codar. O Grilling é sob demanda e registra as decisões no repo. O [Brainstorming](#brainstorming) é automático e termina em especificação e plano. Escolha um.
+**Grilling vs Brainstorming:** both clarify the request before coding. Grilling runs on demand and records decisions in the repository. [Brainstorming](#workflow-and-engineering) is automatic and ends in a spec and a plan. Pick one.
 
 > [!IMPORTANT]
-> O `grill-with-docs` só funciona junto com as skills `grilling` e `domain-modeling`, então instale as três. Ele escreve arquivos no repositório e só roda quando você digita o comando.
+> `grill-with-docs` only works together with the `grilling` and `domain-modeling` skills, so install all three. It writes files into the repository and only runs when you type the command.
 
-**Instalar** (para o `grill-me`, adicione `--skill=grill-me`):
+**Install** (for `grill-me`, add `--skill=grill-me`)
+
 ```bash
 npx skills@latest add mattpocock/skills --skill=grill-with-docs --skill=grilling --skill=domain-modeling
 ```
-🔗 [mattpocock/skills](https://github.com/mattpocock/skills) · MIT
 
-### find-skills
-⭐ **Recomendada** · 💰 Grátis · 🧩 Claude Code, Codex, Cursor e qualquer agente compatível com o skills.sh
+**Repository:** [mattpocock/skills](https://github.com/mattpocock/skills) · MIT
 
-> Transforma o agente em um buscador de skills.
+</details>
 
-**O que faz:** quando você pergunta "como faço X?" ou "existe uma skill para X?", ele pesquisa no registro do skills.sh (`npx skills find <termo>`), mostra as opções com o que cada uma faz, o comando de instalação e o link, e instala se você aprovar.
+<details>
+<summary><b>find-skills</b>: the agent finds and installs skills</summary>
 
-**Quando usar:** para descobrir skills novas sem sair do agente, ou quando você está prestes a fazer algo comum e quer saber se já existe uma skill pronta.
+**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Codex, Cursor and any agent compatible with skills.sh
+
+Turns the agent into a skill search tool.
+
+**What it does:** when you ask "how do I do X?" or "is there a skill for X?", it searches the skills.sh registry (`npx skills find <term>`), shows the options with what each one does, the install command and the link, and installs one if you approve.
+
+**When to use:** to discover new skills without leaving the agent, or when you are about to do something common and want to know whether a skill for it already exists.
+
+**Requirements:** Node.js
 
 > [!WARNING]
-> As versões mais recentes conferem a qualidade antes de recomendar (de preferência mais de mil instalações, fontes oficiais como `vercel-labs`, `anthropics` e `microsoft`, e estrelas no GitHub). Mesmo assim, confira o repo antes de instalar: já existem cópias falsas de skills populares com malware.
+> Recent versions check quality before recommending (preferably more than a thousand installs, official sources such as `vercel-labs`, `anthropics` and `microsoft`, and GitHub stars). Still, check the repository before installing: fake copies of popular skills with malware already exist.
 
-**Requisitos:** Node.js
+**Install**
 
-**Instalar:**
 ```bash
 npx skills add vercel-labs/skills --skill find-skills
 ```
-🔗 [vercel-labs/skills](https://github.com/vercel-labs/skills)
 
-### Superpowers
-⭐ **Recomendada** · 💰 Grátis · 🧩 Claude Code, Cursor, Codex, OpenCode, Gemini CLI, Copilot CLI e outros
+**Repository:** [vercel-labs/skills](https://github.com/vercel-labs/skills)
 
-> Pacote do Jesse Vincent (obra) que dá ao agente um processo de engenharia disciplinado, aplicado sozinho em toda sessão.
+</details>
 
-**O que faz:** brainstorming para refinar o design antes de codar (`/superpowers:brainstorm`, veja o card [Brainstorming](#brainstorming)), planejamento e execução em etapas, TDD, debugging sistemático, pedir e receber code review, e uma skill para criar e testar suas próprias skills. Ao iniciar cada sessão, um hook carrega a skill `using-superpowers`, então o agente encontra e usa a skill certa para cada tarefa sem você precisar chamar.
+<details>
+<summary><b>Superpowers</b>: a complete engineering process</summary>
 
-**Quando usar:** quando você quer que o agente siga sempre o mesmo método (entender, planejar, testar, revisar) em vez de sair codando.
+**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Cursor, Codex, OpenCode, Gemini CLI, Copilot CLI and others
+
+Jesse Vincent's (obra) pack that gives the agent a disciplined engineering process, applied automatically in every session.
+
+**What it does:** brainstorming to refine the design before coding (`/superpowers:brainstorm`, see Brainstorming), step-by-step planning and execution, TDD, systematic debugging, requesting and receiving code review, and a skill to create and test your own skills. At the start of each session a hook loads the `using-superpowers` skill, so the agent finds and uses the right skill for each task without you calling it.
+
+**When to use:** when you want the agent to always follow the same method (understand, plan, test, review) before writing code.
 
 > [!NOTE]
-> **Superpowers x Matt Pocock:** atacam o mesmo problema. O Superpowers age sozinho em toda sessão; o do Matt Pocock é sob demanda. Usar os dois tende a duplicar instruções, então escolha um como base.
+> **Superpowers vs Matt Pocock:** they tackle the same problem. Superpowers acts on its own in every session; Matt Pocock's skills run on demand. Using both tends to duplicate instructions, so pick one as your base.
 
-**Instalar (Claude Code)** — está no marketplace oficial da Anthropic:
+**Install** (Claude Code; it is in Anthropic's official marketplace)
+
 ```
 /plugin install superpowers@claude-plugins-official
 ```
-Alternativa:
+
+Alternative:
+
 ```
 /plugin marketplace add obra/superpowers-marketplace
 /plugin install superpowers@superpowers-marketplace
 ```
-🔗 [obra/superpowers](https://github.com/obra/superpowers)
 
-### Brainstorming
-⭐ **Recomendada** · 💰 Grátis · 🧩 Claude Code, Codex, Cursor, Copilot, Gemini CLI e outros
+**Repository:** [obra/superpowers](https://github.com/obra/superpowers)
 
-> A skill de design colaborativo do Superpowers, instalada sozinha. Nenhuma linha de código antes de você aprovar o design.
+</details>
 
-**O que faz:** antes de criar qualquer coisa, o agente verifica o que realmente sabe do pedido. Se for simples e claro, ele faz e pronto. Se faltar algo importante, ele trava a implementação e conduz uma conversa: explora o contexto do projeto, faz perguntas de esclarecimento, propõe abordagens, apresenta o design, escreve a especificação, revisa com você e só segue com o seu aval. Pode usar um apoio visual para mockups, diagramas e comparação de layouts. No fim, chama a skill `writing-plans` para transformar a especificação num plano de implementação.
+<details>
+<summary><b>Brainstorming</b>: a design you approve before any code</summary>
 
-**Quando usar:** antes de qualquer feature, componente ou mudança de comportamento em que o "o quê" e o "por quê" ainda não estão claros.
+**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Codex, Cursor, Copilot, Gemini CLI and others
 
-**📊 Adoção:** cerca de 458 mil instalações no skills.sh, aprovada nas três auditorias de segurança do site (Gen Agent Trust Hub, Socket e Snyk).
+The collaborative design skill from Superpowers, installed on its own. No code is written until you approve the design.
+
+**What it does:** before building anything, the agent checks what it actually knows about the request. If the request is simple and clear, it just does it. If something important is missing, it holds off on implementation and leads a conversation: it explores the project context, asks clarifying questions, proposes approaches, presents the design, writes the spec, reviews it with you and only continues with your approval. It can use a visual aid for mockups, diagrams and layout comparisons. At the end it calls the `writing-plans` skill to turn the spec into an implementation plan.
+
+**When to use:** before any feature, component or behavior change where the "what" and "why" are still unclear.
+
+**Adoption:** about 458k installs on skills.sh; passed all three of the site's security audits (Gen Agent Trust Hub, Socket and Snyk).
 
 > [!IMPORTANT]
-> - **Se você já usa o [Superpowers](#superpowers),** não instale de novo: ela já vem no pacote.
-> - **Instalada sozinha,** ela chama a `writing-plans` no final, então instale as duas.
-> - **Ela concorre com o [Grilling](#grilling-grill-me-e-grill-with-docs):** os dois esclarecem o pedido antes de codar, então escolha um.
+> - **If you already use [Superpowers](#workflow-and-engineering),** do not install it again: it is already in the pack.
+> - **Installed on its own,** it calls `writing-plans` at the end, so install both.
+> - **It overlaps with [Grilling](#workflow-and-engineering):** both clarify the request before coding, so pick one.
 
 > [!WARNING]
-> Existem dezenas de cópias com o mesmo nome no skills.sh. Instale do `obra/superpowers`.
+> There are dozens of copies with the same name on skills.sh. Install from `obra/superpowers`.
 
-**Instalar:**
+**Install**
+
 ```bash
 npx skills add https://github.com/obra/superpowers --skill brainstorming --skill writing-plans
 ```
-🔗 [obra/superpowers](https://github.com/obra/superpowers)
 
-### Prompt Master
-✅ **Útil conforme o caso** · 💰 Grátis · 🧩 claude.ai (recomendado pelo autor), Claude Code e outros
+**Repository:** [obra/superpowers](https://github.com/obra/superpowers)
 
-> Transforma um pedido solto em um prompt enxuto e pronto para a ferramenta de IA que você vai usar.
+</details>
 
-**O que faz:** recebe uma ideia bagunçada e devolve um único prompt otimizado, em oito passos:
-1. Detecta para qual ferramenta é o prompt.
-2. Extrai a intenção: tarefa, entrada, saída, restrições, critério de pronto etc.
-3. Faz **no máximo 3 perguntas** quando falta algo essencial.
-4. Escolhe sozinho o modelo de prompt certo.
-5. Aplica só técnicas seguras.
-6. Confere os modelos mais recentes quando o pedido depende disso.
-7. Corta toda palavra que não muda o resultado.
-8. Entrega um bloco pronto para copiar, com uma linha explicando a estratégia.
+<details>
+<summary><b>Skill Creator</b>: create, test and improve your own skills</summary>
 
-Tem perfis para mais de 30 ferramentas (Claude Code, Cursor, Codex, ChatGPT, Midjourney, Sora, ElevenLabs, n8n e outras) e detecta 37 padrões que fazem você gastar créditos à toa, como pedido vago, falta de critério de pronto ou agente sem limite de arquivos. Em conversas longas, monta um "bloco de memória" com as decisões já tomadas, para o próximo prompt não contradizer o que veio antes.
+**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code (full), claude.ai (reduced version), Codex, Cursor and others
 
-**Quando usar:** quando você vai pedir algo grande a um agente (ou a outra IA) e quer acertar na primeira tentativa. Ex.: *"escreva um prompt para o Claude Code criar uma API REST, me pergunte o que precisar"* ou `/prompt-master` seguido da ideia.
+Anthropic's official skill to create, test and improve your own skills, with evidence that the skill works.
 
-**Diferença para Grilling e Brainstorming:** o Prompt Master gera um **prompt** para você colar em outra ferramenta, com poucas perguntas. O [Grilling](#grilling-grill-me-e-grill-with-docs) e o [Brainstorming](#brainstorming) mantêm a conversa até fechar o plano e depois executam no próprio agente.
+**What it does:** runs the whole cycle of building a skill. It finds out what you want (by asking, or by extracting a process you just went through with the agent), writes the draft SKILL.md with its support folders (`scripts/`, `references/`, `assets/`), writes 2 to 3 realistic prompts and runs each one with and without the skill, then shows the results in an HTML viewer with outputs side by side, where you leave comments, plus a benchmark of pass rate, time and tokens. It rewrites the skill from your feedback and repeats until it is good. Finally it optimizes the description (the text that decides when the agent uses the skill) by testing prompts that should and should not trigger it.
 
-**📊 Adoção:** cerca de 16 mil estrelas no GitHub. Passou nas 3 varreduras de segurança do Skillselion. Não há teste independente de eficácia, por isso o selo ✅.
+**When to use:** to turn a process you repeat into a skill, to fix a skill the agent ignores or misuses, or to prove with numbers that a new version beats the old one. Examples: `/skill-creator`, *"turn what we just did into a skill"* or *"my deploy skill is almost never used, improve its description"*.
+
+**Modes:**
+
+| Request | What it does |
+|---|---|
+| Create from scratch | Interview → draft → tests → your review → new version |
+| Improve an existing skill | Keeps a copy of the old version and compares it with the new one |
+| Optimize the description | Creates 20 test prompts, holds some back for validation and runs up to 5 rounds, picking the best version by the validation prompts |
+| Blind comparison | An independent agent judges two outputs without knowing which is which |
+
+**Where it works best:**
+
+| Environment | What you can do |
+|---|---|
+| Claude Code | Everything: parallel tests, with/without comparison, benchmark, viewer and description optimization |
+| claude.ai | Draft, one-by-one tests and review in the conversation. No benchmark, no with/without comparison and no description optimization. |
+| Other agents | The draft works. The evaluation loop depends on Claude Code's `claude -p`. |
+
+**Pairs well with:** [Superpowers](#workflow-and-engineering), which has its own skill for creating and testing skills (pick one of the two for that). Its tests also serve as evidence before giving one of your own skills a ⭐ rating.
+
+**Requirements:** Python (for the benchmark, the viewer and packaging)
 
 > [!NOTE]
-> Está na versão 1.8.0, já atualizada para os modelos atuais. Exclui de propósito técnicas que tendem a gerar respostas imprevisíveis, como Tree of Thought e encadeamento de prompts.
+> It uses a lot of tokens. Each round runs every test twice (with and without the skill), and description optimization repeats each prompt three times per round. If you only want a quick draft, say so and it skips the evaluation.
 
 > [!WARNING]
-> Há outras skills com o mesmo nome no skills.sh, de outros autores. Instale do repositório `nidhinjs`.
+> It also ships inside the `example-skills` pack of the `anthropics/skills` repository. Install it one way only, or it shows up twice and wastes context. `claude plugin update` has been reported to say it is already on the latest version without actually updating. If in doubt, uninstall and install again.
 
-**Instalar:**
-- **claude.ai** (recomendado pelo autor): baixe o repo como ZIP e envie como skill nas configurações.
-- **Claude Code:**
-  ```bash
-  mkdir -p ~/.claude/skills
-  git clone https://github.com/nidhinjs/prompt-master.git ~/.claude/skills/prompt-master
-  ```
-- **Outros agentes:**
-  ```bash
-  npx skills add https://github.com/nidhinjs/prompt-master --skill prompt-master
-  ```
+**Install** (Claude Code)
 
-🔗 [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) · MIT
-
-### Skill Creator
-⭐ **Recomendada** · 💰 Grátis · 🧩 Claude Code (completa), claude.ai (versão reduzida), Codex, Cursor e outros
-
-> Skill oficial da Anthropic para criar, testar e melhorar as suas próprias skills, com evidência de que a skill funciona.
-
-**O que faz:** conduz o ciclo inteiro de criação de uma skill:
-1. **Entende o que você quer.** Faz perguntas, ou extrai da conversa um processo que você acabou de fazer com o agente.
-2. **Escreve o rascunho.** Monta o SKILL.md e as pastas de apoio (`scripts/`, `references/`, `assets/`) no padrão certo.
-3. **Testa.** Cria de 2 a 3 pedidos realistas e roda cada um com e sem a skill, para comparar.
-4. **Mostra os resultados.** Gera um visualizador em HTML com as saídas lado a lado, onde você deixa comentários, e um benchmark com taxa de acerto, tempo e tokens.
-5. **Melhora.** Reescreve a skill com base no seu feedback e repete até ficar bom.
-
-No fim, ainda otimiza a descrição (o texto que decide quando o agente usa a skill), testando pedidos que deveriam e que não deveriam acioná-la.
-
-**Quando usar:** para transformar um processo que você repete em uma skill, para consertar uma skill que o agente ignora ou usa errado, ou para provar com números que uma versão nova é melhor que a antiga. Ex.: `/skill-creator`, *"transforme o que fizemos agora em uma skill"* ou *"minha skill de deploy quase nunca é usada, melhore a descrição"*.
-
-**Modos:**
-| Pedido | O que ela faz |
-|---|---|
-| Criar do zero | Entrevista → rascunho → testes → sua revisão → nova versão |
-| Melhorar uma existente | Guarda uma cópia da versão antiga e compara com a nova |
-| Otimizar a descrição | Cria 20 pedidos de teste, separa parte para validação e roda até 5 rodadas, escolhendo a melhor versão pelos pedidos de validação |
-| Comparação cega | Um agente independente julga duas saídas sem saber qual é qual |
-
-**Onde funciona melhor:**
-| Ambiente | O que dá para fazer |
-|---|---|
-| Claude Code | Tudo: testes em paralelo, comparação com e sem a skill, benchmark, visualizador e otimização da descrição |
-| claude.ai | Rascunho, testes um por um e revisão na própria conversa. Sem benchmark, sem comparação com e sem a skill e sem otimização da descrição. |
-| Outros agentes | O rascunho funciona. O ciclo de avaliação depende do `claude -p`, do Claude Code. |
-
-> [!NOTE]
-> Gasta bastante. Cada rodada roda cada teste duas vezes (com e sem a skill), e a otimização da descrição repete cada pedido três vezes por rodada. Se você só quer um rascunho rápido, diga isso: ela pula a avaliação.
-
-> [!WARNING]
-> Também vem dentro do pacote `example-skills` do repositório `anthropics/skills`. Instale por um caminho só, senão ela aparece duplicada e gasta contexto. Foi relatado que o `claude plugin update` pode dizer que ela já está na última versão sem atualizar de fato. Na dúvida, desinstale e instale de novo.
-
-**Combina com:** o [Superpowers](#superpowers), que tem a própria skill de criar e testar skills (escolha uma das duas para isso). Os testes dela também servem de evidência antes de dar ⭐ a uma skill sua.
-
-**Requisitos:** Python (para o benchmark, o visualizador e o empacotamento)
-
-**Instalar (Claude Code):**
 ```
 /plugin install skill-creator@claude-plugins-official
 ```
-Outros agentes:
+
+Other agents:
+
 ```bash
 npx skills add anthropics/claude-plugins-official --skill skill-creator
 ```
-🔗 [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) · Apache-2.0
 
-### Graphify
-✅ **Útil conforme o caso** · 💰 Leitura do código grátis; documentos gastam do seu plano
+**Repository:** [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) · Apache-2.0
 
-> Transforma o projeto em um grafo de conhecimento que o agente consulta em vez de dar grep em tudo.
+</details>
 
-**O que faz:** lê código, docs, PDFs e imagens e gera um `graph.html` interativo, um `GRAPH_REPORT.md` com os conceitos principais e um `graph.json` para consultas.
+<details>
+<summary><b>Prompt Master</b>: loose ideas into a ready prompt</summary>
 
-**Quando usar:** em bases de código grandes ou desconhecidas, para o agente entender a arquitetura antes de mexer. Em projetos pequenos não compensa.
+**Rating:** ✅ Situational · **Cost:** Free · **Works with:** claude.ai (recommended by the author), Claude Code and others
+
+Turns a loose request into a lean prompt, ready for the AI tool you are going to use.
+
+**What it does:** takes a messy idea and returns a single optimized prompt in eight steps. It detects the target tool, extracts the intent (task, input, output, constraints, definition of done and so on), asks **at most 3 questions** when something essential is missing, picks the right prompt template, applies only safe techniques, checks the latest models when the request depends on them, cuts every word that does not change the result, and delivers a copy-ready block with one line explaining the strategy.
+
+It has profiles for more than 30 tools (Claude Code, Cursor, Codex, ChatGPT, Midjourney, Sora, ElevenLabs, n8n and others) and detects 37 patterns that waste credits, such as a vague request, no definition of done or an agent with no file limit. In long conversations it builds a "memory block" of decisions already made, so the next prompt does not contradict earlier ones.
+
+**When to use:** when you are about to ask an agent (or another AI) for something big and want to get it right on the first try. Example: *"write a prompt for Claude Code to build a REST API, ask me whatever you need"*, or `/prompt-master` followed by the idea.
+
+**Compared with Grilling and Brainstorming:** Prompt Master produces a **prompt** for you to paste into another tool, with few questions. [Grilling](#workflow-and-engineering) and [Brainstorming](#workflow-and-engineering) keep the conversation going until the plan is settled and then carry it out in the agent itself.
+
+**Adoption:** about 16k GitHub stars. Passed Skillselion's 3 security scans. There is no independent test of its effectiveness, hence the ✅ rating.
 
 > [!NOTE]
-> A passada sobre documentos usa modelo e gasta do seu plano. O serviço na nuvem é outro produto.
+> At version 1.8.0, already updated for current models. It deliberately leaves out techniques that tend to give unpredictable answers, such as Tree of Thought and prompt chaining.
 
-**Instalar** (o pacote tem dois "y"):
+> [!WARNING]
+> Other skills with the same name by other authors exist on skills.sh. Install from the `nidhinjs` repository.
+
+**Install**
+
+- **claude.ai** (recommended by the author): download the repository as a ZIP and upload it as a skill in Settings.
+- **Claude Code:**
+
+```bash
+mkdir -p ~/.claude/skills
+git clone https://github.com/nidhinjs/prompt-master.git ~/.claude/skills/prompt-master
+```
+
+- **Other agents:**
+
+```bash
+npx skills add https://github.com/nidhinjs/prompt-master --skill prompt-master
+```
+
+**Repository:** [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) · MIT
+
+</details>
+
+<details>
+<summary><b>Graphify</b>: a map of the codebase</summary>
+
+**Rating:** ✅ Situational · **Cost:** Free* (reading code is free; documents use your plan)
+
+Turns the project into a knowledge graph that the agent queries instead of grepping everything.
+
+**What it does:** reads code, docs, PDFs and images and generates an interactive `graph.html`, a `GRAPH_REPORT.md` with the main concepts and a `graph.json` for queries.
+
+**When to use:** in large or unfamiliar codebases, so the agent understands the architecture before changing anything. It is not worth it in small projects.
+
+> [!NOTE]
+> The pass over documents uses a model and counts against your plan. The cloud service is a separate product.
+
+**Install** (the package name has two "y"s)
+
 ```bash
 uv tool install graphifyy
 graphify install
 ```
-Depois, no agente, rode `/graphify .`
 
-🔗 [safishamsi/graphify](https://github.com/safishamsi/graphify) · Apache-2.0
+Then, in the agent, run `/graphify .`
 
-### claude-mem
-✅ **Útil conforme o caso** · 💰 Grátis e local (CMEM Pro, hospedado, é pago e opcional) · 🧩 Claude Code, Codex, Gemini CLI, OpenCode, Copilot e outros
+**Repository:** [safishamsi/graphify](https://github.com/safishamsi/graphify) · Apache-2.0
 
-> Memória persistente para o agente: ele não relê o que já analisou nem repete erros que você já corrigiu.
+</details>
 
-**O que faz:** durante a sessão, registra o que o agente faz (arquivos lidos, ferramentas usadas, decisões), comprime isso com IA em observações estruturadas e guarda num banco local (`~/.claude-mem/claude-mem.db`). Na próxima sessão, injeta o contexto relevante automaticamente. Tem busca no histórico (skill `mem-search`) e um painel em `http://localhost:37777` para ver as memórias sendo criadas.
+<details>
+<summary><b>claude-mem</b>: memory across agent sessions</summary>
 
-**Quando usar:** em projetos longos, ou quando você alterna entre várias bases de código e cansa de reexplicar o contexto.
+**Rating:** ✅ Situational · **Cost:** Free and local (CMEM Pro, hosted, is paid and optional) · **Works with:** Claude Code, Codex, Gemini CLI, OpenCode, Copilot and others
+
+Persistent memory for the agent, so it does not reread what it already analyzed or repeat mistakes you already corrected.
+
+**What it does:** during a session it records what the agent does (files read, tools used, decisions), compresses this with AI into structured observations and stores them in a local database (`~/.claude-mem/claude-mem.db`). In the next session it injects the relevant context automatically. It has history search (the `mem-search` skill) and a dashboard at `http://localhost:37777` to watch memories being created.
+
+**When to use:** in long projects, or when you switch between several codebases and are tired of re-explaining the context.
+
+**Requirements:** Node 20+ (Bun and uv are installed automatically)
 
 > [!WARNING]
-> - A compressão gasta do seu plano do Claude por padrão. Dá para apontar para um modelo mais barato ou gratuito (Gemini Flash Lite, OpenRouter).
-> - Instale pelo `/plugin` ou pelo `npx claude-mem install`. O `npm install -g claude-mem` instala só a biblioteca, sem os hooks.
-> - Se você usa o ECC, ele já tem memória entre sessões, então evite os dois juntos.
+> - Compression uses your Claude plan by default. You can point it at a cheaper or free model (Gemini Flash Lite, OpenRouter).
+> - Install with `/plugin` or `npx claude-mem install`. `npm install -g claude-mem` installs only the library, without the hooks.
+> - If you use ECC, it already has memory across sessions, so avoid running both.
 
-**Requisitos:** Node 20+ (Bun e uv são instalados automaticamente)
+**Install** (Claude Code; restart Claude Code afterwards)
 
-**Instalar (Claude Code)** — depois, reinicie o Claude Code:
 ```
 /plugin marketplace add thedotmack/claude-mem
 /plugin install claude-mem
 ```
-Para outros agentes: `npx claude-mem install --ide <agente>`
 
-🔗 [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem)
+For other agents: `npx claude-mem install --ide <agent>`
 
-[↑ Índice](#índice)
+**Repository:** [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem)
 
----
+</details>
 
-## IA e machine learning
+[↑ Back to top](#contents)
 
-### DeepEval
-✅ **Útil conforme o caso** · 💰 Grátis (as métricas pagam chamadas a um LLM juiz) · 🧩 Claude Code, Cursor e outros
+## AI and machine learning
 
-> Skills da Confident AI para montar e rodar avaliações (evals) de apps de IA em Python com o DeepEval.
+| Skill | What it does | Cost | Rating |
+|---|---|---|---|
+| [DeepEval](https://github.com/confident-ai/deepeval) | Evals for chatbots, RAG and agents in Python | Free* | ✅ Situational |
+| [Hugging Face Skills](https://github.com/huggingface/skills) | Models, datasets, Spaces and training on Hugging Face | Free* | ✅ Situational |
 
-**O que faz:**
-| Skill | O que faz |
+<details>
+<summary><b>DeepEval</b>: evals for chatbots, RAG and agents</summary>
+
+**Rating:** ✅ Situational · **Cost:** Free (metrics pay for calls to an LLM judge) · **Works with:** Claude Code, Cursor and others
+
+Confident AI's skills to build and run evaluations (evals) of AI apps in Python with DeepEval.
+
+**What it does:**
+
+| Skill | What it does |
 |---|---|
-| `deepeval` | Monta uma suíte de evals com pytest, gera casos de teste de referência a partir dos seus documentos e roda um ciclo de melhoria |
-| `deepeval-tracing` | Instrumenta o app com `@observe` e integrações como LangGraph e CrewAI |
-| `deepeval-otel` | Envia traces por OpenTelemetry para o Confident AI, sem o pacote do DeepEval |
+| `deepeval` | Builds an eval suite with pytest, generates reference test cases from your documents and runs an improvement loop |
+| `deepeval-tracing` | Instruments the app with `@observe` and integrations such as LangGraph and CrewAI |
+| `deepeval-otel` | Sends traces over OpenTelemetry to Confident AI, without the DeepEval package |
 
-**Quando usar:** quando você constrói um chatbot, RAG ou agente em Python e quer medir a qualidade das respostas a cada mudança, em vez de conferir no olho.
+**When to use:** when you build a chatbot, RAG app or agent in Python and want to measure answer quality on every change instead of checking by eye.
+
+**Requirements:** Python 3.10+ and `pip install -U deepeval`
 
 > [!WARNING]
-> - Cada métrica usa um LLM como juiz (OpenAI por padrão; também aceita Anthropic, Gemini ou modelo local), e essas chamadas são cobradas pelo provedor.
-> - A biblioteca envia telemetria por padrão. Para desligar: `export DEEPEVAL_TELEMETRY_OPT_OUT=1`.
-> - As skills incentivam enviar resultados e traces ao Confident AI, serviço do mantenedor com planos pagos. A `deepeval-otel` só funciona com conta lá.
+> - Every metric uses an LLM as judge (OpenAI by default; Anthropic, Gemini or a local model also work), and the provider charges for those calls.
+> - The library sends telemetry by default. To turn it off: `export DEEPEVAL_TELEMETRY_OPT_OUT=1`.
+> - The skills encourage sending results and traces to Confident AI, the maintainer's service, which has paid plans. `deepeval-otel` only works with an account there.
 
-**Requisitos:** Python 3.10+ e `pip install -U deepeval`
+**Install** (Claude Code)
 
-**Instalar (Claude Code):**
 ```
 /plugin install deepeval@claude-plugins-official
 ```
-Outros agentes:
+
+Other agents:
+
 ```bash
 npx skills add confident-ai/deepeval --skill deepeval
 ```
-🔗 [confident-ai/deepeval](https://github.com/confident-ai/deepeval) · Apache-2.0
 
-### Hugging Face Skills
-✅ **Útil conforme o caso** · 💰 Grátis (treino no HF Jobs exige plano pago) · 🧩 Claude Code, Codex, Gemini CLI, Cursor e outros
+**Repository:** [confident-ai/deepeval](https://github.com/confident-ai/deepeval) · Apache-2.0
 
-> Skills oficiais do Hugging Face para o agente trabalhar no Hub: modelos, datasets, Spaces e treino na nuvem.
+</details>
 
-**O que faz:** a `hf-cli` ensina o CLI `hf` para baixar, subir e gerenciar repositórios no Hub. As outras skills cobrem fine-tuning de modelos de linguagem (TRL) e de visão no HF Jobs, datasets, Spaces com Gradio e ZeroGPU, papers, modelos locais e Transformers.js no navegador, com comandos reais e um script para estimar o custo do treino.
+<details>
+<summary><b>Hugging Face Skills</b>: models, datasets, Spaces and training</summary>
 
-**Quando usar:** quando você treina, avalia ou publica modelos e datasets no Hugging Face e quer que o agente faça isso por você.
+**Rating:** ✅ Situational · **Cost:** Free (training on HF Jobs requires a paid plan) · **Works with:** Claude Code, Codex, Gemini CLI, Cursor and others
+
+Hugging Face's official skills for the agent to work on the Hub: models, datasets, Spaces and cloud training.
+
+**What it does:** `hf-cli` teaches the `hf` CLI to download, upload and manage repositories on the Hub. The other skills cover fine-tuning of language models (TRL) and vision models on HF Jobs, datasets, Spaces with Gradio and ZeroGPU, papers, local models and Transformers.js in the browser, with real commands and a script to estimate the training cost.
+
+**When to use:** when you train, evaluate or publish models and datasets on Hugging Face and want the agent to do it for you.
+
+**Requirements:** a Hugging Face account, the `hf` CLI and `uv`
 
 > [!CAUTION]
-> - **Custo:** o treino roda no HF Jobs, que exige plano Pro, Team ou Enterprise e cobra a GPU pelo tempo de uso. Peça ao agente o custo estimado antes de enviar um job.
-> - **Instale pelo repositório:** a versão do marketplace oficial da Anthropic está desatualizada e inclui uma skill de treino antiga que manda o agente enviar o job pago na hora, sem confirmar.
-> - **Uploads:** repositórios novos no Hub são públicos por padrão. Peça `private` quando for o caso.
-> - **Token e AWS:** as skills usam um token do Hugging Face com permissão de escrita, e as `hf-cloud-*` criam permissões (roles IAM) na sua conta AWS.
+> - **Cost:** training runs on HF Jobs, which requires a Pro, Team or Enterprise plan and bills GPU time. Ask the agent for the estimated cost before submitting a job.
+> - **Install from the repository:** the version in Anthropic's official marketplace is outdated and includes an old training skill that tells the agent to submit the paid job right away, without confirming.
+> - **Uploads:** new repositories on the Hub are public by default. Ask for `private` when needed.
+> - **Token and AWS:** the skills use a Hugging Face token with write permission, and the `hf-cloud-*` skills create permissions (IAM roles) in your AWS account.
 
-**Requisitos:** conta no Hugging Face, CLI `hf` e `uv`
+**Install** (Claude Code, main skill only)
 
-**Instalar (Claude Code)**, só a skill principal:
 ```
 /plugin marketplace add huggingface/skills
 /plugin install hf-cli@huggingface-skills
 ```
-As outras entram uma a uma com `hf skills add <nome>`. Em outros agentes:
+
+Add the others one at a time with `hf skills add <name>`. In other agents:
+
 ```bash
 npx skills add huggingface/skills --skill hf-cli
 ```
-🔗 [huggingface/skills](https://github.com/huggingface/skills) · Apache-2.0
 
-[↑ Índice](#índice)
+**Repository:** [huggingface/skills](https://github.com/huggingface/skills) · Apache-2.0
 
----
+</details>
 
-## Vídeo
+[↑ Back to top](#contents)
+
+## Video
+
+| Skill | What it does | Cost | Rating |
+|---|---|---|---|
+| [Remotion Skills](https://github.com/remotion-dev/skills) | Video with React | Free* | ⭐ Recommended |
+| [HyperFrames](https://github.com/heygen-com/hyperframes) | Video with HTML | Free* | ⭐ Recommended |
+| [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) | Short films made only with code, in dozens of styles | Free | ⭐ Recommended |
+| [FFmpeg Skill](https://github.com/kajisho5/ffmpeg-skill) | Local editing with FFmpeg | Free | 🧪 Unproven |
+| [Claude Shorts](https://github.com/AgriciDaniel/claude-shorts) | Clips from long videos | Free* | 🧪 Unproven |
+| [explainroo](https://github.com/vincentsch/explainroo) | Narrated explainer videos | Free* | 🧪 Unproven |
+| [Ghost Editor](https://github.com/kurbaitaev/ghost-editor) | Talking-head reels (Mac) | Free* | 🧪 Unproven |
+| [motion-video-kit](https://github.com/echris6/motion-video-kit) | Commercials for businesses | Free* | 🧪 Unproven |
+| [Motion Skills](https://github.com/iart-ai/motion-skills) | Packs by type of video | Free* | 🧪 Unproven |
+| [Awesome Claude Video Skills](https://github.com/zhuyansen/awesome-claude-video-skills) | Index of video skills | Free | 🧪 Unproven |
 
 > [!TIP]
-> Para vídeo por código, escolha uma base, **Remotion** ou **HyperFrames**, e teste as outras skills em cima dela.
+> For video made with code, pick a base, **Remotion** or **HyperFrames**, and try the other skills on top of it.
 
-### Skills do Remotion
-⭐ **Recomendada** · 💰 Grátis* (licença paga para empresas acima de certo porte)
+<details>
+<summary><b>Remotion Skills</b>: video with React</summary>
 
-> As skills oficiais do Remotion, framework de vídeo em React.
+**Rating:** ⭐ Recommended · **Cost:** Free* (paid license for companies above a certain size)
 
-**O que faz:** ensinam o agente a criar projetos, animar, fazer legendas e mapas animados, abrir o preview, renderizar e consultar a documentação atual.
+The official skills for Remotion, a React video framework.
 
-**Quando usar:** em qualquer projeto Remotion. Na dúvida, comece por `/remotion-best-practices`.
+**What it does:** teaches the agent to create projects, animate, make captions and animated maps, open the preview, render and look up the current documentation.
+
+**When to use:** in any Remotion project. If in doubt, start with `/remotion-best-practices`.
 
 > [!NOTE]
-> O uso é grátis, mas o repo não declara licença, então o texto não pode ser copiado. O Remotion em si é grátis para pessoas e equipes pequenas; empresas acima de um certo tamanho pagam licença.
+> Use is free, but the repository declares no license, so the text cannot be copied. Remotion itself is free for individuals and small teams; companies above a certain size pay for a license.
 
-**Instalar:**
+**Install**
+
 ```bash
 npx skills add remotion-dev/skills
-# ou, dentro de um projeto Remotion:
+# or, inside a Remotion project:
 npx remotion skills add
 ```
-🔗 [remotion-dev/skills](https://github.com/remotion-dev/skills)
 
-### HyperFrames
-⭐ **Recomendada** · 💰 Grátis* (modelos prontos e cópia de vídeo de referência pedem conta paga)
+**Repository:** [remotion-dev/skills](https://github.com/remotion-dev/skills)
 
-> Framework da HeyGen que transforma HTML, CSS e animações em MP4. É a alternativa ao Remotion sem cobrança para empresas.
+</details>
 
-**O que faz:** as skills ensinam o agente a planejar, compor, animar (GSAP, Lottie, Three.js etc.), checar e renderizar. Tem extras para narração, transcrição, remoção de fundo e site → vídeo.
+<details>
+<summary><b>HyperFrames</b>: video with HTML</summary>
 
-**Quando usar:** como base para vídeos feitos por código.
+**Rating:** ⭐ Recommended · **Cost:** Free* (ready-made templates and copying a reference video need a paid account)
+
+HeyGen's framework that turns HTML, CSS and animations into MP4. It is the alternative to Remotion with no charge for companies.
+
+**What it does:** the skills teach the agent to plan, compose, animate (GSAP, Lottie, Three.js and others), check and render. Extras cover narration, transcription, background removal and website → video.
+
+**When to use:** as the base for videos made with code.
+
+**Requirements:** Node 22+ and FFmpeg
 
 > [!NOTE]
-> Renderizar, conferir e medir são grátis e locais. Baixar modelos prontos e copiar um vídeo de referência pedem conta paga.
+> Rendering, checking and measuring are free and local. Downloading ready-made templates and copying a reference video need a paid account.
 
-**Requisitos:** Node 22+ e FFmpeg
+**Install** (use with `/hyperframes`)
 
-**Instalar** (use com `/hyperframes`):
 ```bash
 npx skills add heygen-com/hyperframes
 ```
-🔗 [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) · Apache-2.0
 
-### Lemo-Opuscar
-⭐ **Recomendada** · 💰 Grátis, sem serviços pagos · 🧩 Claude Code (plugin); em outros agentes, copie `plugin/skills/lemo-opuscar/` para a pasta de skills
+**Repository:** [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) · Apache-2.0
 
-> O agente dirige, desenha, compõe a trilha, mixa e renderiza um curta inteiro em código, em dezenas de estilos de filme.
+</details>
 
-**O que faz:** estilos como pintura a óleo, aquarela, ukiyo-e, briefing de satélite, vista explodida de produto, documentário e outros. Cada quadro é desenhado com Canvas e WebGL, a trilha original usa uma biblioteca gratuita de samples e a narração é feita com voz local. Não usa modelo de geração de vídeo nem banco de imagens. Os estilos "Evidence Films" trabalham com material real, com cada número medido ou com fonte.
+<details>
+<summary><b>Lemo-Opuscar</b>: short films made only with code</summary>
 
-**Quando usar:** para curtas, clipes musicais, vídeos documentais ou de dados com visual marcante. Peça o filme dizendo o estilo, ou digite `/lemo-opuscar:lemo-opuscar` sem nada para abrir um menu guiado. Dá para adaptar um estilo à sua marca (fica salvo em `~/lemo-my-styles/`).
+**Rating:** ⭐ Recommended · **Cost:** Free, no paid services · **Works with:** Claude Code (plugin); in other agents, copy `plugin/skills/lemo-opuscar/` into the skills folder
+
+The agent directs, draws, scores, mixes and renders a whole short film in code, in dozens of film styles.
+
+**What it does:** styles include oil painting, watercolor, ukiyo-e, satellite briefing, exploded product view, documentary and others. Every frame is drawn with Canvas and WebGL, the original score uses a free sample library and the narration uses a local voice. It uses no video generation model and no stock images. The "Evidence Films" styles work with real material, with every number measured or sourced.
+
+**When to use:** for short films, music clips, documentary or data videos with a striking look. Ask for the film and name the style, or type `/lemo-opuscar:lemo-opuscar` on its own to open a guided menu. You can adapt a style to your brand (saved in `~/lemo-my-styles/`).
+
+**Requirements:** Node 20+, FFmpeg and Python 3.11+ (or uv)
 
 > [!WARNING]
-> - Os estilos foram calibrados para o Claude Opus 5.5 e podem não sair iguais com outros modelos.
-> - Não serve para editar ou converter vídeos que você já tem.
-> - No primeiro uso, baixa a biblioteca para `~/lemo-opuscar`.
+> - The styles were calibrated for Claude Opus 5.5 and may come out differently with other models.
+> - It does not edit or convert videos you already have.
+> - On first use it downloads the library to `~/lemo-opuscar`.
 
-**Requisitos:** Node 20+, FFmpeg e Python 3.11+ (ou uv)
+**Install** (Claude Code)
 
-**Instalar (Claude Code):**
 ```bash
 claude plugin marketplace add lemomo-ai/lemo-opuscar
 claude plugin install lemo-opuscar@lemolab
 ```
-🔗 [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) · MIT
 
-### FFmpeg Skill
-🧪 **Pouco avaliada** · 💰 Grátis e local, sem chave de API nem conta · 🧩 Claude Code, Cursor, Codex
+**Repository:** [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) · MIT
 
-> Um editor de vídeo com FFmpeg local, que analisa, edita e confere o resultado.
+</details>
 
-**O que faz:** cortes, legendas animadas (até estilo karaokê) e formatos para Shorts, Reels e afins.
+<details>
+<summary><b>FFmpeg Skill</b>: local editing with FFmpeg</summary>
 
-**Quando usar:** para edição ou conversão de vídeo e áudio sem nuvem.
+**Rating:** 🧪 Unproven · **Cost:** Free and local, no API key or account · **Works with:** Claude Code, Cursor, Codex
 
-**Instalar:**
+A local FFmpeg video editor that analyzes, edits and checks the result.
+
+**What it does:** cuts, animated captions (including karaoke style) and formats for Shorts, Reels and similar.
+
+**When to use:** for video and audio editing or conversion without the cloud.
+
+**Install**
+
 ```bash
 npx ffmpeg-skill
-npx ffmpeg-skill doctor   # checa o FFmpeg
+npx ffmpeg-skill doctor   # checks FFmpeg
 ```
-🔗 [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) · MIT
 
-### Claude Shorts
-🧪 **Pouco avaliada** · 💰 Grátis* (renderiza com Remotion: vale a mesma regra de licença para empresas)
+**Repository:** [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) · MIT
 
-> Transforma vídeos longos em shorts verticais.
+</details>
 
-**O que faz:** transcreve, dá nota aos melhores trechos (gancho, coerência, emoção, valor, desfecho), pergunta quais você quer e exporta com legendas animadas para YouTube Shorts, TikTok ou Reels.
+<details>
+<summary><b>Claude Shorts</b>: clips from long videos</summary>
 
-**Quando usar:** para tirar cortes de podcasts, palestras e lives. Para a comparação com o YouTube Clipper, veja [Escolha uma](#escolha-uma-não-instale-juntas).
+**Rating:** 🧪 Unproven · **Cost:** Free* (renders with Remotion, so the same license rule for companies applies)
 
-**Requisitos:** FFmpeg, Python 3.10+, Node 18+. GPU NVIDIA recomendada. No Windows, só via WSL.
+Turns long videos into vertical shorts.
 
-**Instalar** (use com `/shorts`):
+**What it does:** transcribes, scores the best segments (hook, coherence, emotion, value, payoff), asks which ones you want and exports them with animated captions for YouTube Shorts, TikTok or Reels.
+
+**When to use:** to cut clips from podcasts, talks and livestreams. For a comparison with YouTube Clipper, see [Pick one, not both](#pick-one-not-both).
+
+**Requirements:** FFmpeg, Python 3.10+, Node 18+. An NVIDIA GPU is recommended. On Windows, WSL only.
+
+**Install** (use with `/shorts`)
+
 ```bash
 git clone https://github.com/AgriciDaniel/claude-shorts.git
 cd claude-shorts
 bash setup.sh
 bash install.sh
 ```
-🔗 [AgriciDaniel/claude-shorts](https://github.com/AgriciDaniel/claude-shorts) · MIT
 
-### explainroo
-🧪 **Pouco avaliada** · 💰 Grátis e local (vozes ElevenLabs, clipes por IA e publicação automática são pagos e opcionais)
+**Repository:** [AgriciDaniel/claude-shorts](https://github.com/AgriciDaniel/claude-shorts) · MIT
 
-> O agente escreve o roteiro e as cenas, e o explainroo gera um vídeo explicativo narrado em MP4.
+</details>
 
-**O que faz:** a voz (Kokoro) e o sincronismo das palavras (Whisper) rodam no seu computador. Tem vários estilos visuais, tamanhos por rede, legendas e demos de produto com cursor.
+<details>
+<summary><b>explainroo</b>: narrated explainer videos</summary>
 
-**Quando usar:** para tutoriais, explicações técnicas, demos de produto e vídeos curtos narrados.
+**Rating:** 🧪 Unproven · **Cost:** Free and local (ElevenLabs voices, AI clips and automatic publishing are paid and optional)
 
-**Requisitos:** testado no Linux. Mac e Windows tiveram menos testes.
+The agent writes the script and the scenes, and explainroo renders a narrated explainer video as MP4.
 
-**Instalar:** diga ao agente:
-> use explainroo: rode `npx --yes explainroo docs` e siga o que aparecer
+**What it does:** the voice (Kokoro) and word timing (Whisper) run on your computer. It has several visual styles, sizes for each social network, captions and product demos with a cursor.
 
-🔗 [vincentsch/explainroo](https://github.com/vincentsch/explainroo) · MIT
+**When to use:** for tutorials, technical explanations, product demos and short narrated videos.
 
-### Ghost Editor
-🧪 **Pouco avaliada** · 💰 Grátis* · 🍎 Só Mac com Apple Silicon
+**Requirements:** tested on Linux. Mac and Windows have had less testing.
 
-> Transforma gravações brutas de você falando para a câmera em reels verticais.
+**Install:** tell the agent:
 
-**O que faz:** legendas que não cobrem o rosto, B-roll e motion graphics. Você escolhe um estilo de uma palavra (clean, pop, cinematic, kinetic...). Roda em cima do HyperFrames.
+> use explainroo: run `npx --yes explainroo docs` and follow what it shows
 
-**Quando usar:** para reels de "cabeça falante" no Instagram, TikTok ou Shorts.
+**Repository:** [vincentsch/explainroo](https://github.com/vincentsch/explainroo) · MIT
+
+</details>
+
+<details>
+<summary><b>Ghost Editor</b>: talking-head reels (Mac)</summary>
+
+**Rating:** 🧪 Unproven · **Cost:** Free* · **Works with:** Mac with Apple Silicon only
+
+Turns raw recordings of you talking to the camera into vertical reels.
+
+**What it does:** captions that do not cover your face, B-roll and motion graphics. You pick a one-word style (clean, pop, cinematic, kinetic...). It runs on top of HyperFrames.
+
+**When to use:** for talking-head reels on Instagram, TikTok or Shorts.
+
+**Requirements:** a Mac with Apple Silicon (not tested on Linux) and about 4 GB of free space
 
 > [!NOTE]
-> O código é grátis. A narração de um dos estilos usa serviço pago. A checagem de B-roll usa uma chave Gemini no plano gratuito, e os quadros vão para o Google.
+> The code is free. Narration in one of the styles uses a paid service. The B-roll check uses a Gemini key on the free tier, and the frames are sent to Google.
 
-**Requisitos:** Mac com Apple Silicon (não testado em Linux) e cerca de 4 GB livres
+**Install**
 
-**Instalar:**
 ```bash
 git clone https://github.com/kurbaitaev/ghost-editor ~/.claude/skills/ghost-editor
 bash ~/.claude/skills/ghost-editor/scripts/doctor.sh
 ```
-🔗 [kurbaitaev/ghost-editor](https://github.com/kurbaitaev/ghost-editor) · MIT
 
-### motion-video-kit
-🧪 **Pouco avaliada** · 💰 Grátis (geração de material por modelo pago é opcional)
+**Repository:** [kurbaitaev/ghost-editor](https://github.com/kurbaitaev/ghost-editor) · MIT
 
-> Comerciais no estilo "vídeo de lançamento" para negócios reais.
+</details>
 
-**O que faz:** combina imagens de IA, motion em HTML/GSAP e Three.js, com loop de crítica independente, regras de qualidade e design de som. Obriga a rotular imagens de IA.
+<details>
+<summary><b>motion-video-kit</b>: commercials for businesses</summary>
 
-**Quando usar:** para vídeos promocionais e institucionais de empresas.
+**Rating:** 🧪 Unproven · **Cost:** Free (paid model-generated assets are optional)
 
-**Requisitos:** FFmpeg. Opcional: Node 22+ e HyperFrames.
+"Launch video" style commercials for real businesses.
 
-**Instalar:**
+**What it does:** combines AI images, HTML/GSAP motion and Three.js, with an independent critique loop, quality rules and sound design. AI images must be labeled.
+
+**When to use:** for promotional and corporate videos.
+
+**Requirements:** FFmpeg. Optional: Node 22+ and HyperFrames.
+
+**Install**
+
 ```bash
 git clone https://github.com/echris6/motion-video-kit.git
 cp -r motion-video-kit/business-motion-film ~/.claude/skills/
 ```
-🔗 [echris6/motion-video-kit](https://github.com/echris6/motion-video-kit) · MIT
 
-### Motion Skills
-🧪 **Pouco avaliada** · 💰 Quase tudo grátis
+**Repository:** [echris6/motion-video-kit](https://github.com/echris6/motion-video-kit) · MIT
 
-> Pacotes de vídeo separados por público.
+</details>
 
-**O que faz:** pacotes para TikTok/Reels, YouTube, e-commerce, anúncios, animação de dados, explicativos, motion design, tipografia cinética, WebGL e outros.
+<details>
+<summary><b>Motion Skills</b>: packs by type of video</summary>
 
-**Quando usar:** quando você quer um pacote pronto para um tipo específico de vídeo. Instale só o que precisa.
+**Rating:** 🧪 Unproven · **Cost:** Mostly free
+
+Video packs organized by audience.
+
+**What it does:** packs for TikTok/Reels, YouTube, e-commerce, ads, data animation, explainers, motion design, kinetic typography, WebGL and others.
+
+**When to use:** when you want a ready-made pack for a specific kind of video. Install only what you need.
 
 > [!NOTE]
-> Ficam de fora do "grátis" os pacotes que dependem de serviço pago: avatar falando, ilustração por modelo e música por IA.
+> Packs that depend on a paid service are not free: talking avatar, model-generated illustration and AI music.
 
-**Instalar:**
+**Install**
+
 ```bash
-npx skills add iart-ai/<pacote>
-# exemplo:
+npx skills add iart-ai/<pack>
+# example:
 npx skills add iart-ai/data-animation-skills
 ```
-🔗 [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills) · MIT
 
-### Awesome Claude Video Skills
-🧪 **Pouco avaliada** · 💰 Grátis
+**Repository:** [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills) · MIT
 
-> Índice de skills e kits open source de vídeo com agentes, com um ranking de testes comparando os resultados.
+</details>
 
-**Quando usar:** para descobrir e comparar skills de vídeo. Não instala nada. Das 641 entradas, 118 dependem de serviço pago.
+<details>
+<summary><b>Awesome Claude Video Skills</b>: index of video skills</summary>
 
-🔗 [zhuyansen/awesome-claude-video-skills](https://github.com/zhuyansen/awesome-claude-video-skills)
+**Rating:** 🧪 Unproven · **Cost:** Free
 
-[↑ Índice](#índice)
+An index of open-source video skills and kits for agents, with a test ranking that compares the results.
 
----
+**When to use:** to discover and compare video skills. It installs nothing. Of its 641 entries, 118 depend on a paid service.
+
+**Repository:** [zhuyansen/awesome-claude-video-skills](https://github.com/zhuyansen/awesome-claude-video-skills)
+
+</details>
+
+[↑ Back to top](#contents)
 
 ## YouTube
 
+| Skill | What it does | Cost | Rating |
+|---|---|---|---|
+| [Claude Video](https://github.com/bradautomates/claude-video) | The agent watches any video: frames and transcript | Free* | ⭐ Recommended |
+| [Baoyu YouTube Transcript](https://github.com/JimLiu/baoyu-skills) | Transcript in full sentences, with chapters and speakers | Free | ⭐ Recommended |
+| [YouTube Clipper](https://github.com/op7418/Youtube-clipper-skill) | Captioned clips from long videos | Free | ✅ Situational |
+| [YouTube Agent Skill](https://github.com/Jakeschincariol/youtube-agent-skill) | Script, title, retention and more for your channel | Free | 🧪 Unproven |
+
 > [!TIP]
-> - **Entender vídeos:** use o **Baoyu YouTube Transcript** quando só a fala importa, porque é mais barato. Use o **Claude Video** quando o visual importa (edição, thumbnail, o que aparece na tela).
-> - **Ideias de vídeo:** o [last30days](#last30days) pesquisa o que está sendo falado sobre um tema. As fontes do YouTube pedem configuração extra.
-> - **Cortes para Shorts:** veja também o [Claude Shorts](#claude-shorts), na seção Vídeo.
+> - **Understanding videos:** use **Baoyu YouTube Transcript** when only the speech matters, because it is cheaper. Use **Claude Video** when the visuals matter (editing, thumbnail, what is on screen).
+> - **Video ideas:** [last30days](#productivity) researches what people are saying about a topic. The YouTube sources need extra setup.
+> - **Clips for Shorts:** see also [Claude Shorts](#video), in the Video section.
 
-### Claude Video
-⭐ **Recomendada** · 💰 Grátis* (transcrição por API do Whisper é paga; o Whisper local é grátis) · 🧩 Claude Code, claude.ai, Codex, Cursor, Copilot, Gemini CLI e mais de 50 agentes
+<details>
+<summary><b>Claude Video</b>: the agent watches any video</summary>
 
-> Dá ao agente a capacidade de assistir a um vídeo: baixa, extrai quadros, transcreve e entrega tudo para o Claude analisar.
+**Rating:** ⭐ Recommended · **Cost:** Free* (Whisper API transcription is paid; local Whisper is free) · **Works with:** Claude Code, claude.ai, Codex, Cursor, Copilot, Gemini CLI and more than 50 agents
 
-**O que faz:**
-- **Entrada:** aceita um link (YouTube, Loom, TikTok, X, Instagram e centenas de outros sites suportados pelo `yt-dlp`) ou um arquivo local (`.mp4`, `.mov`, `.mkv`, `.webm`).
-- **Fala:** busca primeiro a legenda do próprio vídeo. Quando não existe, transcreve o áudio com Whisper.
-- **Imagem:** extrai quadros com FFmpeg, ajustando a taxa e a quantidade de quadros à duração, para não estourar o contexto.
+Lets the agent watch a video: it downloads it, extracts frames, transcribes it and hands everything to Claude to analyze.
 
-**Quando usar:** para analisar o vídeo de um concorrente (ritmo, edição, o que aparece na tela), revisar o seu antes de publicar, entender um tutorial em vídeo ou investigar um bug a partir de uma gravação de tela. Ex.: `/watch` seguido do link e da sua pergunta.
+**What it does:**
+- **Input:** a link (YouTube, Loom, TikTok, X, Instagram and hundreds of other sites supported by `yt-dlp`) or a local file (`.mp4`, `.mov`, `.mkv`, `.webm`).
+- **Speech:** first fetches the video's own subtitles. When there are none, it transcribes the audio with Whisper.
+- **Image:** extracts frames with FFmpeg, adjusting the rate and number of frames to the length so the context does not overflow.
 
-**📊 Adoção:** cerca de 19,8 mil estrelas e 18,8 mil instalações. Atualizado com frequência.
+**When to use:** to analyze a competitor's video (pacing, editing, what is on screen), review your own before publishing, understand a video tutorial or investigate a bug from a screen recording. Example: `/watch` followed by the link and your question.
+
+**Adoption:** about 19.8k stars and 18.8k installs. Updated often.
+
+**Requirements:** Python, FFmpeg and `yt-dlp`. On a Mac with Homebrew it installs the last two by itself; on Linux and Windows it shows the commands. A Whisper API key is needed only if the video has no subtitles and you do not use local Whisper.
 
 > [!WARNING]
-> - Cada quadro é uma imagem enviada ao modelo. Vídeos longos consomem bem mais do seu plano que uma transcrição.
-> - Não faz login em nada: só links públicos e arquivos locais.
-> - O Whisper local baixa pacotes e modelos de fontes externas (PyPI, Hugging Face) na instalação.
-> - No claude.ai, precisa da execução de código ativada, porque roda FFmpeg e `yt-dlp`.
+> - Each frame is an image sent to the model. Long videos use much more of your plan than a transcript does.
+> - It does not log in to anything: public links and local files only.
+> - Local Whisper downloads packages and models from external sources (PyPI, Hugging Face) during installation.
+> - On claude.ai it needs code execution turned on, because it runs FFmpeg and `yt-dlp`.
 
-**Requisitos:** Python, FFmpeg e `yt-dlp`. No Mac com Homebrew, ele instala os dois sozinho; no Linux e no Windows, mostra os comandos. Chave de API do Whisper só se o vídeo não tiver legenda e você não usar o Whisper local.
+**Install** (Claude Code)
 
-**Instalar (Claude Code):**
 ```
 /plugin marketplace add bradautomates/claude-video
 /plugin install watch@claude-video
 ```
-Outros agentes:
+
+Other agents:
+
 ```bash
 npx skills add bradautomates/claude-video -g
 ```
-No claude.ai: baixe o `watch.skill` da página de releases do repositório e envie como skill.
 
-🔗 [bradautomates/claude-video](https://github.com/bradautomates/claude-video) · MIT
+On claude.ai: download `watch.skill` from the repository's releases page and upload it as a skill.
 
-### Baoyu YouTube Transcript
-⭐ **Recomendada** · 💰 Grátis, sem chave de API · 🧩 Claude Code, Codex, Cursor e outros
+**Repository:** [bradautomates/claude-video](https://github.com/bradautomates/claude-video) · MIT
 
-> Baixa a transcrição de vídeos do YouTube já organizada em frases completas, com capítulos, falantes e capa.
+</details>
 
-**O que faz:**
-- **Entrada:** aceita link completo, `youtu.be`, Shorts, link de incorporação ou só o ID do vídeo.
-- **Legendas:** baixa as manuais ou automáticas, em vários idiomas por ordem de prioridade, com opção de tradução.
-- **Limpeza:** junta os fragmentos que o YouTube entrega palavra por palavra em frases completas, distribuindo os horários corretamente.
-- **Extras:** capítulos, identificação de quem está falando e capa do vídeo.
-- **Cache:** guarda os dados brutos para reformatar rápido depois.
+<details>
+<summary><b>Baoyu YouTube Transcript</b>: clean YouTube transcripts</summary>
 
-**Quando usar:** para resumir um vídeo, tirar citações, estudar a estrutura de um concorrente, transformar uma aula em notas ou alimentar outras skills com o texto.
+**Rating:** ⭐ Recommended · **Cost:** Free, no API key · **Works with:** Claude Code, Codex, Cursor and others
 
-**📊 Avaliação:** cerca de 23 mil instalações. Nota de qualidade 89% na Tessl e risco baixo na varredura da Snyk.
+Downloads YouTube transcripts already organized into full sentences, with chapters, speakers and the cover image.
 
-**Combina com:** [Obsidian Skills](#obsidian-skills), para salvar a transcrição como nota no vault, e [Humanizer](#humanizer), para reescrever trechos aproveitados.
+**What it does:**
+- **Input:** a full link, `youtu.be`, Shorts, an embed link or just the video ID.
+- **Subtitles:** downloads manual or automatic ones, in several languages by priority order, with an option to translate.
+- **Cleanup:** joins the word-by-word fragments YouTube returns into full sentences, spreading the timestamps correctly.
+- **Extras:** chapters, speaker identification and the video's cover image.
+- **Cache:** keeps the raw data so it can reformat quickly later.
+
+**When to use:** to summarize a video, pull quotes, study a competitor's structure, turn a lecture into notes or feed the text to other skills.
+
+**Evidence:** about 23k installs. Quality score of 89% on Tessl and low risk in the Snyk scan.
+
+**Pairs well with:** [Obsidian Skills](#productivity), to save the transcript as a note in your vault, and [Humanizer](#productivity), to rewrite the parts you reuse.
 
 > [!WARNING]
-> - **Cookies:** o ClawHub marcou a skill como suspeita por causa de uma variável opcional, `YOUTUBE_TRANSCRIPT_COOKIES_FROM_BROWSER`, que passa os cookies do seu navegador para o `yt-dlp`. Não use essa opção.
-> - **Pacote grande:** faz parte do `baoyu-skills`, que tem muitas outras skills. Instale só esta, com `--skill`.
-> - **Conteúdo não confiável:** a transcrição é texto escrito por quem subiu o vídeo. Se ela "mandar" o agente fazer algo, ele não deve obedecer.
+> - **Cookies:** ClawHub flagged the skill as suspicious because of an optional variable, `YOUTUBE_TRANSCRIPT_COOKIES_FROM_BROWSER`, which passes your browser cookies to `yt-dlp`. Do not use that option.
+> - **Large pack:** it is part of `baoyu-skills`, which has many other skills. Install only this one, with `--skill`.
+> - **Untrusted content:** the transcript is text written by whoever uploaded the video. If it "tells" the agent to do something, the agent should not obey.
 
-**Instalar:**
+**Install**
+
 ```bash
 npx skills add JimLiu/baoyu-skills --skill baoyu-youtube-transcript
 ```
-🔗 [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills) · MIT
 
-### YouTube Agent Skill
-🧪 **Pouco avaliada** · 💰 Grátis, sem chave de API nem conta · 🧩 Claude Code, Codex e claude.ai (sem os scripts)
+**Repository:** [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills) · MIT
 
-> Onze skills para tocar um canal no YouTube: roteiro, título e thumbnail, edição, retenção, Shorts e auditoria.
+</details>
 
-**Principais comandos:**
-| Comando | O que faz |
-|---|---|
-| `/yt-script` | Transforma uma ideia em roteiro: 5 ganchos a partir de 21 fórmulas, com nota, e o roteiro falado com os pontos de retenção marcados |
-| `/yt-package` | Escreve e revisa título e thumbnail como um par: título cortado, palavras repetidas e termos vagos |
-| `/yt-retention` | Lê o CSV de retenção do YouTube Studio e aponta o maior vazamento e uma única mudança para corrigir. Com a legenda (`.srt`), mostra a frase dita em cada queda. |
-| `/yt-edit` | Gera uma lista de cortes com horários a partir da transcrição: silêncios, vícios de linguagem e regravações |
-| `/yt-chapters` | Capítulos a partir da transcrição, conferidos contra as regras do YouTube para aparecerem |
-| `/yt-viral` | O que está funcionando no seu nicho, ranqueado pelo quanto cada vídeo superou a média do próprio canal |
-| `/yt-audit` | Auditoria do canal inteiro, terminando em **uma** correção prioritária |
+<details>
+<summary><b>YouTube Clipper</b>: captioned clips from long videos</summary>
 
-Também tem skills para Shorts, planejamento semanal e respostas a comentários. Todas leem um arquivo com o seu jeito de falar (`~/.claude/youtube/voice.md`). Para criá-lo, mande ao Claude três vídeos seus e peça para escrever o arquivo.
+**Rating:** ✅ Situational · **Cost:** Free and local · **Works with:** Claude Code, Cursor, Codex, Copilot and others
 
-**Quando usar:** se você tem ou vai ter um canal e quer ferramentas focadas, que conferem o próprio resultado com scripts.
+Turns a long YouTube video into captioned clips, ready for Shorts, Reels and TikTok.
 
-> [!NOTE]
-> - **Não publica nada** nem faz login na sua conta. Toda skill termina com um bloco para copiar e a pergunta "publicar ou mudar?".
-> - **Não inventa números.** Se falta um dado, pergunta a você.
-> - **Notas são heurísticas:** a nota do gancho é uma heurística de texto, não uma previsão de desempenho.
-> - Os seis scripts são Python puro, sem dependências.
+**What it does:** downloads the video and its subtitles, has the AI split it into chapters a few minutes long and lets you choose the segments. It then cuts them, translates the subtitles into a bilingual version, burns them into the video and writes a summary for social media. For each chapter you get the raw cut, the captioned version, the `.srt` file and the Markdown summary.
+
+**When to use:** to cut clips from podcasts, interviews and long lectures.
+
+**Adoption:** about 5k installs and 2.4k stars.
+
+**Requirements:** Python, `yt-dlp` and FFmpeg. The manual installer also installs `pysrt` and `python-dotenv`.
 
 > [!WARNING]
-> - **Repositório novo,** publicado num único commit e sem histórico, por isso o selo 🧪.
-> - **Dependências entre skills:** o `yt-retention` e o `yt-chapters` usam código do `yt-edit`, então instale o pacote inteiro.
-> - **Auditoria:** o Gen Agent Trust Hub marcou risco médio no `yt-retention`, porque o script importa código de outra pasta e o CSV e a legenda entram no contexto sem filtro. O script em si não acessa a rede.
+> - **Built for a Chinese audience:** the instructions are in Chinese, the bilingual subtitles are Chinese–English and the summaries target Xiaohongshu, Douyin and WeChat. For Portuguese-language content, [Claude Shorts](#video) tends to work better.
+> - **Rights:** only clip videos you have the right to use.
+> - **Copies:** other repositories redistribute versions of it. Install from `op7418`.
 
-**Instalar:**
-```bash
-git clone https://github.com/Jakeschincariol/youtube-agent-skill.git
-cp -r youtube-agent-skill/skills/yt-* ~/.claude/skills/
-```
-Ou como plugin no Claude Code:
-```
-/plugin marketplace add Jakeschincariol/youtube-agent-skill
-/plugin install youtube-agent
-```
-Depois, abra uma nova sessão do Claude Code.
+**Install**
 
-🔗 [Jakeschincariol/youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill) · MIT
-
-### YouTube Clipper
-✅ **Útil conforme o caso** · 💰 Grátis e local · 🧩 Claude Code, Cursor, Codex, Copilot e outros
-
-> Transforma um vídeo longo do YouTube em cortes legendados, prontos para Shorts, Reels e TikTok.
-
-**O que faz:**
-1. Baixa o vídeo e a legenda.
-2. A IA analisa e divide em capítulos de poucos minutos.
-3. Você escolhe os trechos.
-4. Ele corta, traduz a legenda para versão bilíngue, grava a legenda no vídeo e escreve um texto de resumo para redes sociais.
-
-Para cada capítulo, entrega o corte bruto, a versão legendada, o arquivo `.srt` e o resumo em Markdown.
-
-**Quando usar:** para tirar cortes de podcasts, entrevistas e aulas longas.
-
-**📊 Adoção:** cerca de 5 mil instalações e 2,4 mil estrelas.
-
-> [!WARNING]
-> - **Feita para o público chinês:** as instruções são em chinês, a legenda bilíngue é chinês–inglês e os resumos são pensados para Xiaohongshu, Douyin e WeChat. Para conteúdo em português, o [Claude Shorts](#claude-shorts) tende a servir melhor.
-> - **Direitos:** só corte vídeos que você tem direito de usar.
-> - **Cópias:** há versões redistribuídas por outros repositórios. Instale do `op7418`.
-
-**Requisitos:** Python, `yt-dlp` e FFmpeg. O instalador manual também instala `pysrt` e `python-dotenv`.
-
-**Instalar:**
 ```bash
 npx skills add https://github.com/op7418/Youtube-clipper-skill
 ```
-Instalação manual:
+
+Manual installation:
+
 ```bash
 git clone https://github.com/op7418/Youtube-clipper-skill.git
 cd Youtube-clipper-skill
 bash install_as_skill.sh
 ```
-🔗 [op7418/Youtube-clipper-skill](https://github.com/op7418/Youtube-clipper-skill) · MIT
 
-[↑ Índice](#índice)
+**Repository:** [op7418/Youtube-clipper-skill](https://github.com/op7418/Youtube-clipper-skill) · MIT
 
----
+</details>
 
-## Áudio
+<details>
+<summary><b>YouTube Agent Skill</b>: script, title and retention for a channel</summary>
 
-### Earshot
-🧪 **Pouco avaliada** · 💰 Grátis e local, só CPU
+**Rating:** 🧪 Unproven · **Cost:** Free, no API key or account · **Works with:** Claude Code, Codex and claude.ai (without the scripts)
 
-> Dá "ouvidos" ao agente: cria efeitos sonoros a partir de texto e descreve arquivos de áudio.
+Eleven skills to run a YouTube channel: script, title and thumbnail, editing, retention, Shorts and audit.
 
-**O que faz:** usa um catálogo de 922 sons (muitos aprendidos de gravações em domínio público), monta sons que faltam e descreve qualquer arquivo de áudio. Tem conjuntos prontos para interface, jogos e filmes. Os sons gerados são seus, inclusive para uso comercial.
+**Commands:**
 
-**Quando usar:** quando um site, app, jogo ou vídeo precisa de efeitos sonoros, ou para o agente avaliar um áudio.
+| Command | What it does |
+|---|---|
+| `/yt-script` | Turns an idea into a script: 5 scored hooks from 21 formulas, and the spoken script with retention points marked |
+| `/yt-package` | Writes and reviews title and thumbnail as a pair: truncated titles, repeated words and vague terms |
+| `/yt-retention` | Reads the retention CSV from YouTube Studio and points to the biggest drop-off and a single change to fix it. With the subtitles (`.srt`), it shows the line spoken at each drop. |
+| `/yt-edit` | Builds a timestamped cut list from the transcript: silences, filler words and retakes |
+| `/yt-chapters` | Chapters from the transcript, checked against YouTube's rules so they show up |
+| `/yt-viral` | What is working in your niche, ranked by how far each video beat its own channel's average |
+| `/yt-audit` | Full channel audit, ending in **one** priority fix |
+
+It also has skills for Shorts, weekly planning and replies to comments. All of them read a file with your way of speaking (`~/.claude/youtube/voice.md`). To create it, send Claude three of your videos and ask it to write the file.
+
+**When to use:** if you have or plan to have a channel and want focused tools that check their own output with scripts.
+
+> [!NOTE]
+> - **It publishes nothing** and never logs in to your account. Every skill ends with a block to copy and the question "publish or change?".
+> - **It does not invent numbers.** If data is missing, it asks you.
+> - **Scores are heuristics:** the hook score is a text heuristic, not a performance prediction.
+> - The six scripts are plain Python with no dependencies.
 
 > [!WARNING]
-> - A qualidade dos sons foi julgada só pelo autor, sem teste cego.
-> - Para "escutar" arquivos, baixa cerca de 1,1 GB de modelos.
-> - Instale pelo GitHub: o `earshot` do PyPI é outro projeto.
+> - **New repository,** published in a single commit with no history, hence the 🧪 rating.
+> - **Dependencies between skills:** `yt-retention` and `yt-chapters` use code from `yt-edit`, so install the whole pack.
+> - **Audit:** Gen Agent Trust Hub flagged medium risk in `yt-retention`, because the script imports code from another folder and the CSV and subtitles enter the context unfiltered. The script itself does not access the network.
 
-**Instalar:**
+**Install**
+
+```bash
+git clone https://github.com/Jakeschincariol/youtube-agent-skill.git
+cp -r youtube-agent-skill/skills/yt-* ~/.claude/skills/
+```
+
+Or as a plugin in Claude Code:
+
+```
+/plugin marketplace add Jakeschincariol/youtube-agent-skill
+/plugin install youtube-agent
+```
+
+Then open a new Claude Code session.
+
+**Repository:** [Jakeschincariol/youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill) · MIT
+
+</details>
+
+[↑ Back to top](#contents)
+
+## Audio
+
+| Skill | What it does | Cost | Rating |
+|---|---|---|---|
+| [Earshot](https://github.com/Leonxlnx/earshot) | Sound effects from text | Free | 🧪 Unproven |
+| [Real SFX](https://github.com/Leonxlnx/earshot) | Realistic soundtracks | Free | 🧪 Unproven |
+
+<details>
+<summary><b>Earshot</b>: sound effects from text</summary>
+
+**Rating:** 🧪 Unproven · **Cost:** Free and local, CPU only
+
+Gives the agent "ears": it creates sound effects from text and describes audio files.
+
+**What it does:** uses a catalog of 922 sounds (many learned from public-domain recordings), builds sounds that are missing and describes any audio file. It has ready-made sets for UI, games and film. The sounds it generates are yours, including for commercial use.
+
+**When to use:** when a website, app, game or video needs sound effects, or for the agent to assess a piece of audio.
+
+> [!WARNING]
+> - Sound quality was judged only by the author, without a blind test.
+> - To "listen" to files, it downloads about 1.1 GB of models.
+> - Install from GitHub: `earshot` on PyPI is a different project.
+
+**Install**
+
 ```bash
 pip install "earshot @ git+https://github.com/Leonxlnx/earshot"
 npx skills add Leonxlnx/earshot
 ```
-🔗 [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) · MIT
 
-### Real SFX (real-sound)
-🧪 **Pouco avaliada** · 💰 Grátis
+**Repository:** [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) · MIT
 
-> Trilhas sonoras realistas para vídeos feitos por código, a partir de gravações reais licenciadas. Vem dentro do Earshot.
+</details>
 
-**O que faz:** busca com checagem de licença, edição da música, mixagem, masterização, créditos e junção com o vídeo.
+<details>
+<summary><b>Real SFX (real-sound)</b>: realistic soundtracks</summary>
 
-**Quando usar:** para dar som profissional a vídeos de motion e explicativos.
+**Rating:** 🧪 Unproven · **Cost:** Free
 
-**Instalar:** já vem com `npx skills add Leonxlnx/earshot`.
+Realistic soundtracks for videos made with code, built from real licensed recordings. It ships inside Earshot.
 
-🔗 [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) (`skills/real-sound`) · MIT
+**What it does:** search with license checks, music editing, mixing, mastering, credits and merging with the video.
 
-[↑ Índice](#índice)
+**When to use:** to give motion and explainer videos professional sound.
 
----
+**Install:** included with `npx skills add Leonxlnx/earshot`.
 
-## Produtividade
+**Repository:** [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) (`skills/real-sound`) · MIT
 
-### Humanizer
-⭐ **Recomendada** · 💰 Grátis · 🧩 Claude Code, Codex, OpenCode, claude.ai e Claude Desktop (enviando o ZIP do repo como skill nas configurações) e outros
+</details>
 
-> Reescreve textos com cara de IA para que soem escritos por uma pessoa, sem mudar o conteúdo nem inventar nada.
+[↑ Back to top](#contents)
 
-**O que faz:** procura cerca de 25 padrões típicos de texto gerado por IA, baseados no guia "Signs of AI writing" da Wikipédia (como frases de efeito vazias, listas de três itens forçadas e "não é X, é Y"), marca os mais fortes primeiro e depois revisa a própria reescrita. **Calibragem de voz:** cole 2 ou 3 parágrafos escritos por você e ele imita o seu estilo.
+## Productivity
 
-**Quando usar:** em e-mails, posts, artigos, documentação ou qualquer texto rascunhado com IA que vai sair com o seu nome. Ex.: `/humanizer` seguido do texto, ou *"use a skill humanizer para reescrever este e-mail"*.
+| Skill | What it does | Cost | Rating |
+|---|---|---|---|
+| [Humanizer](https://github.com/blader/humanizer) | Removes the "AI feel" from text | Free | ⭐ Recommended |
+| [Obsidian Skills](https://github.com/kepano/obsidian-skills) | The agent reads and writes in your Obsidian vault | Free | ⭐ Recommended |
+| [Document skills](https://github.com/anthropics/skills) | Read and create real PDF, Word, PowerPoint and Excel files | Free | ⭐ Recommended |
+| [teach](https://github.com/mattpocock/skills) | The agent teaches you a topic over several sessions | Free | ✅ Situational |
+| [last30days](https://github.com/mvanhorn/last30days-skill) | What people said about a topic in the last 30 days | Free* | ✅ Situational |
+
+<details>
+<summary><b>Humanizer</b>: removes the "AI feel" from text</summary>
+
+**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Codex, OpenCode, claude.ai and Claude Desktop (by uploading the repository ZIP as a skill in Settings) and others
+
+Rewrites AI-sounding text so it reads as written by a person, without changing the content or inventing anything.
+
+**What it does:** looks for about 25 typical patterns of AI-generated text, based on Wikipedia's "Signs of AI writing" guide (such as empty punchlines, forced lists of three and "it's not X, it's Y"), flags the strongest ones first and then reviews its own rewrite. **Voice calibration:** paste 2 or 3 paragraphs you wrote and it imitates your style.
+
+**When to use:** for emails, posts, articles, documentation or any AI-drafted text that will go out under your name. Example: `/humanizer` followed by the text, or *"use the humanizer skill to rewrite this email"*.
 
 > [!NOTE]
-> Melhora o estilo, mas não garante que o texto passe em detectores de IA, e não substitui a sua revisão do conteúdo.
+> It improves style, but it does not guarantee the text will pass AI detectors and it does not replace your own review of the content.
 
-**Instalar (Claude Code)** — precisa do Claude Code 2.1.142+; aí o comando vira `/humanizer:humanizer`:
+**Install** (Claude Code; needs Claude Code 2.1.142+, and the command becomes `/humanizer:humanizer`)
+
 ```
 /plugin marketplace add blader/humanizer
 /plugin install humanizer@humanizer
 ```
-Alternativa:
+
+Alternative:
+
 ```bash
 npx skills add blader/humanizer --global
 ```
-🔗 [blader/humanizer](https://github.com/blader/humanizer) · MIT
 
-### Obsidian Skills
-⭐ **Recomendada** · 💰 Grátis · 🧩 Claude Code, Codex, OpenCode, Cursor, Gemini CLI, Copilot e outros
+**Repository:** [blader/humanizer](https://github.com/blader/humanizer) · MIT
 
-> Ensina o agente a trabalhar no seu vault do Obsidian do jeito certo, em vez de tratar tudo como Markdown comum.
+</details>
 
-**Skills incluídas:**
-| Skill | O que faz |
+<details>
+<summary><b>Obsidian Skills</b>: the agent works in your Obsidian vault</summary>
+
+**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Codex, OpenCode, Cursor, Gemini CLI, Copilot and others
+
+Teaches the agent to work in your Obsidian vault properly instead of treating everything as plain Markdown.
+
+**Skills included:**
+
+| Skill | What it does |
 |---|---|
-| `obsidian-markdown` | Escreve notas com wikilinks (`[[nota]]`), embeds, callouts e propriedades |
-| `obsidian-bases` | Cria e edita Bases (`.base`) com visualizações, filtros, fórmulas e resumos |
-| `json-canvas` | Cria e edita Canvas (`.canvas`), como mapas mentais montados a partir das suas notas |
-| `obsidian-cli` | Usa o Obsidian CLI para buscar e mexer no vault |
-| `defuddle` | Transforma páginas da web em Markdown limpo (sem anúncios e menus) antes de salvar, gastando menos tokens |
+| `obsidian-markdown` | Writes notes with wikilinks (`[[note]]`), embeds, callouts and properties |
+| `obsidian-bases` | Creates and edits Bases (`.base`) with views, filters, formulas and summaries |
+| `json-canvas` | Creates and edits Canvas files (`.canvas`), such as mind maps built from your notes |
+| `obsidian-cli` | Uses the Obsidian CLI to search and change the vault |
+| `defuddle` | Turns web pages into clean Markdown (no ads or menus) before saving, using fewer tokens |
 
-**Quando usar:** se você usa o Obsidian como segundo cérebro e quer que o agente crie, organize e conecte notas, ou salve pesquisas direto no vault.
+**When to use:** if you use Obsidian as a second brain and want the agent to create, organize and link notes, or save research straight into the vault.
 
 > [!NOTE]
-> As skills de Markdown, Bases e Canvas funcionam em qualquer agente que leia e escreva arquivos no vault. A do CLI precisa do Obsidian CLI ativado nas configurações. O Defuddle é uma ferramenta separada, instalada à parte.
+> The Markdown, Bases and Canvas skills work in any agent that reads and writes files in the vault. The CLI skill needs the Obsidian CLI turned on in settings. Defuddle is a separate tool, installed on its own.
 
-**Instalar (Claude Code):**
+**Install** (Claude Code)
+
 ```bash
 claude plugin marketplace add obsidianmd/obsidian-skills
 claude plugin install obsidian@obsidian-skills
 ```
-Alternativa:
+
+Alternative:
+
 ```bash
 npx skills add https://github.com/kepano/obsidian-skills
 ```
-🔗 [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills) · MIT
 
-### Documentos: PDF, Word, PowerPoint e Excel
-⭐ **Recomendada** · 💰 Grátis · 🧩 Claude Code, claude.ai (já incluídas nos planos pagos) e API
+**Repository:** [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills) · MIT
 
-> As skills oficiais que a própria Anthropic usa por baixo dos panos para o Claude criar e editar documentos.
+</details>
 
-**O que fazem:** ensinam o agente a trabalhar com arquivos reais em vez de improvisar:
-| Skill | Para quê |
+<details>
+<summary><b>Document skills: PDF, Word, PowerPoint and Excel</b>: real office files</summary>
+
+**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, claude.ai (already included in paid plans) and the API
+
+The official skills Anthropic itself uses behind the scenes for Claude to create and edit documents.
+
+**What it does:** teaches the agent to work with real files instead of improvising:
+
+| Skill | Use |
 |---|---|
-| `pdf` | Extrair texto, tabelas e campos de formulário, preencher formulários, juntar e dividir PDFs |
-| `docx` | Criar e editar documentos do Word, incluindo comentários e controle de alterações |
-| `pptx` | Criar e editar apresentações, inclusive a partir de um modelo |
-| `xlsx` | Criar e editar planilhas com fórmulas e formatação |
+| `pdf` | Extract text, tables and form fields, fill in forms, merge and split PDFs |
+| `docx` | Create and edit Word documents, including comments and tracked changes |
+| `pptx` | Create and edit presentations, including from a template |
+| `xlsx` | Create and edit spreadsheets with formulas and formatting |
 
-**Quando usar:** sempre que o agente precisa ler dados de um documento sem inventar nada, ou entregar um arquivo de verdade. Ex.: *"use a skill de PDF para extrair os campos do formulário em contratos/proposta.pdf"*.
+**When to use:** whenever the agent needs to read data from a document without inventing anything, or deliver a real file. Example: *"use the PDF skill to extract the form fields in contracts/proposal.pdf"*.
 
 > [!NOTE]
-> São **source-available, não open source**: dá para usar e estudar, mas não para copiar e redistribuir como quiser. A Anthropic avisa que o comportamento no Claude pode ser diferente do que está nesses arquivos.
+> They are **source-available, not open source**: you can use and study them, but you cannot copy and redistribute them freely. Anthropic notes that behavior in Claude may differ from what is in these files.
 
 > [!WARNING]
-> - O marketplace tem dois plugins, `document-skills` e `example-skills`, e os dois instalam a mesma lista completa de skills. Instale só um, senão as skills aparecem duplicadas e gastam contexto.
-> - No claude.ai elas já vêm incluídas nos planos pagos, então não precisa instalar.
+> - The marketplace has two plugins, `document-skills` and `example-skills`, and both install the same full list of skills. Install only one, or the skills show up twice and waste context.
+> - On claude.ai they are already included in paid plans, so there is nothing to install.
 
-**Instalar (Claude Code):**
+**Install** (Claude Code)
+
 ```
 /plugin marketplace add anthropics/skills
 /plugin install document-skills@anthropic-agent-skills
 ```
-🔗 [anthropics/skills](https://github.com/anthropics/skills) (`skills/pdf`, `skills/docx`, `skills/pptx`, `skills/xlsx`)
 
-### teach (Matt Pocock)
-✅ **Útil conforme o caso** · 💰 Grátis · 🧩 Claude Code, Codex e outros
+**Repository:** [anthropics/skills](https://github.com/anthropics/skills) (`skills/pdf`, `skills/docx`, `skills/pptx`, `skills/xlsx`) · Source-available
 
-> O agente vira professor de um tema que você quer aprender ao longo de semanas.
+</details>
 
-**O que faz:** cria um "espaço de ensino" na pasta onde você rodou o comando, com sua missão, registros do que você já aprendeu e materiais. A cada sessão, escolhe a próxima lição no ponto certo: difícil o bastante para exigir esforço, mas não tão à frente que você não consiga acompanhar. O foco é fixar o conhecimento, não só dar a sensação de que entendeu.
+<details>
+<summary><b>teach (Matt Pocock)</b>: learn a topic over several sessions</summary>
 
-**Quando usar:** para aprender algo de verdade aos poucos (uma linguagem, um framework, um conceito de arquitetura). Para uma dúvida pontual, é melhor só perguntar na sessão em que você está.
+**Rating:** ✅ Situational · **Cost:** Free · **Works with:** Claude Code, Codex and others
+
+The agent becomes your tutor for a topic you want to learn over several weeks.
+
+**What it does:** creates a "teaching space" in the folder where you ran the command, with your goal, a record of what you have already learned, and materials. Each session it picks the next lesson at the right level: hard enough to take effort, but not so far ahead that you cannot follow. The aim is lasting retention of what you learn.
+
+**When to use:** to learn something properly over time (a language, a framework, an architecture concept). For a one-off question, just ask in your current session.
 
 > [!NOTE]
-> Só roda quando você digita `/teach`. Os arquivos ficam na pasta onde você executou o comando, então use uma pasta própria para cada tema. Não confunda com o `/impeccable teach`, que só configura o contexto de design.
+> It only runs when you type `/teach`. The files stay in the folder where you ran the command, so use a separate folder for each topic. Do not confuse it with `/impeccable teach`, which only sets up design context.
 
-**Instalar:**
+**Install**
+
 ```bash
 npx skills@latest add mattpocock/skills --skill=teach
 ```
-🔗 [mattpocock/skills](https://github.com/mattpocock/skills) · MIT
 
-### last30days
-✅ **Útil conforme o caso** · 💰 Grátis* (algumas fontes pedem chaves de API pagas) · 🧩 Claude Code, Codex, Gemini CLI, Cursor e outros
+**Repository:** [mattpocock/skills](https://github.com/mattpocock/skills) · MIT
 
-> Pesquisa o que as pessoas publicaram sobre um tema nos últimos 30 dias, ordenado por engajamento real.
+</details>
 
-**O que faz:** busca em Reddit, X, YouTube, Hacker News, GitHub, Polymarket e outras fontes e ordena por upvotes, curtidas e apostas, em vez de curadoria editorial. Entrega um resumo com os padrões encontrados, as fontes citadas e, quando faz sentido, um prompt pronto baseado no que está funcionando agora.
+<details>
+<summary><b>last30days</b>: what people said about a topic lately</summary>
 
-**Quando usar:** para descobrir técnicas de prompt que estão dando certo numa ferramenta, ver o que a comunidade acha de um produto novo, acompanhar tendências, encontrar ideias de vídeo ou comparar opções.
-- `/last30days como estão usando Remotion com Claude Code`
-- `/last30 Claude Code vs Codex`: faz três pesquisas em paralelo e devolve uma tabela comparativa com veredito
+**Rating:** ✅ Situational · **Cost:** Free* (some sources need paid API keys) · **Works with:** Claude Code, Codex, Gemini CLI, Cursor and others
+
+Researches what people posted about a topic in the last 30 days, ranked by real engagement.
+
+**What it does:** searches Reddit, X, YouTube, Hacker News, GitHub, Polymarket and other sources and ranks results by upvotes, likes and bets instead of editorial curation. It delivers a summary with the patterns found, the sources cited and, when it makes sense, a ready-made prompt based on what is working right now.
+
+**When to use:** to find prompt techniques that are working in a tool, see what the community thinks of a new product, follow trends, find video ideas or compare options. Examples:
+- `/last30days how people are using Remotion with Claude Code`
+- `/last30 Claude Code vs Codex`: runs three searches in parallel and returns a comparison table with a verdict
 
 > [!WARNING]
-> A qualidade depende do que circula nas redes. É bom para "o que estão dizendo", não para fatos verificados. Confira as fontes antes de agir.
+> Quality depends on what circulates on social networks. It is good for "what people are saying", not for verified facts. Check the sources before acting.
 
 > [!NOTE]
-> Reddit, Hacker News, Polymarket e GitHub funcionam sem configuração. X, YouTube, TikTok e outras fontes pedem uma configuração extra, que pode envolver chaves de API pagas.
+> Reddit, Hacker News, Polymarket and GitHub work without setup. X, YouTube, TikTok and other sources need extra setup, which may involve paid API keys.
 
-**Instalar (Claude Code)** — depois rode `/last30days` uma vez para o assistente liberar mais fontes:
+**Install** (Claude Code; then run `/last30days` once so the setup assistant can unlock more sources)
+
 ```
 /plugin marketplace add mvanhorn/last30days-skill
 /plugin install last30days@last30days-skill
 ```
-🔗 [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill)
 
-[↑ Índice](#índice)
+**Repository:** [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill)
 
----
+</details>
+
+[↑ Back to top](#contents)
 
 ## Marketing
 
-### Corey Haines Marketing Skills
-⭐ **Recomendada** · 💰 Grátis · 🧩 Claude Code, Codex, Cursor, Windsurf e outros
+| Skill | What it does | Cost | Rating |
+|---|---|---|---|
+| [Corey Haines Marketing Skills](https://github.com/coreyhaines31/marketingskills) | A pack of dozens of marketing skills | Free | ⭐ Recommended |
+| [Marketing Psychology](https://github.com/coreyhaines31/marketingskills) | Psychology and biases applied to marketing | Free | ✅ Situational |
 
-> Dezenas de skills de marketing de nível profissional, focadas em SaaS e produtos digitais. Você instala só as que precisa.
+<details>
+<summary><b>Corey Haines Marketing Skills</b>: dozens of marketing skills</summary>
 
-**Principais skills:**
-| Área | Skills |
+**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Codex, Cursor, Windsurf and others
+
+Dozens of professional-grade marketing skills focused on SaaS and digital products. Install only the ones you need.
+
+**Main skills:**
+
+| Area | Skills |
 |---|---|
-| 🏁 **Comece por aqui** | `product-marketing-context`: registra público, posicionamento e diferenciais para as outras skills usarem |
-| ✍️ Texto | `copywriting` · `copy-editing` |
-| 📈 Conversão | `page-cro` · `form-cro` · `popup-cro` · `paywall-upgrade-cro` |
-| 🔍 SEO | `seo-audit` · `programmatic-seo` · `ai-seo` (aparecer em respostas de IA) |
-| 📅 Conteúdo | `content-strategy` · `social-content` (LinkedIn, X e Instagram) |
-| 🚀 Estratégia | `pricing-strategy` · `launch-strategy` · `competitor-alternatives` |
-| 📊 Dados | `analytics-tracking` · `ab-test-setup` (plano de eventos, GA4, testes A/B) |
-| 🤝 Outras | `cold-email` · `churn-prevention` · `marketing-ideas` · [`marketing-psychology`](#marketing-psychology) |
+| 🏁 **Start here** | `product-marketing-context`: records audience, positioning and differentiators for the other skills to use |
+| ✍️ Copy | `copywriting` · `copy-editing` |
+| 📈 Conversion | `page-cro` · `form-cro` · `popup-cro` · `paywall-upgrade-cro` |
+| 🔍 SEO | `seo-audit` · `programmatic-seo` · `ai-seo` (showing up in AI answers) |
+| 📅 Content | `content-strategy` · `social-content` (LinkedIn, X and Instagram) |
+| 🚀 Strategy | `pricing-strategy` · `launch-strategy` · `competitor-alternatives` |
+| 📊 Data | `analytics-tracking` · `ab-test-setup` (event plan, GA4, A/B tests) |
+| 🤝 Other | `cold-email` · `churn-prevention` · `marketing-ideas` · `marketing-psychology` |
 
-**Quando usar:** quando você precisa fazer o marketing do seu produto sem um time dedicado, ou quer que o agente siga boas práticas em vez de dar conselhos genéricos.
+**When to use:** when you need to market your product without a dedicated team, or want the agent to follow good practice instead of giving generic advice.
 
 > [!NOTE]
-> O pacote cresce rápido (já passa de 60 skills), então confira o README para ver a lista atual. O README divulga cursos e serviços pagos do autor, mas as skills em si são grátis.
+> The pack grows fast (already more than 60 skills), so check its README for the current list. The README promotes the author's paid courses and services, but the skills themselves are free.
 
-**Instalar** (o instalador pergunta quais skills você quer):
+**Install** (the installer asks which skills you want)
+
 ```bash
 npx skills add coreyhaines31/marketingskills
-# ou uma específica:
-npx skills add coreyhaines31/marketingskills --skill <nome>
+# or a specific one:
+npx skills add coreyhaines31/marketingskills --skill <name>
 ```
-🔗 [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
 
-### Marketing Psychology
-✅ **Útil conforme o caso** · 💰 Grátis · 🧩 Claude Code, Codex, Cursor e outros
+**Repository:** [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
 
-> Mais de 70 modelos mentais e princípios de ciência comportamental aplicados a marketing. Faz parte do pacote acima.
+</details>
 
-**O que faz:** cobre modelos de pensamento (primeiros princípios, jobs to be done, inversão), psicologia do comprador (prova social, aversão à perda, ancoragem), técnicas de persuasão (reciprocidade, compromisso, autoridade, escassez) e psicologia de preços (preços terminados em ,99, desconto em % ou em valor). Para cada caso, identifica quais modelos se aplicam, explica a psicologia por trás, sugere aplicações concretas e indica como usar de forma ética.
+<details>
+<summary><b>Marketing Psychology</b>: psychology and biases for marketing</summary>
 
-**Quando usar:** ao escrever copy, montar páginas de venda, definir preços ou entender por que os clientes compram ou não. Para aplicar a uma página, use junto a `page-cro`; para preços, a `pricing-strategy`; para texto, a `copywriting`.
+**Rating:** ✅ Situational · **Cost:** Free · **Works with:** Claude Code, Codex, Cursor and others
 
-**📊 Resultado:** numa avaliação da Tessl, aumentou a taxa de acerto do agente em cerca de 1,2 vez.
+More than 70 mental models and behavioral science principles applied to marketing. Part of the Corey Haines Marketing Skills pack.
 
-**Instalar** (sem `--skill` você escolhe outras do pacote):
+**What it does:** covers thinking models (first principles, jobs to be done, inversion), buyer psychology (social proof, loss aversion, anchoring), persuasion techniques (reciprocity, commitment, authority, scarcity) and pricing psychology (prices ending in .99, discounts as a percentage or an amount). For each case it identifies which models apply, explains the psychology behind them, suggests concrete applications and shows how to use them ethically.
+
+**When to use:** when writing copy, building sales pages, setting prices or working out why customers buy or not. For a page, use it with `page-cro`; for pricing, with `pricing-strategy`; for copy, with `copywriting`.
+
+**Evidence:** in a Tessl evaluation, it raised the agent's success rate by about 1.2x.
+
+**Install** (without `--skill` you can pick other skills from the pack)
+
 ```bash
 npx skills add https://github.com/coreyhaines31/marketingskills --skill marketing-psychology
 ```
-🔗 [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
 
-[↑ Índice](#índice)
+**Repository:** [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
 
----
+</details>
 
-## Kits completos
+[↑ Back to top](#contents)
 
-### ECC (Everything Claude Code)
-✅ **Útil conforme o caso** · 💰 Grátis (não é da Anthropic) · 🧩 Claude Code, Codex, Cursor, OpenCode, Gemini, Zed, GitHub Copilot e outros
+## Complete kits
 
-> Transforma o Claude Code em um sistema completo de agentes. É um ambiente inteiro e opinativo, não uma skill pontual.
+| Skill | What it does | Cost | Rating |
+|---|---|---|---|
+| [ECC](https://github.com/affaan-m/ECC) | A complete agent system | Free | ✅ Situational |
 
-**O que faz:** centenas de skills, dezenas de subagentes (planejador, arquiteto, revisor de código e de segurança, resolvedor de build e outros), hooks, regras e MCPs. Inclui memória entre sessões, aprendizado contínuo, otimização de tokens, evals e varredura de segurança com o AgentShield.
+<details>
+<summary><b>ECC (Everything Claude Code)</b>: a complete agent system</summary>
 
-**Quando usar:** quando você quer adotar um ambiente completo. É grande, então leia os guias Shorthand e Longform antes. Como já tem memória própria, dispense o claude-mem.
+**Rating:** ✅ Situational · **Cost:** Free (not made by Anthropic) · **Works with:** Claude Code, Codex, Cursor, OpenCode, Gemini, Zed, GitHub Copilot and others
+
+Turns Claude Code into a complete, opinionated agent system, much larger in scope than a single skill.
+
+**What it does:** hundreds of skills, dozens of subagents (planner, architect, code and security reviewers, build resolver and others), hooks, rules and MCPs. It includes memory across sessions, continuous learning, token optimization, evals and security scanning with AgentShield.
+
+**When to use:** when you want to adopt a full environment. It is large, so read the Shorthand and Longform guides first. It has its own memory, so skip claude-mem.
 
 > [!WARNING]
-> Instale só pelo caminho abaixo. A instalação manual junto conflita.
+> Install it only with the commands below. Adding a manual installation on top causes conflicts.
 
-**Instalar (Claude Code):**
+**Install** (Claude Code)
+
 ```
 /plugin marketplace add https://github.com/affaan-m/ECC
 /plugin install ecc@ecc
 ```
-🔗 [affaan-m/ECC](https://github.com/affaan-m/ECC) · MIT
 
-[↑ Índice](#índice)
+**Repository:** [affaan-m/ECC](https://github.com/affaan-m/ECC) · MIT
 
----
+</details>
 
-## Como esta lista é mantida
+[↑ Back to top](#contents)
 
-Toda segunda de manhã, um robô procura skills novas no [skills.sh](https://skills.sh) e no GitHub. Só seguem as que já provaram adoção: pelo menos 1.000 estrelas no GitHub e 10 mil instalações no skills.sh, além de mais de três semanas de vida e atividade nos últimos meses. Repositórios que parecem cópia de outro mais conhecido ficam de fora. Em seguida, o robô procura sinais de malware no código e pede ao Claude uma avaliação com critérios fixos: se a skill resolve um problema concreto, se as instruções são específicas, se a instalação está documentada, se ela não repete uma skill que já está aqui e se não é só marketing. Só passa quem tira nota máxima em todos. O robô só lê os repositórios e nunca instala nem executa nada do que encontra.
+## Installing skills
 
-As aprovadas, no máximo três por semana, chegam num Pull Request já na categoria certa e com o selo definido pelos critérios. O ⭐ só vai para skills com adoção ampla (pelo menos 50 mil instalações), mantenedor reconhecido e alguma evidência de que funcionam além da palavra do autor. Skills populares que não estão no skills.sh não entram sozinhas, porque não há como medir o uso delas: o Pull Request as lista à parte, para análise manual.
+Each entry has the right command for that skill. Commands come in three formats:
 
-O código do robô está em [`scripts/`](scripts/) e em [`.github/workflows/skills-da-semana.yml`](.github/workflows/skills-da-semana.yml).
+| Format | Where it works | Example |
+|---|---|---|
+| `npx skills add` | Claude Code, Codex, Cursor and dozens of other agents. Needs Node.js. | `npx skills add pbakaus/impeccable` |
+| `/plugin` | Claude Code only. Besides skills, it can add commands and hooks. | `/plugin install superpowers@claude-plugins-official` |
+| `git clone` | Any agent that reads a skills folder. You copy the folder by hand, as the entry explains. | see the entry |
 
-[↑ Índice](#índice)
+- **This project or all projects:** `npx skills add` installs into the current project. With `-g` (or `--global`), the skill applies to all your projects.
+- **One skill from a large pack:** add `--skill <name>`, as in `npx skills add mattpocock/skills --skill=grill-me`. Without it, the installer asks which ones you want.
+- **Using a skill:** ask for the task as usual or call the skill by name with `/skill-name`. If the agent does not find it, start a new session.
+
+| | Installed with `npx skills` | Installed as a Claude Code plugin |
+|---|---|---|
+| List | `npx skills list` | `claude plugin list` |
+| Update | `npx skills update` | `claude plugin update <plugin>` |
+| Remove | `npx skills remove <skill>` | `claude plugin uninstall <plugin>` |
+
+> [!WARNING]
+> A skill can run commands on your computer. Install only from the repository named in the entry and read its warnings first.
+
+## How this list is maintained
+
+Every Monday at 06:07 Brasília time (09:07 UTC), a bot looks for new skills on [skills.sh](https://skills.sh) and GitHub. A candidate moves forward only if it meets all of these:
+
+- **Adoption:** at least 1,000 GitHub stars and 10,000 installs on skills.sh. Skills from trusted organizations need at least 1,000 installs and skip the stars and age checks.
+- **Age and activity:** more than three weeks old, with activity in the last 6 months.
+- **Originality:** repositories that look like a copy of a better-known one are dropped.
+- **Security:** a static scan of the code for signs of malware.
+- **Review:** Claude scores the skill with a fixed rubric: it solves a concrete problem, the instructions are specific, installation is documented, it does not duplicate a skill already listed, and it is not just marketing. Only skills with the top score on every criterion pass.
+
+The bot only reads repositories. It never installs or runs anything it finds.
+
+At most three approved skills a week arrive as a pull request, already placed in the right category and with a rating set by the criteria. ⭐ Recommended goes only to skills with at least 50,000 installs, at least 90 days of history, a recognized maintainer and some evidence that they work beyond the author's word. Popular skills that are not on skills.sh cannot have their usage measured, so the pull request lists them separately for manual review.
+
+The bot's code is in [`scripts/`](scripts/) and [`.github/workflows/skills-da-semana.yml`](.github/workflows/skills-da-semana.yml).
+
+## Disclaimer
+
+The skills listed here belong to their authors. Being listed is not an endorsement or a security guarantee. Read each repository before installing anything. Product names and trademarks belong to their owners.

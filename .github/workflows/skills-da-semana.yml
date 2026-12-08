@@ -1,4 +1,4 @@
-name: Skills da semana
+name: Weekly skill curation
 
 on:
   schedule:
@@ -106,7 +106,7 @@ jobs:
           fi
           cp .curadoria/historico.json "$d/historico.json"
           git -C "$d" add historico.json
-          git -C "$d" diff --cached --quiet || git -C "$d" commit -qm "Histórico da curadoria ${{ steps.publicar.outputs.data }}"
+          git -C "$d" diff --cached --quiet || git -C "$d" commit -qm "Update curation history (${{ steps.publicar.outputs.data }})"
           git -C "$d" push origin HEAD:refs/heads/curadoria-estado
 
       - name: Abrir Pull Request
@@ -114,8 +114,8 @@ jobs:
         uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
           branch: skills-da-semana/${{ steps.publicar.outputs.data }}-${{ github.run_number }}
-          title: "🆕 Skills da semana (${{ steps.publicar.outputs.data }})"
+          title: "🆕 Weekly skills (${{ steps.publicar.outputs.data }})"
           body-path: .curadoria/pr-body.md
           add-paths: README.md
-          commit-message: "Sugestões de skills da semana (${{ steps.publicar.outputs.data }})"
+          commit-message: "Add weekly skill suggestions (${{ steps.publicar.outputs.data }})"
           delete-branch: true

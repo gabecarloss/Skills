@@ -280,19 +280,22 @@ if (erros.length) console.log('Erros:', erros);
 
 // Linhas da "Visão geral" do README: nome, para quê e selo. Bem menor que o README inteiro.
 function resumoReadme(md) {
-  const ini = md.indexOf('## Visão geral');
-  const fim = md.indexOf('\n---', ini);
-  const linhas = md.slice(ini, fim).split('\n')
-    .filter(l => /^\| \[/.test(l) || l.startsWith('####'))
-    .map(l => l.replace(/\]\(#[^)]*\)/g, ']'));
+  // Tabelas das categorias: "## Categoria" seguido das linhas "| [Nome](link) | O que faz | Custo | Selo |"
   const cats = [...md.matchAll(/^   - \[\S+ ([^\]]+)\]\(#[^)]+\)$/gm)].map(m => m[1]);
-  return '# Skills que já estão no README\n\n' + linhas.join('\n') + '\n\n## Categorias disponíveis\n' + cats.map(c => `- ${c}`).join('\n') + '\n';
+  const partes = cats.map(c => {
+    const ini = md.indexOf(`\n## ${c}\n`);
+    const fim = md.indexOf('\n[↑ Back to top](#contents)', ini);
+    const linhas = ini < 0 ? [] : md.slice(ini, fim).split('\n').filter(l => l.startsWith('| [')).map(l => l.replace(/\]\([^)]*\)/g, ']'));
+    return `#### ${c}\n${linhas.join('\n') || '(none yet)'}`;
+  });
+  return '# Skills already in the README\n\n' + partes.join('\n\n') + '\n\n## Available categories\n' + cats.map(c => `- ${c}`).join('\n') + '\n';
 }
 
-// Um card do README, do "### Título" até o próximo card ou o link do Índice
-function card(md, titulo) {
-  const ini = md.indexOf(`### ${titulo}\n`);
-  const resto = md.slice(ini + 4);
-  const fim = Math.min(...['\n### ', '\n[↑ Índice]'].map(m => resto.indexOf(m)).filter(i => i >= 0));
-  return md.slice(ini, ini + 4 + fim).trim();
+// Um bloco <details> do README, pelo nome no <summary>
+function card(md, nome) {
+  const i = md.indexOf(`<summary><b>${nome}</b>`);
+  if (i < 0) return '';
+  const ini = md.lastIndexOf('<details>', i);
+  const fim = md.indexOf('</details>', i) + '</details>'.length;
+  return md.slice(ini, fim).trim();
 }

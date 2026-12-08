@@ -26,7 +26,7 @@
         "properties": {
           "repo": {
             "type": "string",
-            "description": "dono/repo exatamente como no título do dossiê"
+            "description": "owner/repo exactly as in the dossier title"
           },
           "decisao": {
             "type": "string",
@@ -83,15 +83,15 @@
           },
           "categoria": {
             "type": "string",
-            "description": "Nome exato de uma das categorias listadas em resumo-readme.md (só aprovadas; vazio nas rejeitadas)"
+            "description": "Exact name of one of the categories listed in resumo-readme.md (approved only; empty when rejected)"
           },
           "para_que": {
             "type": "string",
-            "description": "Frase curta para a coluna 'Para quê' da Visão geral (só aprovadas)"
+            "description": "Short phrase for the 'What it does' column (approved only)"
           },
           "custo": {
             "type": "string",
-            "description": "Texto curto para a coluna 'Custo', ex.: 'Grátis' ou 'Grátis*' (só aprovadas)"
+            "description": "Short text for the 'Cost' column, e.g. 'Free' or 'Free*' (approved only)"
           },
           "selo": {
             "type": "string",
@@ -101,7 +101,7 @@
               "pouco_avaliada",
               ""
             ],
-            "description": "Selo da skill aprovada (vazio nas rejeitadas)"
+            "description": "Rating of an approved skill (empty when rejected)"
           }
         }
       }
