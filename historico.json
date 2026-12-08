@@ -1,14 +1,4 @@
 {
-  "samber/cc-skills-golang": {
-    "decisao": "aprovada",
-    "data": "2026-12-08",
-    "motivo": "Pacote específico para Go, com regras verificáveis e evals, instalação clara e achados médios que são texto de documentação e testes, não código executado."
-  },
-  "firebase/agent-skills": {
-    "decisao": "aprovada",
-    "data": "2026-12-08",
-    "motivo": "Skills de Firebase com passos e comandos concretos (Firestore, regras de segurança, AI Logic) e instalação em uma linha; só há achado informativo."
-  },
   "larksuite/cli": {
     "decisao": "rejeitada",
     "data": "2026-12-08",
@@ -33,26 +23,6 @@
     "decisao": "bloqueada",
     "data": "2026-12-08",
     "motivo": "baixa e executa script direto"
-  },
-  "cloudflare/skills": {
-    "decisao": "aprovada",
-    "data": "2026-12-08",
-    "motivo": "Repositório oficial da Cloudflare com skills de instruções verificáveis (CLI cf, Turnstile, Cloudflare One), instalação clara e sem equivalente no README."
-  },
-  "supabase/agent-skills": {
-    "decisao": "aprovada",
-    "data": "2026-12-08",
-    "motivo": "Skills da Supabase com armadilhas de segurança e RLS verificáveis, instalação clara e foco específico que o Context7 não cobre."
-  },
-  "firecrawl/firecrawl-workflows": {
-    "decisao": "aprovada",
-    "data": "2026-12-08",
-    "motivo": "Fluxos concretos de auditoria de SEO, QA, pesquisa e leads com comandos e regras verificáveis, instalação clara e sem equivalente no README."
-  },
-  "currents-dev/playwright-best-practices-skill": {
-    "decisao": "aprovada",
-    "data": "2026-12-08",
-    "motivo": "Guia de escrita, depuração e CI de testes Playwright com gatilhos claros e instalação documentada; aprovada no limite, porque o dossiê só mostra o índice das referências."
   },
   "addyosmani/agent-skills": {
     "decisao": "rejeitada",
