@@ -9,11 +9,6 @@
     "data": "2026-12-08",
     "motivo": "Skills de Firebase com passos e comandos concretos (Firestore, regras de segurança, AI Logic) e instalação em uma linha; só há achado informativo."
   },
-  "cloudflare/skills": {
-    "decisao": "rejeitada",
-    "data": "2026-12-08",
-    "motivo": "card recusado pela validação: link não permitido: https://mcp.cloudflare.com/mcp"
-  },
   "larksuite/cli": {
     "decisao": "rejeitada",
     "data": "2026-12-08",
@@ -28,11 +23,6 @@
     "decisao": "rejeitada",
     "data": "2026-12-08",
     "motivo": "Sobrepõe Impeccable, Taste Skill e Awesome DESIGN.md sem vantagem clara, tem pedido de doação e propaganda no README, e achados médios de permissões amplas e MCP de risco alto."
-  },
-  "supabase/agent-skills": {
-    "decisao": "rejeitada",
-    "data": "2026-12-08",
-    "motivo": "card recusado pela validação: link não permitido: https://mcp.supabase.com/mcp?features=docs"
   },
   "wshobson/agents": {
     "decisao": "rejeitada",
