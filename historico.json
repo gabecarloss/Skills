@@ -1,0 +1,47 @@
+{
+  "samber/cc-skills-golang": {
+    "decisao": "aprovada",
+    "data": "2026-12-08",
+    "motivo": "Pacote específico para Go, com regras verificáveis e evals, instalação clara e achados médios que são texto de documentação e testes, não código executado."
+  },
+  "firebase/agent-skills": {
+    "decisao": "aprovada",
+    "data": "2026-12-08",
+    "motivo": "Skills de Firebase com passos e comandos concretos (Firestore, regras de segurança, AI Logic) e instalação em uma linha; só há achado informativo."
+  },
+  "cloudflare/skills": {
+    "decisao": "rejeitada",
+    "data": "2026-12-08",
+    "motivo": "card recusado pela validação: link não permitido: https://mcp.cloudflare.com/mcp"
+  },
+  "larksuite/cli": {
+    "decisao": "rejeitada",
+    "data": "2026-12-08",
+    "motivo": "Pacote voltado só a quem usa Lark/Feishu, com muitos achados médios (script de postinstall no npm, chave Azure no lockfile, leitura de credenciais) que não dá para descartar com segurança."
+  },
+  "microsoft/azure-skills": {
+    "decisao": "rejeitada",
+    "data": "2026-12-08",
+    "motivo": "Conteúdo oficial e sólido, mas há instruções `curl | bash`, um plugin que declara hooks que o dossiê não mostra e dezenas de achados médios; na dúvida, rejeito."
+  },
+  "nextlevelbuilder/ui-ux-pro-max-skill": {
+    "decisao": "rejeitada",
+    "data": "2026-12-08",
+    "motivo": "Sobrepõe Impeccable, Taste Skill e Awesome DESIGN.md sem vantagem clara, tem pedido de doação e propaganda no README, e achados médios de permissões amplas e MCP de risco alto."
+  },
+  "supabase/agent-skills": {
+    "decisao": "rejeitada",
+    "data": "2026-12-08",
+    "motivo": "card recusado pela validação: link não permitido: https://mcp.supabase.com/mcp?features=docs"
+  },
+  "wshobson/agents": {
+    "decisao": "rejeitada",
+    "data": "2026-12-08",
+    "motivo": "Catálogo enorme com muitas skills genéricas, sobreposto a ECC e Superpowers, com upsell de produto pago e achados médios em hooks e agentes."
+  },
+  "lllllllama/rigorpilot-skills": {
+    "decisao": "bloqueada",
+    "data": "2026-12-08",
+    "motivo": "baixa e executa script direto"
+  }
+}
