@@ -125,6 +125,13 @@ Algumas skills resolvem o mesmo problema. Usar duas ao mesmo tempo duplica instr
 | [Hallmark](#hallmark) | Gerar UI sem cara de IA | Grátis | ✅ |
 | [Image to Code](#image-to-code) | Gera a imagem do design e depois o código | Grátis* | ✅ |
 | [Three.js Skills](#threejs-skills) | Código 3D correto | Grátis | ✅ |
+| [Expo Skills](#expo-skills) | Apps Expo e React Native: do código ao EAS | Grátis* | 🧪 |
+
+#### 🗄️ Backend
+| Skill | Para quê | Custo | |
+|---|---|---|:---:|
+| [Cloudflare Skills](#cloudflare-skills) | Construir e operar apps na Cloudflare (Workers e mais) | Grátis* | ✅ |
+| [Supabase Agent Skills](#supabase-agent-skills) | Auth, RLS e Postgres no Supabase sem armadilhas | Grátis | ✅ |
 
 #### 🧪 Testes
 | Skill | Para quê | Custo | |
@@ -456,13 +463,77 @@ npx skills add https://github.com/Leonxlnx/taste-skill --skill image-to-code
 
 🔗 [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) · MIT
 
+### Expo Skills
+🧪 **Pouco avaliada** · 💰 Grátis* · 🧩 Claude Code, Codex, Cursor, OpenCode, GitHub Copilot, Windsurf, Gemini e outros
+
+> Skills da Expo para criar, publicar, atualizar e depurar apps Expo e React Native.
+
+**O que faz:** reúne skills para Expo Router, animações, UI nativa, busca de dados, módulos nativos, upgrade de SDK e EAS (builds, lojas, EAS Update, workflows). A skill de EAS Update manda usar `update:configure` em vez de escrever `updates.url` e `runtimeVersion` à mão, e explica quando basta uma atualização OTA e quando é preciso um novo build.
+
+**Quando usar:** em qualquer tarefa com Expo ou EAS, como montar telas com Expo Router, configurar atualizações OTA, subir para a TestFlight ou migrar de SDK. A skill `expo-overview` serve de porta de entrada e indica a skill certa.
+
+> [!NOTE]
+> As skills do grupo de serviços usam o EAS, que tem plano gratuito e limites ou planos pagos. Cada uma abre com um aviso de custo. Builds locais são gratuitos.
+
+> [!NOTE]
+> O plugin inclui o servidor MCP da Expo, que se conecta a um endereço externo.
+
+**Instalar:**
+```bash
+npx skills@latest add expo/skills --skill '*'
+```
+No Claude Code, também dá para instalar o plugin:
+```bash
+claude plugin install expo@claude-plugins-official
+```
+🔗 [expo/skills](https://github.com/expo/skills) · MIT
+
 [↑ Índice](#índice)
 
 ---
 
 ## Backend
 
-_Nenhuma ainda._
+### Cloudflare Skills
+✅ **Pouco avaliada** · 💰 Grátis* · 🧩 Claude Code, Codex, Cursor, VS Code/GitHub Copilot, OpenCode
+
+> Skills oficiais da Cloudflare para criar apps em Workers, no Agents SDK e no resto da plataforma.
+
+**O que faz:** ajuda o agente a escolher os produtos da Cloudflare para o que você descreve e a decidir entre a CLI `cf` e o Wrangler conforme o projeto. Cobre Workers, Durable Objects, Turnstile, Cloudflare One e outros. Manda consultar a documentação atual antes de citar limites ou campos de API e usar `--dry-run` antes de comandos que alteram recursos.
+
+**Quando usar:** ao começar ou manter um projeto na Cloudflare, ao investigar uma página de erro 52x ou 1xxx, ou quando um agente precisa acessar uma URL protegida pelo Cloudflare Access usando service token.
+
+> [!NOTE]
+> O plugin inclui o servidor MCP oficial da Cloudflare, que se conecta a um endereço externo. As skills são gratuitas, mas os produtos da plataforma têm preços próprios.
+
+**Instalar:**
+```bash
+npx skills add https://github.com/cloudflare/skills
+```
+No Claude Code, também dá para usar o marketplace de plugins:
+```bash
+/plugin marketplace add cloudflare/skills
+/plugin install cloudflare@cloudflare
+```
+🔗 [cloudflare/skills](https://github.com/cloudflare/skills) · Apache-2.0
+
+### Supabase Agent Skills
+✅ **Pouco avaliada** · 💰 Grátis · 🧩 Claude Code, GitHub Copilot, Cursor, Cline e outros
+
+> Skills da Supabase para trabalhar com Auth, RLS, Edge Functions e Postgres sem cair em armadilhas de segurança.
+
+**O que faz:** a skill `supabase` manda conferir o changelog e a documentação atual antes de implementar, verificar cada correção com uma consulta de teste e seguir um checklist de segurança. O checklist inclui não usar `user_metadata` em decisões de autorização, ativar RLS nas tabelas expostas e criar views com `security_invoker`. A `supabase-postgres-best-practices` traz regras de índices, conexões, bloqueios e RLS, com exemplos de SQL errado e certo.
+
+**Quando usar:** ao mexer em qualquer produto da Supabase, ao depurar login, sessões, JWT ou RLS, ao escrever migrations e ao investigar consultas lentas.
+
+> [!NOTE]
+> O plugin inclui o servidor MCP da Supabase, que se conecta a um endereço externo.
+
+**Instalar:**
+```bash
+npx skills add supabase/agent-skills
+```
+🔗 [supabase/agent-skills](https://github.com/supabase/agent-skills) · MIT
 
 [↑ Índice](#índice)
 
