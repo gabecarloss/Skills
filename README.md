@@ -1420,7 +1420,7 @@ npx skills add https://github.com/coreyhaines31/marketingskills --skill marketin
 
 Toda segunda de manhã, um robô procura skills novas no [skills.sh](https://skills.sh) e no GitHub. Só seguem as que já provaram adoção: pelo menos 1.000 estrelas no GitHub e 10 mil instalações no skills.sh, além de mais de três semanas de vida e atividade nos últimos meses. Repositórios que parecem cópia de outro mais conhecido ficam de fora. Em seguida, o robô procura sinais de malware no código e pede ao Claude uma avaliação com critérios fixos: se a skill resolve um problema concreto, se as instruções são específicas, se a instalação está documentada, se ela não repete uma skill que já está aqui e se não é só marketing. Só passa quem tira nota máxima em todos. O robô só lê os repositórios e nunca instala nem executa nada do que encontra.
 
-As aprovadas, no máximo três por semana, chegam como sugestão num Pull Request, já na categoria certa e com selo 🧪. Elas só entram na lista depois que eu reviso.
+As aprovadas, no máximo três por semana, chegam como sugestão num Pull Request, já na categoria certa e com selo 🧪. Elas só entram na lista depois que eu reviso. Skills populares que não estão no skills.sh não entram sozinhas, porque não há como medir o uso delas: o Pull Request as lista à parte, para eu avaliar e decidir.
 
 O código do robô está em [`scripts/`](scripts/) e em [`.github/workflows/skills-da-semana.yml`](.github/workflows/skills-da-semana.yml).
 

@@ -135,6 +135,12 @@ aprovadas.forEach(a => L.push(`- **[${a.repo}](https://github.com/${a.repo})** �
   (a.concorrente ? ` Concorre com: ${a.concorrente}.` : '') + (a.achados_medios ? ` Achados médios: ${a.achados_medios}` : '')));
 if (!aprovadas.length) L.push('- nenhuma');
 if (excedentes.length) L.push('', `Passaram no corte, mas ficaram para a próxima semana (limite de ${MAX_APROVADAS}): ${excedentes.map(e => e.repo).join(', ')}`);
+const radar = cand.radar ?? [];
+if (radar.length) {
+  L.push('', `### 👀 Para você olhar (${radar.length})`,
+    'Populares, mas fora do skills.sh: não há número de instalações para confirmar o uso. O robô não avaliou nem varreu estes repositórios. Confira antes de adicionar à mão.');
+  radar.forEach(r => L.push(`- [${r.repo}](https://github.com/${r.repo}): ★${r.estrelas.toLocaleString('pt-BR')}, desde ${r.criado}, ${r.marketplace ? 'no marketplace oficial da Anthropic' : 'tópico do GitHub'}. ${r.descricao ? `"${r.descricao}"` : ''}`));
+}
 if (cardsInvalidos.length) {
   L.push('', `### ⚠️ Aprovadas, mas com card fora do formato (${cardsInvalidos.length})`, 'Voltam a ser avaliadas na próxima semana.');
   cardsInvalidos.forEach(c => L.push(`- ${c.repo} (${c.soma}/10): ${c.erro}`));
@@ -156,6 +162,8 @@ writeFileSync(`${OUT}/pr-body.md`, corpo);
 aprovadas.forEach(a => (historico[a.repo.toLowerCase()] = { decisao: 'aprovada', data: hoje, motivo: a.motivo }));
 rejeitadas.forEach(r => (historico[r.repo.toLowerCase()] = { decisao: 'rejeitada', data: hoje, motivo: r.motivo }));
 cand.bloqueados.forEach(b => (historico[b.repo.toLowerCase()] = { decisao: 'bloqueada', data: hoje, motivo: b.achados[0]?.o_que ?? '' }));
+// O radar só conta como visto se for para um PR (sem aprovadas não há PR, e ele aparece de novo)
+if (aprovadas.length) radar.forEach(r => (historico[r.repo.toLowerCase()] = { decisao: 'radar', data: hoje, motivo: 'listado em Para você olhar' }));
 if (!LOCAL) writeFileSync(`${OUT}/historico.json`, JSON.stringify(historico, null, 2) + '\n'); // teste local não grava
 
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, corpo);

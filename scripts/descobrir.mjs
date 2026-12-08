@@ -13,7 +13,12 @@ const MIN_INSTALLS_OFICIAL = 1000; // orgs confiáveis: dispensadas das estrelas
 const MIN_AGE_DAYS = 21;
 const MAX_IDLE_DAYS = 180;
 const MAX_CANDIDATES = 10;
-const HIST_DAYS = 30; // rejeitadas e aprovadas voltam a ser avaliadas depois disso
+const HIST_DAYS = 30;
+// "Para você olhar": populares fora do skills.sh, só listados no PR (sem Claude, sem varredura)
+const RADAR_MAX = 5;
+const RADAR_STARS_TOPICO = 5000;  // tópico do GitHub: só estrelas, então régua maior...
+const RADAR_IDADE_TOPICO = 90;    // ...e mais tempo de vida (estrela comprada aparece em repo novo)
+const MARKETPLACE = 'anthropics/claude-plugins-official'; // marketplace oficial: estar lá já é curadoria // rejeitadas e aprovadas voltam a ser avaliadas depois disso
 const TERMS = ['frontend', 'design', 'testing', 'browser', 'security', 'refactor', 'database',
   'api', 'documentation', 'video', 'audio', 'marketing', 'obsidian', 'productivity'];
 const TOPICS = ['claude-skills', 'agent-skills', 'claude-code-skills', 'claude-code-plugin'];
@@ -100,6 +105,15 @@ for (const t of TOPICS) {
     d.items.forEach(r => add(r.full_name, `tópico ${t}`));
   } catch (e) { erros.push(`tópico ${t}: ${e.message}`); }
 }
+try {
+  const d = await getJson(`https://api.github.com/repos/${MARKETPLACE}/contents/.claude-plugin/marketplace.json`, { headers: ghHeaders });
+  const m = JSON.parse(Buffer.from(d.content, 'base64').toString('utf8'));
+  for (const p of m.plugins ?? []) {
+    const src = JSON.stringify(p.source ?? '');
+    const r = src.match(/github\.com\/([\w.-]+\/[\w.-]+?)(?:\.git)?"/) || src.match(/"repo":"([\w.-]+\/[\w.-]+)"/);
+    if (r) add(r[1], 'marketplace oficial');
+  }
+} catch (e) { erros.push(`marketplace oficial: ${e.message}`); }
 if (erros.length === TERMS.length + TOPICS.length) { console.error(erros.join('\n')); process.exit(1); }
 console.log(`${found.size} repositórios encontrados nas fontes`);
 
@@ -127,6 +141,7 @@ const filtrados = [];   // { repo, motivos }
 const copias = [];      // { repo, de }
 const pulados = [];     // { repo, motivo }
 let candidatos = [];
+let radar = [];      // populares fora do skills.sh, só para listar no PR
 
 // Cópias: mesmo nome de repo que outro bem mais popular, de outro dono.
 // (Comparar nomes de skill gera ruído: repos gigantes têm skills com todos os nomes comuns.)
@@ -139,7 +154,7 @@ for (const r of [...known, ...found.keys()]) {
 const copiaDe = (full) => {
   const [owner, name] = full.split('/');
   const o = original[name];
-  if (!GENERIC_NAME.test(name) && o && o.split('/')[0] !== owner && stars(o) >= 5 * Math.max(stars(full), 1)) return o;
+  if (!GENERIC_NAME.test(name) && name.length > 3 && o && o.split('/')[0] !== owner && stars(o) >= 5 * Math.max(stars(full), 1)) return o;
   for (const k of known) { // dono com nome quase igual (ex.: vercel-labz)
     const [ko, kn] = k.split('/');
     const d = lev(owner, ko);
@@ -171,6 +186,15 @@ for (const [full, e] of found) {
     motivos.push(`< ${(oficial ? MIN_INSTALLS_OFICIAL : MIN_INSTALLS).toLocaleString('pt-BR')} instalações no skills.sh`);
   if (!oficial && age < MIN_AGE_DAYS) motivos.push(`< ${MIN_AGE_DAYS} dias de vida`);
   if (idle > MAX_IDLE_DAYS) motivos.push(`parado há > ${MAX_IDLE_DAYS} dias`);
+  // Só faltou o número de instalações porque o repo não está no skills.sh: vai para o radar se for bem popular
+  const soFaltaInstalacao = motivos.length === 1 && motivos[0].includes('instalações') && instalacoes(e) === 0;
+  const doMarketplace = e.fontes.has('marketplace oficial');
+  if (soFaltaInstalacao && ((doMarketplace && m.stargazerCount >= MIN_STARS)
+      || (m.stargazerCount >= RADAR_STARS_TOPICO && age >= RADAR_IDADE_TOPICO))) {
+    radar.push({ repo: m.nameWithOwner, estrelas: m.stargazerCount, criado: m.createdAt.slice(0, 10), marketplace: doMarketplace,
+      descricao: (m.description ?? '').replace(/https?:\/\/\S+/g, '').replace(/[\[\]<>|`*_#\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 140) });
+    continue;
+  }
   if (motivos.length) { filtrados.push({ repo: m.nameWithOwner, motivos }); continue; }
 
   candidatos.push({
@@ -181,6 +205,8 @@ for (const [full, e] of found) {
   });
 }
 candidatos.sort((a, b) => b.instalacoes - a.instalacoes || b.estrelas - a.estrelas);
+// Marketplace oficial primeiro, depois por estrelas; o resto aparece nas próximas semanas
+radar = radar.sort((a, b) => b.marketplace - a.marketplace || b.estrelas - a.estrelas).slice(0, RADAR_MAX);
 const excedentes = candidatos.slice(MAX_CANDIDATES).map(c => c.repo);
 candidatos = candidatos.slice(0, MAX_CANDIDATES);
 
@@ -204,7 +230,7 @@ if (!SEM_VARREDURA) {
 // ---------- 6. Resultado ----------
 const resultado = {
   gerado: new Date().toISOString(), candidatos, bloqueados, copias, pulados,
-  excedentes, filtrados, erros,
+  excedentes, filtrados, radar, erros,
 };
 writeFileSync(OUT + '/candidates.json', JSON.stringify(resultado, null, 2));
 writeFileSync(OUT + '/resumo-readme.md', resumoReadme(readme));
@@ -214,7 +240,7 @@ const porMotivo = {};
 filtrados.forEach(f => f.motivos.forEach(m => (porMotivo[m] = (porMotivo[m] ?? 0) + 1)));
 console.log(`Filtrados: ${filtrados.length}`, porMotivo);
 console.log(`Possíveis cópias: ${copias.length} | pulados pelo histórico: ${pulados.length} | excedentes: ${excedentes.length}`);
-console.log(`Bloqueados: ${bloqueados.length} | para avaliar: ${candidatos.length}`);
+console.log(`Bloqueados: ${bloqueados.length} | para avaliar: ${candidatos.length} | para você olhar: ${radar.length}`);
 if (erros.length) console.log('Erros:', erros);
 
 // Linhas da "Visão geral" do README: nome, para quê e selo. Bem menor que o README inteiro.
