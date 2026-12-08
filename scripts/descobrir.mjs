@@ -53,8 +53,11 @@ mkdirSync(OUT + '/dossies', { recursive: true });
 
 // ---------- 1. O que já está no README e no histórico ----------
 const readme = readFileSync('README.md', 'utf8');
-const known = new Set([...readme.matchAll(/github\.com\/([\w.-]+)\/([\w.-]+?)(?:\.git)?(?=[)\s/`]|$)/gm)]
-  .map(m => `${m[1]}/${m[2]}`.toLowerCase()));
+// Repos já no README: links do GitHub e repos citados nos comandos de instalação
+const known = new Set([
+  ...[...readme.matchAll(/github\.com\/([\w.-]+)\/([\w.-]+?)(?:\.git)?(?=[)\s/`]|$)/gm)].map(m => `${m[1]}/${m[2]}`),
+  ...[...readme.matchAll(/(?:skills(?:@[\w.]+)? add|marketplace add)\s+(?:https:\/\/github\.com\/)?([\w.-]+)\/([\w.-]+?)(?:\.git)?(?=[\s`@]|$)/gm)].map(m => `${m[1]}/${m[2]}`),
+].map(r => r.toLowerCase()));
 
 const historico = existsSync(OUT + '/historico.json')
   ? JSON.parse(readFileSync(OUT + '/historico.json', 'utf8')) : {};
@@ -113,6 +116,8 @@ for (let i = 0; i < repos.length; i += 50) {
   });
   parte.forEach((r, j) => { if (d.data?.[`r${j}`]) meta.set(r, d.data[`r${j}`]); });
 }
+// Repos renomeados ou transferidos: o nome atual também conta como "já no README"
+for (const k of [...known]) { const n = meta.get(k)?.nameWithOwner?.toLowerCase(); if (n) known.add(n); }
 
 // ---------- 4. Filtro ----------
 const filtrados = [];   // { repo, motivos }
@@ -141,7 +146,7 @@ const copiaDe = (full) => {
 };
 
 for (const [full, e] of found) {
-  if (known.has(full)) continue;
+  if (known.has(full) || known.has(meta.get(full)?.nameWithOwner?.toLowerCase())) continue;
   const m = meta.get(full);
   if (!m || m.isPrivate) { filtrados.push({ repo: full, motivos: ['não encontrado no GitHub'] }); continue; }
   const [owner, name] = full.split('/');

@@ -11,6 +11,11 @@ const MAX_DOSSIE = 40_000;
 const MAX_ARQUIVOS = 5000;
 
 const CODE_EXT = /\.(sh|bash|zsh|fish|js|mjs|cjs|ts|py|rb|pl|ps1|bat|cmd|json|ya?ml|toml)$/i;
+// Testes e arquivos de dados citam comandos sem executá-los: contam como documentação.
+// Hooks e configs que o agente executa continuam contando como código.
+const TESTE = /(^|\/)(tests?|__tests__|spec|fixtures?|examples?)\/|\.(test|spec)\.[a-z]+$/i;
+const DADOS = /\.(ya?ml|json|toml)$/i;
+const EXECUTA = /(^|\/)(hooks\.json|settings(\.local)?\.json|plugin\.json|\.mcp\.json|mcp\.json|package\.json)$/;
 const BIN_EXT = /\.(exe|dll|so|dylib|bin|msi|scr|jar|pyc|class|node|wasm|apk|dmg|pkg|deb|rpm)$/i;
 
 // [nível em código, nível em documentação, descrição, regex]
@@ -64,7 +69,8 @@ function regexScan(dir) {
     if (tam > 500_000) continue;
     const texto = readFileSync(p, 'utf8');
     if (texto.includes('\u0000')) continue; // binário sem extensão conhecida
-    const codigo = CODE_EXT.test(rel) || /(^|\/)(bin|hooks|scripts)\/[^/.]+$/.test(rel);
+    const codigo = (CODE_EXT.test(rel) || /(^|\/)(bin|hooks|scripts)\/[^/.]+$/.test(rel))
+      && !TESTE.test(rel) && (!DADOS.test(rel) || EXECUTA.test(rel));
     for (const [nCod, nDoc, o_que, re] of REGRAS) {
       const m = re.exec(texto);
       if (m) achados.push({ nivel: codigo ? nCod : nDoc, o_que, arquivo: rel, trecho: linha(texto, m.index) });
