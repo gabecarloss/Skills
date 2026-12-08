@@ -1,6 +1,6 @@
 // Confere a avaliação do Claude, insere os cards aprovados no README, escreve o pr-body
 // e atualiza o histórico. Não usa IA nem segredos.
-// Uso: node scripts/publicar.mjs [--local]   (--local grava .curadoria/README.md e não mexe no README)
+// Uso: node scripts/publicar.mjs [--local]   (--local grava .bot/README.md e não mexe no README)
 import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
 
 const MAX_APROVADAS = 3;
@@ -12,7 +12,7 @@ const LINHA_SELO = /^\*\*Rating:\*\* (⭐ Recommended|✅ Situational|🧪 Unpro
 const FIM_SECAO = '\n[↑ Back to top](#contents)';
 const ESTRELA_MIN_INSTALACOES = 50_000;
 const ESTRELA_MIN_DIAS = 90;
-const OUT = '.curadoria';
+const OUT = '.bot';
 const LOCAL = process.argv.includes('--local');
 const hoje = new Date().toISOString().slice(0, 10);
 
@@ -144,7 +144,7 @@ if (aprovadas.length) writeFileSync(LOCAL ? `${OUT}/README.md` : 'README.md', re
 
 // ---------- Corpo do PR e resumo (em inglês, como o README) ----------
 const L = [];
-L.push(`## 🆕 Weekly skills (${hoje})`, '', 'Suggestions from the weekly curation bot, already rated and placed in their category. Merging this pull request adds them to the README.', '');
+L.push(`## 🆕 Weekly skills (${hoje})`, '', 'Suggestions from the weekly bot, already rated and placed in their category. Merging this pull request adds them to the README.', '');
 if (falhas.length) L.push('### ⚠️ Problems', ...falhas.map(f => `- ${f}`), '');
 L.push(`### ✅ Approved (${aprovadas.length})`);
 aprovadas.forEach(a => L.push(`- ${SELOS[a.selo]} · **[${a.repo}](https://github.com/${a.repo})** → ${a.categoria} (${a.soma}/10): ${a.motivo}` +

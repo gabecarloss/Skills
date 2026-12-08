@@ -1,4 +1,4 @@
-name: Weekly skill curation
+name: Weekly skills update
 
 on:
   schedule:
@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   # Busca, varredura e avaliação. Só lê o repositório; o token do Claude existe em um único passo.
-  curadoria:
+  review:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     permissions:
@@ -36,10 +36,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p .curadoria
-          gh api "repos/$GITHUB_REPOSITORY/contents/historico.json?ref=curadoria-estado" --jq .content \
-            | base64 -d > .curadoria/historico.json 2>/dev/null \
-            || echo '{}' > .curadoria/historico.json
+          mkdir -p .bot
+          gh api "repos/$GITHUB_REPOSITORY/contents/historico.json?ref=bot-state" --jq .content \
+            | base64 -d > .bot/historico.json 2>/dev/null \
+            || echo '{}' > .bot/historico.json
 
       - name: Buscar, filtrar e escanear
         env:
@@ -53,7 +53,7 @@ jobs:
           # Token copiado do terminal costuma vir com quebras de linha; um token nunca tem espaços
           CLAUDE_CODE_OAUTH_TOKEN="$(printf '%s' "$CLAUDE_CODE_OAUTH_TOKEN" | tr -d '[:space:]')"
           if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
-            echo "::error::Falta o secret CLAUDE_CODE_OAUTH_TOKEN. O relatório da busca está no artefato 'curadoria'."
+            echo "::error::Falta o secret CLAUDE_CODE_OAUTH_TOKEN. O relatório da busca está no artefato 'bot-output'."
             exit 1
           fi
           echo "::add-mask::$CLAUDE_CODE_OAUTH_TOKEN"
@@ -64,14 +64,14 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: curadoria
-          path: .curadoria/
+          name: bot-output
+          path: .bot/
           include-hidden-files: true
           retention-days: 30
 
   # Confere a saída, grava o histórico e abre o PR. Não tem o token do Claude.
   pr:
-    needs: curadoria
+    needs: review
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -86,28 +86,28 @@ jobs:
 
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: curadoria
-          path: .curadoria
+          name: bot-output
+          path: .bot
 
       - name: Conferir a avaliação e montar o PR
         id: publicar
         run: node scripts/publicar.mjs
 
-      - name: Salvar o histórico no branch curadoria-estado
+      - name: Salvar o histórico no branch bot-state
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           d="$(mktemp -d)"
-          if git fetch --depth 1 origin curadoria-estado; then
+          if git fetch --depth 1 origin bot-state; then
             git worktree add --detach "$d" FETCH_HEAD
           else
             git worktree add --detach "$d"
-            git -C "$d" switch --orphan curadoria-estado
+            git -C "$d" switch --orphan bot-state
           fi
-          cp .curadoria/historico.json "$d/historico.json"
+          cp .bot/historico.json "$d/historico.json"
           git -C "$d" add historico.json
-          git -C "$d" diff --cached --quiet || git -C "$d" commit -qm "Update curation history (${{ steps.publicar.outputs.data }})"
-          git -C "$d" push origin HEAD:refs/heads/curadoria-estado
+          git -C "$d" diff --cached --quiet || git -C "$d" commit -qm "Update bot history (${{ steps.publicar.outputs.data }})"
+          git -C "$d" push origin HEAD:refs/heads/bot-state
 
       - name: Abrir Pull Request
         if: steps.publicar.outputs.abrir_pr == 'true'
@@ -115,7 +115,7 @@ jobs:
         with:
           branch: skills-da-semana/${{ steps.publicar.outputs.data }}-${{ github.run_number }}
           title: "🆕 Weekly skills (${{ steps.publicar.outputs.data }})"
-          body-path: .curadoria/pr-body.md
+          body-path: .bot/pr-body.md
           add-paths: README.md
           commit-message: "Add weekly skill suggestions (${{ steps.publicar.outputs.data }})"
           delete-branch: true

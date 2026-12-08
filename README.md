@@ -1,6 +1,6 @@
-# Agent Skills
+# SkillsHub
 
-A curated list of skills for coding agents such as Claude Code, Codex and Cursor, selected for adoption, quality and security.
+The best skills for coding agents such as Claude Code, Codex and Cursor, in one place and updated every week. Every skill here meets the same bar for adoption, quality and security.
 
 A **skill** is a package of instructions, sometimes with scripts, that teaches an agent how to do a specific task, such as reviewing an interface or editing a video. The agent uses a skill when your request matches it, or when you call it by name. Skills are grouped by category, and each entry gives the install command, the cost, a rating and the known caveats. New entries must show real adoption (at least 1,000 GitHub stars and 10,000 installs on skills.sh), pass a static malware scan and get the top score in an AI review with a fixed rubric. A bot looks for candidates every week and proposes them in a pull request. Nothing is merged automatically.
 
@@ -27,7 +27,7 @@ A **skill** is a package of instructions, sometimes with scripts, that teaches a
    - [📣 Marketing](#marketing)
    - [📦 Complete kits](#complete-kits)
 - [Installing skills](#installing-skills)
-- [How this list is maintained](#how-this-list-is-maintained)
+- [How SkillsHub is updated](#how-skillshub-is-updated)
 
 ## Quick start
 
@@ -614,7 +614,7 @@ Fetches the current documentation of a library before the agent writes code, so 
 | **Skill + CLI** (`ctx7`) | The agent runs `ctx7 library` and `ctx7 docs` in the terminal. No MCP needed. |
 | **MCP server** | The agent calls the Context7 tools directly |
 
-You can name the exact library in the request, such as *"use context7 with /vercel/next.js for the app router"*. `ctx7` also searches, installs and generates skills (`ctx7 skills search`, `ctx7 skills suggest`), which helps with curating this repository.
+You can name the exact library in the request, such as *"use context7 with /vercel/next.js for the app router"*. `ctx7` also searches, installs and generates skills (`ctx7 skills search`, `ctx7 skills suggest`).
 
 **When to use:** in projects with fast-moving libraries, or when upgrading to a version newer than the model's knowledge.
 
@@ -1708,7 +1708,7 @@ npx skills@latest add mattpocock/skills --skill=teach
 
 Researches what people posted about a topic in the last 30 days, ranked by real engagement.
 
-**What it does:** searches Reddit, X, YouTube, Hacker News, GitHub, Polymarket and other sources and ranks results by upvotes, likes and bets instead of editorial curation. It delivers a summary with the patterns found, the sources cited and, when it makes sense, a ready-made prompt based on what is working right now.
+**What it does:** searches Reddit, X, YouTube, Hacker News, GitHub, Polymarket and other sources and ranks results by upvotes, likes and bets instead of editorial picks. It delivers a summary with the patterns found, the sources cited and, when it makes sense, a ready-made prompt based on what is working right now.
 
 **When to use:** to find prompt techniques that are working in a tool, see what the community thinks of a new product, follow trends, find video ideas or compare options. Examples:
 - `/last30days how people are using Remotion with Claude Code`
@@ -1858,7 +1858,7 @@ Each entry has the right command for that skill. Commands come in three formats:
 > [!WARNING]
 > A skill can run commands on your computer. Install only from the repository named in the entry and read its warnings first.
 
-## How this list is maintained
+## How SkillsHub is updated
 
 Every Monday at 06:07 Brasília time (09:07 UTC), a bot looks for new skills on [skills.sh](https://skills.sh) and GitHub. A candidate moves forward only if it meets all of these:
 

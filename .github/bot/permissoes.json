@@ -2,7 +2,7 @@
   "permissions": {
     "defaultMode": "dontAsk",
     "allow": [
-      "Read(./.curadoria/**)",
+      "Read(./.bot/**)",
       "Skill(humanizer)"
     ],
     "deny": [

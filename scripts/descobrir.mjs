@@ -18,7 +18,7 @@ const HIST_DAYS = 30;
 const RADAR_MAX = 5;
 const RADAR_STARS_TOPICO = 5000;  // tópico do GitHub: só estrelas, então régua maior...
 const RADAR_IDADE_TOPICO = 90;    // ...e mais tempo de vida (estrela comprada aparece em repo novo)
-const MARKETPLACE = 'anthropics/claude-plugins-official'; // marketplace oficial: estar lá já é curadoria // rejeitadas e aprovadas voltam a ser avaliadas depois disso
+const MARKETPLACE = 'anthropics/claude-plugins-official'; // marketplace oficial: estar lá já passou por revisão // rejeitadas e aprovadas voltam a ser avaliadas depois disso
 const TERMS = ['frontend', 'design', 'testing', 'browser', 'security', 'refactor', 'database',
   'api', 'documentation', 'video', 'audio', 'marketing', 'obsidian', 'productivity'];
 const TOPICS = ['claude-skills', 'agent-skills', 'claude-code-skills', 'claude-code-plugin'];
@@ -28,7 +28,7 @@ const TRUSTED_OWNERS = ['anthropics', 'vercel-labs', 'microsoft', 'cloudflare',
 const GENERIC_NAME = /^(awesome-.*|.*-)?(skills?|agents?|plugins?|prompts?|tools|kit|marketplace|cli|mcp|docs|toolkit)$/;
 // ---------------------------------
 
-const OUT = '.curadoria';
+const OUT = '.bot';
 const DAY = 864e5;
 const now = Date.now();
 const SEM_VARREDURA = process.argv.includes('--sem-varredura');
@@ -249,7 +249,7 @@ candidatos = candidatos.slice(0, MAX_CANDIDATES);
 const bloqueados = [];
 if (!SEM_VARREDURA) {
   const { varrer } = await import('./varredura.mjs');
-  const base = join(process.env.RUNNER_TEMP || tmpdir(), 'curadoria-clones');
+  const base = join(process.env.RUNNER_TEMP || tmpdir(), 'skillshub-clones');
   rmSync(base, { recursive: true, force: true });
   mkdirSync(base, { recursive: true });
   for (const c of [...candidatos]) {
