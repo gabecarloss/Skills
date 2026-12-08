@@ -495,7 +495,7 @@ claude plugin install expo@claude-plugins-official
 ## Backend
 
 ### Cloudflare Skills
-✅ **Pouco avaliada** · 💰 Grátis* · 🧩 Claude Code, Codex, Cursor, VS Code/GitHub Copilot, OpenCode
+✅ **Útil conforme o caso** · 💰 Grátis* · 🧩 Claude Code, Codex, Cursor, VS Code/GitHub Copilot, OpenCode
 
 > Skills oficiais da Cloudflare para criar apps em Workers, no Agents SDK e no resto da plataforma.
 
@@ -518,7 +518,7 @@ No Claude Code, também dá para usar o marketplace de plugins:
 🔗 [cloudflare/skills](https://github.com/cloudflare/skills) · Apache-2.0
 
 ### Supabase Agent Skills
-✅ **Pouco avaliada** · 💰 Grátis · 🧩 Claude Code, GitHub Copilot, Cursor, Cline e outros
+✅ **Útil conforme o caso** · 💰 Grátis · 🧩 Claude Code, GitHub Copilot, Cursor, Cline e outros
 
 > Skills da Supabase para trabalhar com Auth, RLS, Edge Functions e Postgres sem cair em armadilhas de segurança.
 
