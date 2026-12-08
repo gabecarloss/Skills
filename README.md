@@ -26,6 +26,7 @@ Coleção pessoal de skills para agentes de código (Claude Code, Codex, Cursor 
    - [🧹 Qualidade de código](#qualidade-de-código)
    - [⚙️ Workflow e engenharia](#workflow-e-engenharia)
    - [🎬 Vídeo](#vídeo)
+   - [📺 YouTube](#youtube)
    - [🔊 Áudio](#áudio)
    - [📝 Produtividade](#produtividade)
    - [📣 Marketing](#marketing)
@@ -50,15 +51,18 @@ Coleção pessoal de skills para agentes de código (Claude Code, Codex, Cursor 
 | Menos código desnecessário | [Ponytail](#ponytail) | ⭐ |
 | Que o agente use a documentação atual das bibliotecas | [Context7](#context7) | ⭐ |
 | Esclarecer o pedido antes do agente codar | [Grilling](#grilling-grill-me-e-grill-with-docs) ou [Brainstorming](#brainstorming) | ⭐ |
+| Escrever um prompt pronto para colar em outra IA | [Prompt Master](#prompt-master) | ✅ |
 | Que o agente siga um processo de engenharia | [Superpowers](#superpowers) (automático) ou [Matt Pocock Skills](#matt-pocock-skills) (sob demanda) | ⭐ |
 | Criar ou melhorar minhas próprias skills | [Skill Creator](#skill-creator) | ⭐ |
-| Escrever um prompt pronto para colar em outra IA | [Prompt Master](#prompt-master) | ✅ |
 | Entender uma base de código grande | [Graphify](#graphify) | ✅ |
 | Memória entre sessões | [claude-mem](#claude-mem) | ✅ |
 | Descobrir skills novas | [find-skills](#find-skills) | ⭐ |
 | Fazer vídeo com código | [Remotion](#skills-do-remotion) ou [HyperFrames](#hyperframes) | ⭐ |
 | Um curta com visual marcante | [Lemo-Opuscar](#lemo-opuscar) | ⭐ |
-| Tirar cortes de vídeos longos | [Claude Shorts](#claude-shorts) | 🧪 |
+| Tirar cortes de vídeos longos | [Claude Shorts](#claude-shorts) ou [YouTube Clipper](#youtube-clipper) | 🧪 / ✅ |
+| Que o agente assista a um vídeo (imagem e fala) | [Claude Video](#claude-video) | ⭐ |
+| Pegar a transcrição de um vídeo do YouTube | [Baoyu YouTube Transcript](#baoyu-youtube-transcript) | ⭐ |
+| Roteiro, título e retenção para o meu canal | [YouTube Agent Skill](#youtube-agent-skill) | 🧪 |
 | Efeitos sonoros por texto | [Earshot](#earshot) | 🧪 |
 | Tirar a cara de IA de um texto | [Humanizer](#humanizer) | ⭐ |
 | Que o agente trabalhe no meu Obsidian | [Obsidian Skills](#obsidian-skills) | ⭐ |
@@ -81,6 +85,7 @@ Algumas skills resolvem o mesmo problema. Usar duas ao mesmo tempo duplica instr
 | **Esclarecer o pedido antes de codar** | Grilling · Brainstorming | **Grilling**: entrevista longa, sob demanda, que registra as decisões no repo. **Brainstorming**: automático, termina em especificação e plano. Já vem no Superpowers. |
 | **Memória entre sessões** | claude-mem · ECC | O ECC já tem memória própria. Se usar o ECC, dispense o claude-mem. |
 | **Base para vídeo** | Remotion · HyperFrames | **Remotion**: React, mas empresas acima de certo porte pagam licença. **HyperFrames**: HTML, sem cobrança para empresas. |
+| **Cortes para Shorts** | Claude Shorts · YouTube Clipper | **Claude Shorts**: dá nota aos trechos e serve melhor para conteúdo em português. **YouTube Clipper**: mais usado, mas as instruções são em chinês e as legendas bilíngues são chinês–inglês. |
 
 ---
 
@@ -125,8 +130,8 @@ Algumas skills resolvem o mesmo problema. Usar duas ao mesmo tempo duplica instr
 | [find-skills](#find-skills) | Agente busca e instala skills para você | Grátis | ⭐ |
 | [Superpowers](#superpowers) | Processo de engenharia completo | Grátis | ⭐ |
 | [Brainstorming](#brainstorming) | Design aprovado com você antes de qualquer código | Grátis | ⭐ |
-| [Skill Creator](#skill-creator) | Criar, testar e melhorar suas próprias skills | Grátis | ⭐ |
 | [Prompt Master](#prompt-master) | Transforma ideias soltas em um prompt pronto para qualquer IA | Grátis | ✅ |
+| [Skill Creator](#skill-creator) | Criar, testar e melhorar suas próprias skills | Grátis | ⭐ |
 | [Graphify](#graphify) | Mapa da base de código | Grátis* | ✅ |
 | [claude-mem](#claude-mem) | Memória entre sessões do agente | Grátis* | ✅ |
 
@@ -143,6 +148,14 @@ Algumas skills resolvem o mesmo problema. Usar duas ao mesmo tempo duplica instr
 | [motion-video-kit](#motion-video-kit) | Comerciais para empresas | Grátis* | 🧪 |
 | [Motion Skills](#motion-skills) | Pacotes por tipo de vídeo | Grátis* | 🧪 |
 | [Awesome Claude Video Skills](#awesome-claude-video-skills) | Índice de skills de vídeo | Grátis | 🧪 |
+
+#### 📺 YouTube
+| Skill | Para quê | Custo | |
+|---|---|---|:---:|
+| [Claude Video](#claude-video) | O agente assiste a qualquer vídeo: quadros e transcrição | Grátis* | ⭐ |
+| [Baoyu YouTube Transcript](#baoyu-youtube-transcript) | Transcrição organizada em frases, com capítulos e falantes | Grátis | ⭐ |
+| [YouTube Agent Skill](#youtube-agent-skill) | Roteiro, título, retenção e mais para o seu canal | Grátis | 🧪 |
+| [YouTube Clipper](#youtube-clipper) | Cortes legendados de vídeos longos | Grátis | ✅ |
 
 #### 🔊 Áudio
 | Skill | Para quê | Custo | |
@@ -624,6 +637,49 @@ npx skills add https://github.com/obra/superpowers --skill brainstorming --skill
 ```
 🔗 [obra/superpowers](https://github.com/obra/superpowers)
 
+### Prompt Master
+✅ **Útil conforme o caso** · 💰 Grátis · 🧩 claude.ai (recomendado pelo autor), Claude Code e outros
+
+> Transforma um pedido solto em um prompt enxuto e pronto para a ferramenta de IA que você vai usar.
+
+**O que faz:** recebe uma ideia bagunçada e devolve um único prompt otimizado, em oito passos:
+1. Detecta para qual ferramenta é o prompt.
+2. Extrai a intenção: tarefa, entrada, saída, restrições, critério de pronto etc.
+3. Faz **no máximo 3 perguntas** quando falta algo essencial.
+4. Escolhe sozinho o modelo de prompt certo.
+5. Aplica só técnicas seguras.
+6. Confere os modelos mais recentes quando o pedido depende disso.
+7. Corta toda palavra que não muda o resultado.
+8. Entrega um bloco pronto para copiar, com uma linha explicando a estratégia.
+
+Tem perfis para mais de 30 ferramentas (Claude Code, Cursor, Codex, ChatGPT, Midjourney, Sora, ElevenLabs, n8n e outras) e detecta 37 padrões que fazem você gastar créditos à toa, como pedido vago, falta de critério de pronto ou agente sem limite de arquivos. Em conversas longas, monta um "bloco de memória" com as decisões já tomadas, para o próximo prompt não contradizer o que veio antes.
+
+**Quando usar:** quando você vai pedir algo grande a um agente (ou a outra IA) e quer acertar na primeira tentativa. Ex.: *"escreva um prompt para o Claude Code criar uma API REST, me pergunte o que precisar"* ou `/prompt-master` seguido da ideia.
+
+**Diferença para Grilling e Brainstorming:** o Prompt Master gera um **prompt** para você colar em outra ferramenta, com poucas perguntas. O [Grilling](#grilling-grill-me-e-grill-with-docs) e o [Brainstorming](#brainstorming) mantêm a conversa até fechar o plano e depois executam no próprio agente.
+
+**📊 Adoção:** cerca de 16 mil estrelas no GitHub. Passou nas 3 varreduras de segurança do Skillselion. Não há teste independente de eficácia, por isso o selo ✅.
+
+> [!NOTE]
+> Está na versão 1.8.0, já atualizada para os modelos atuais. Exclui de propósito técnicas que tendem a gerar respostas imprevisíveis, como Tree of Thought e encadeamento de prompts.
+
+> [!WARNING]
+> Há outras skills com o mesmo nome no skills.sh, de outros autores. Instale do repositório `nidhinjs`.
+
+**Instalar:**
+- **claude.ai** (recomendado pelo autor): baixe o repo como ZIP e envie como skill nas configurações.
+- **Claude Code:**
+  ```bash
+  mkdir -p ~/.claude/skills
+  git clone https://github.com/nidhinjs/prompt-master.git ~/.claude/skills/prompt-master
+  ```
+- **Outros agentes:**
+  ```bash
+  npx skills add https://github.com/nidhinjs/prompt-master --skill prompt-master
+  ```
+
+🔗 [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) · MIT
+
 ### Skill Creator
 ⭐ **Recomendada** · 💰 Grátis · 🧩 Claude Code (completa), claude.ai (versão reduzida), Codex, Cursor e outros
 
@@ -674,49 +730,6 @@ Outros agentes:
 npx skills add anthropics/claude-plugins-official --skill skill-creator
 ```
 🔗 [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) · Apache-2.0
-
-### Prompt Master
-✅ **Útil conforme o caso** · 💰 Grátis · 🧩 claude.ai (recomendado pelo autor), Claude Code e outros
-
-> Transforma um pedido solto em um prompt enxuto e pronto para a ferramenta de IA que você vai usar.
-
-**O que faz:** recebe uma ideia bagunçada e devolve um único prompt otimizado, em oito passos:
-1. Detecta para qual ferramenta é o prompt.
-2. Extrai a intenção: tarefa, entrada, saída, restrições, critério de pronto etc.
-3. Faz **no máximo 3 perguntas** quando falta algo essencial.
-4. Escolhe sozinho o modelo de prompt certo.
-5. Aplica só técnicas seguras.
-6. Confere os modelos mais recentes quando o pedido depende disso.
-7. Corta toda palavra que não muda o resultado.
-8. Entrega um bloco pronto para copiar, com uma linha explicando a estratégia.
-
-Tem perfis para mais de 30 ferramentas (Claude Code, Cursor, Codex, ChatGPT, Midjourney, Sora, ElevenLabs, n8n e outras) e detecta 37 padrões que fazem você gastar créditos à toa, como pedido vago, falta de critério de pronto ou agente sem limite de arquivos. Em conversas longas, monta um "bloco de memória" com as decisões já tomadas, para o próximo prompt não contradizer o que veio antes.
-
-**Quando usar:** quando você vai pedir algo grande a um agente (ou a outra IA) e quer acertar na primeira tentativa. Ex.: *"escreva um prompt para o Claude Code criar uma API REST, me pergunte o que precisar"* ou `/prompt-master` seguido da ideia.
-
-**Diferença para Grilling e Brainstorming:** o Prompt Master gera um **prompt** para você colar em outra ferramenta, com poucas perguntas. O [Grilling](#grilling-grill-me-e-grill-with-docs) e o [Brainstorming](#brainstorming) mantêm a conversa até fechar o plano e depois executam no próprio agente.
-
-**📊 Adoção:** cerca de 16 mil estrelas no GitHub. Passou nas 3 varreduras de segurança do Skillselion. Não há teste independente de eficácia, por isso o selo ✅.
-
-> [!NOTE]
-> Está na versão 1.8.0, já atualizada para os modelos atuais. Exclui de propósito técnicas que tendem a gerar respostas imprevisíveis, como Tree of Thought e encadeamento de prompts.
-
-> [!WARNING]
-> Há outras skills com o mesmo nome no skills.sh, de outros autores. Instale do repositório `nidhinjs`.
-
-**Instalar:**
-- **claude.ai** (recomendado pelo autor): baixe o repo como ZIP e envie como skill nas configurações.
-- **Claude Code:**
-  ```bash
-  mkdir -p ~/.claude/skills
-  git clone https://github.com/nidhinjs/prompt-master.git ~/.claude/skills/prompt-master
-  ```
-- **Outros agentes:**
-  ```bash
-  npx skills add https://github.com/nidhinjs/prompt-master --skill prompt-master
-  ```
-
-🔗 [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) · MIT
 
 ### Graphify
 ✅ **Útil conforme o caso** · 💰 Leitura do código grátis; documentos gastam do seu plano
@@ -859,7 +872,7 @@ npx ffmpeg-skill doctor   # checa o FFmpeg
 
 **O que faz:** transcreve, dá nota aos melhores trechos (gancho, coerência, emoção, valor, desfecho), pergunta quais você quer e exporta com legendas animadas para YouTube Shorts, TikTok ou Reels.
 
-**Quando usar:** para tirar cortes de podcasts, palestras e lives.
+**Quando usar:** para tirar cortes de podcasts, palestras e lives. Para a comparação com o YouTube Clipper, veja [Escolha uma](#escolha-uma-não-instale-juntas).
 
 **Requisitos:** FFmpeg, Python 3.10+, Node 18+. GPU NVIDIA recomendada. No Windows, só via WSL.
 
@@ -955,6 +968,162 @@ npx skills add iart-ai/data-animation-skills
 **Quando usar:** para descobrir e comparar skills de vídeo. Não instala nada. Das 641 entradas, 118 dependem de serviço pago.
 
 🔗 [zhuyansen/awesome-claude-video-skills](https://github.com/zhuyansen/awesome-claude-video-skills)
+
+[↑ Índice](#índice)
+
+---
+
+## YouTube
+
+> [!TIP]
+> - **Entender vídeos:** use o **Baoyu YouTube Transcript** quando só a fala importa, porque é mais barato. Use o **Claude Video** quando o visual importa (edição, thumbnail, o que aparece na tela).
+> - **Ideias de vídeo:** o [last30days](#last30days) pesquisa o que está sendo falado sobre um tema. As fontes do YouTube pedem configuração extra.
+> - **Cortes para Shorts:** veja também o [Claude Shorts](#claude-shorts), na seção Vídeo.
+
+### Claude Video
+⭐ **Recomendada** · 💰 Grátis* (transcrição por API do Whisper é paga; o Whisper local é grátis) · 🧩 Claude Code, claude.ai, Codex, Cursor, Copilot, Gemini CLI e mais de 50 agentes
+
+> Dá ao agente a capacidade de assistir a um vídeo: baixa, extrai quadros, transcreve e entrega tudo para o Claude analisar.
+
+**O que faz:**
+- **Entrada:** aceita um link (YouTube, Loom, TikTok, X, Instagram e centenas de outros sites suportados pelo `yt-dlp`) ou um arquivo local (`.mp4`, `.mov`, `.mkv`, `.webm`).
+- **Fala:** busca primeiro a legenda do próprio vídeo. Quando não existe, transcreve o áudio com Whisper.
+- **Imagem:** extrai quadros com FFmpeg, ajustando a taxa e a quantidade de quadros à duração, para não estourar o contexto.
+
+**Quando usar:** para analisar o vídeo de um concorrente (ritmo, edição, o que aparece na tela), revisar o seu antes de publicar, entender um tutorial em vídeo ou investigar um bug a partir de uma gravação de tela. Ex.: `/watch` seguido do link e da sua pergunta.
+
+**📊 Adoção:** cerca de 19,8 mil estrelas e 18,8 mil instalações. Atualizado com frequência.
+
+> [!WARNING]
+> - Cada quadro é uma imagem enviada ao modelo. Vídeos longos consomem bem mais do seu plano que uma transcrição.
+> - Não faz login em nada: só links públicos e arquivos locais.
+> - O Whisper local baixa pacotes e modelos de fontes externas (PyPI, Hugging Face) na instalação.
+> - No claude.ai, precisa da execução de código ativada, porque roda FFmpeg e `yt-dlp`.
+
+**Requisitos:** Python, FFmpeg e `yt-dlp`. No Mac com Homebrew, ele instala os dois sozinho; no Linux e no Windows, mostra os comandos. Chave de API do Whisper só se o vídeo não tiver legenda e você não usar o Whisper local.
+
+**Instalar (Claude Code):**
+```
+/plugin marketplace add bradautomates/claude-video
+/plugin install watch@claude-video
+```
+Outros agentes:
+```bash
+npx skills add bradautomates/claude-video -g
+```
+No claude.ai: baixe o `watch.skill` da página de releases do repositório e envie como skill.
+
+🔗 [bradautomates/claude-video](https://github.com/bradautomates/claude-video) · MIT
+
+### Baoyu YouTube Transcript
+⭐ **Recomendada** · 💰 Grátis, sem chave de API · 🧩 Claude Code, Codex, Cursor e outros
+
+> Baixa a transcrição de vídeos do YouTube já organizada em frases completas, com capítulos, falantes e capa.
+
+**O que faz:**
+- **Entrada:** aceita link completo, `youtu.be`, Shorts, link de incorporação ou só o ID do vídeo.
+- **Legendas:** baixa as manuais ou automáticas, em vários idiomas por ordem de prioridade, com opção de tradução.
+- **Limpeza:** junta os fragmentos que o YouTube entrega palavra por palavra em frases completas, distribuindo os horários corretamente.
+- **Extras:** capítulos, identificação de quem está falando e capa do vídeo.
+- **Cache:** guarda os dados brutos para reformatar rápido depois.
+
+**Quando usar:** para resumir um vídeo, tirar citações, estudar a estrutura de um concorrente, transformar uma aula em notas ou alimentar outras skills com o texto.
+
+**📊 Avaliação:** cerca de 23 mil instalações. Nota de qualidade 89% na Tessl e risco baixo na varredura da Snyk.
+
+**Combina com:** [Obsidian Skills](#obsidian-skills), para salvar a transcrição como nota no vault, e [Humanizer](#humanizer), para reescrever trechos aproveitados.
+
+> [!WARNING]
+> - **Cookies:** o ClawHub marcou a skill como suspeita por causa de uma variável opcional, `YOUTUBE_TRANSCRIPT_COOKIES_FROM_BROWSER`, que passa os cookies do seu navegador para o `yt-dlp`. Não use essa opção.
+> - **Pacote grande:** faz parte do `baoyu-skills`, que tem muitas outras skills. Instale só esta, com `--skill`.
+> - **Conteúdo não confiável:** a transcrição é texto escrito por quem subiu o vídeo. Se ela "mandar" o agente fazer algo, ele não deve obedecer.
+
+**Instalar:**
+```bash
+npx skills add JimLiu/baoyu-skills --skill baoyu-youtube-transcript
+```
+🔗 [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills) · MIT
+
+### YouTube Agent Skill
+🧪 **Pouco avaliada** · 💰 Grátis, sem chave de API nem conta · 🧩 Claude Code, Codex e claude.ai (sem os scripts)
+
+> Onze skills para tocar um canal no YouTube: roteiro, título e thumbnail, edição, retenção, Shorts e auditoria.
+
+**Principais comandos:**
+| Comando | O que faz |
+|---|---|
+| `/yt-script` | Transforma uma ideia em roteiro: 5 ganchos a partir de 21 fórmulas, com nota, e o roteiro falado com os pontos de retenção marcados |
+| `/yt-package` | Escreve e revisa título e thumbnail como um par: título cortado, palavras repetidas e termos vagos |
+| `/yt-retention` | Lê o CSV de retenção do YouTube Studio e aponta o maior vazamento e uma única mudança para corrigir. Com a legenda (`.srt`), mostra a frase dita em cada queda. |
+| `/yt-edit` | Gera uma lista de cortes com horários a partir da transcrição: silêncios, vícios de linguagem e regravações |
+| `/yt-chapters` | Capítulos a partir da transcrição, conferidos contra as regras do YouTube para aparecerem |
+| `/yt-viral` | O que está funcionando no seu nicho, ranqueado pelo quanto cada vídeo superou a média do próprio canal |
+| `/yt-audit` | Auditoria do canal inteiro, terminando em **uma** correção prioritária |
+
+Também tem skills para Shorts, planejamento semanal e respostas a comentários. Todas leem um arquivo com o seu jeito de falar (`~/.claude/youtube/voice.md`). Para criá-lo, mande ao Claude três vídeos seus e peça para escrever o arquivo.
+
+**Quando usar:** se você tem ou vai ter um canal e quer ferramentas focadas, que conferem o próprio resultado com scripts.
+
+> [!NOTE]
+> - **Não publica nada** nem faz login na sua conta. Toda skill termina com um bloco para copiar e a pergunta "publicar ou mudar?".
+> - **Não inventa números.** Se falta um dado, pergunta a você.
+> - **Notas são heurísticas:** a nota do gancho é uma heurística de texto, não uma previsão de desempenho.
+> - Os seis scripts são Python puro, sem dependências.
+
+> [!WARNING]
+> - **Repositório novo,** publicado num único commit e sem histórico, por isso o selo 🧪.
+> - **Dependências entre skills:** o `yt-retention` e o `yt-chapters` usam código do `yt-edit`, então instale o pacote inteiro.
+> - **Auditoria:** o Gen Agent Trust Hub marcou risco médio no `yt-retention`, porque o script importa código de outra pasta e o CSV e a legenda entram no contexto sem filtro. O script em si não acessa a rede.
+
+**Instalar:**
+```bash
+git clone https://github.com/Jakeschincariol/youtube-agent-skill.git
+cp -r youtube-agent-skill/skills/yt-* ~/.claude/skills/
+```
+Ou como plugin no Claude Code:
+```
+/plugin marketplace add Jakeschincariol/youtube-agent-skill
+/plugin install youtube-agent
+```
+Depois, abra uma nova sessão do Claude Code.
+
+🔗 [Jakeschincariol/youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill) · MIT
+
+### YouTube Clipper
+✅ **Útil conforme o caso** · 💰 Grátis e local · 🧩 Claude Code, Cursor, Codex, Copilot e outros
+
+> Transforma um vídeo longo do YouTube em cortes legendados, prontos para Shorts, Reels e TikTok.
+
+**O que faz:**
+1. Baixa o vídeo e a legenda.
+2. A IA analisa e divide em capítulos de poucos minutos.
+3. Você escolhe os trechos.
+4. Ele corta, traduz a legenda para versão bilíngue, grava a legenda no vídeo e escreve um texto de resumo para redes sociais.
+
+Para cada capítulo, entrega o corte bruto, a versão legendada, o arquivo `.srt` e o resumo em Markdown.
+
+**Quando usar:** para tirar cortes de podcasts, entrevistas e aulas longas.
+
+**📊 Adoção:** cerca de 5 mil instalações e 2,4 mil estrelas.
+
+> [!WARNING]
+> - **Feita para o público chinês:** as instruções são em chinês, a legenda bilíngue é chinês–inglês e os resumos são pensados para Xiaohongshu, Douyin e WeChat. Para conteúdo em português, o [Claude Shorts](#claude-shorts) tende a servir melhor.
+> - **Direitos:** só corte vídeos que você tem direito de usar.
+> - **Cópias:** há versões redistribuídas por outros repositórios. Instale do `op7418`.
+
+**Requisitos:** Python, `yt-dlp` e FFmpeg. O instalador manual também instala `pysrt` e `python-dotenv`.
+
+**Instalar:**
+```bash
+npx skills add https://github.com/op7418/Youtube-clipper-skill
+```
+Instalação manual:
+```bash
+git clone https://github.com/op7418/Youtube-clipper-skill.git
+cd Youtube-clipper-skill
+bash install_as_skill.sh
+```
+🔗 [op7418/Youtube-clipper-skill](https://github.com/op7418/Youtube-clipper-skill) · MIT
 
 [↑ Índice](#índice)
 
@@ -1109,7 +1278,7 @@ npx skills@latest add mattpocock/skills --skill=teach
 
 **O que faz:** busca em Reddit, X, YouTube, Hacker News, GitHub, Polymarket e outras fontes e ordena por upvotes, curtidas e apostas, em vez de curadoria editorial. Entrega um resumo com os padrões encontrados, as fontes citadas e, quando faz sentido, um prompt pronto baseado no que está funcionando agora.
 
-**Quando usar:** para descobrir técnicas de prompt que estão dando certo numa ferramenta, ver o que a comunidade acha de um produto novo, acompanhar tendências ou comparar opções.
+**Quando usar:** para descobrir técnicas de prompt que estão dando certo numa ferramenta, ver o que a comunidade acha de um produto novo, acompanhar tendências, encontrar ideias de vídeo ou comparar opções.
 - `/last30days como estão usando Remotion com Claude Code`
 - `/last30 Claude Code vs Codex`: faz três pesquisas em paralelo e devolve uma tabela comparativa com veredito
 
