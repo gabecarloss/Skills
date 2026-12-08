@@ -47,7 +47,7 @@ A **skill** is a package of instructions, sometimes with scripts, that teaches a
 | I want to… | Use | Rating |
 |---|---|---|
 | Audit the security of my code | [Cloudflare Security Audit](#security) | ⭐ Recommended |
-| Build a new UI that does not look AI-made | [Taste Skill](#frontend) (more polished) or [Hallmark](#frontend) (faster) | ⭐ Recommended / ✅ Situational |
+| Build a new UI that does not look AI-made | [Taste Skill](#frontend) (more polished) or [Hallmark](#frontend) (faster) | ⭐ Recommended |
 | Review and refine an existing UI | [Impeccable](#frontend) | ⭐ Recommended |
 | Check a UI against best practices and accessibility | [Web Design Guidelines](#frontend) | ⭐ Recommended |
 | Fluid, Apple-style animations and gestures | [Apple Design](#frontend) | ⭐ Recommended |
@@ -67,8 +67,8 @@ A **skill** is a package of instructions, sometimes with scripts, that teaches a
 | Measure the quality of a chatbot, RAG app or agent I am building | [DeepEval](#ai-and-machine-learning) | ✅ Situational |
 | Train, evaluate or publish models on Hugging Face | [Hugging Face Skills](#ai-and-machine-learning) | ✅ Situational |
 | Make video with code | [Remotion Skills](#video) or [HyperFrames](#video) | ⭐ Recommended |
-| A short film with a striking look | [Lemo-Opuscar](#video) | ⭐ Recommended |
-| Cut clips from long videos | [Claude Shorts](#video) or [YouTube Clipper](#youtube) | 🧪 Unproven / ✅ Situational |
+| A short film with a striking look | [Lemo-Opuscar](#video) | 🧪 Unproven |
+| Cut clips from long videos | [Claude Shorts](#video) or [YouTube Clipper](#youtube) | 🧪 Unproven |
 | Have the agent watch a video (frames and speech) | [Claude Video](#youtube) | ⭐ Recommended |
 | Get the transcript of a YouTube video | [Baoyu YouTube Transcript](#youtube) | ⭐ Recommended |
 | Script, title and retention for my channel | [YouTube Agent Skill](#youtube) | 🧪 Unproven |
@@ -139,11 +139,11 @@ npx skills add https://github.com/cloudflare/security-audit-skill --skill securi
 | [Web Design Guidelines](https://github.com/vercel-labs/agent-skills) | Review UI against best practices | Free | ⭐ Recommended |
 | [Apple Design](https://github.com/emilkowalski/skills) | Fluid, Apple-style interfaces and animations on the web | Free | ⭐ Recommended |
 | [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) | Current native web APIs, with per-browser support | Free | ⭐ Recommended |
+| [Hallmark](https://github.com/Nutlope/hallmark) | Generate UI that does not look AI-made | Free | ⭐ Recommended |
 | [Awesome DESIGN.md](https://github.com/VoltAgent/awesome-design-md) | Ready-made design systems for the agent to follow | Free | ✅ Situational |
-| [Hallmark](https://github.com/Nutlope/hallmark) | Generate UI that does not look AI-made | Free | ✅ Situational |
 | [Image to Code](https://github.com/Leonxlnx/taste-skill) | Generates a design image first, then the code | Free* | ✅ Situational |
 | [Three.js Skills](https://github.com/CloudAI-X/threejs-skills) | Correct 3D code | Free | ✅ Situational |
-| [Expo Skills](https://github.com/expo/skills) | Expo and React Native apps, from code to EAS | Free* | 🧪 Unproven |
+| [Expo Skills](https://github.com/expo/skills) | Expo and React Native apps, from code to EAS | Free* | ✅ Situational |
 
 <details>
 <summary><b>Impeccable</b>: review and refine UI design</summary>
@@ -303,6 +303,27 @@ npx skills add GoogleChrome/modern-web-guidance
 </details>
 
 <details>
+<summary><b>Hallmark</b>: generate UI that does not look AI-made</summary>
+
+**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Codex, Cursor, OpenCode
+
+Stops the agent from generating interfaces that look "made by AI".
+
+**What it does:** avoids generic layouts, colors and typography, and includes 50 ready-made themes.
+
+**When to use:** when creating a new app or landing page, or with the `audit`, `redesign` and `study` commands. It focuses on generating new screens, while Impeccable focuses on critique and refinement. In most cases one of the two is enough.
+
+**Install** (also updates)
+
+```bash
+npx skills add nutlope/hallmark
+```
+
+**Repository:** [Nutlope/hallmark](https://github.com/Nutlope/hallmark) · MIT
+
+</details>
+
+<details>
 <summary><b>Awesome DESIGN.md</b>: ready-made design systems</summary>
 
 **Rating:** ✅ Situational · **Cost:** Free · **Works with:** any agent that reads project files
@@ -326,27 +347,6 @@ A library of DESIGN.md files inspired by the look of well-known companies (Strip
 **Install:** nothing to install, just copy the file.
 
 **Repository:** [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md)
-
-</details>
-
-<details>
-<summary><b>Hallmark</b>: generate UI that does not look AI-made</summary>
-
-**Rating:** ✅ Situational · **Cost:** Free · **Works with:** Claude Code, Codex, Cursor, OpenCode
-
-Stops the agent from generating interfaces that look "made by AI".
-
-**What it does:** avoids generic layouts, colors and typography, and includes 50 ready-made themes.
-
-**When to use:** when creating a new app or landing page, or with the `audit`, `redesign` and `study` commands. It focuses on generating new screens, while Impeccable focuses on critique and refinement. In most cases one of the two is enough.
-
-**Install** (also updates)
-
-```bash
-npx skills add nutlope/hallmark
-```
-
-**Repository:** [Nutlope/hallmark](https://github.com/Nutlope/hallmark) · MIT
 
 </details>
 
@@ -396,7 +396,7 @@ Accurate knowledge of the Three.js API so the agent stops inventing 3D code.
 <details>
 <summary><b>Expo Skills</b>: Expo and React Native, from code to EAS</summary>
 
-**Rating:** 🧪 Unproven · **Cost:** Free* · **Works with:** Claude Code, Codex, Cursor, OpenCode, GitHub Copilot, Windsurf, Gemini and others
+**Rating:** ✅ Situational · **Cost:** Free* · **Works with:** Claude Code, Codex, Cursor, OpenCode, GitHub Copilot, Windsurf, Gemini and others
 
 Expo's skills to build, publish, update and debug Expo and React Native apps.
 
@@ -1067,7 +1067,7 @@ npx skills add huggingface/skills --skill hf-cli
 |---|---|---|---|
 | [Remotion Skills](https://github.com/remotion-dev/skills) | Video with React | Free* | ⭐ Recommended |
 | [HyperFrames](https://github.com/heygen-com/hyperframes) | Video with HTML | Free* | ⭐ Recommended |
-| [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) | Short films made only with code, in dozens of styles | Free | ⭐ Recommended |
+| [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) | Short films made only with code, in dozens of styles | Free | 🧪 Unproven |
 | [FFmpeg Skill](https://github.com/kajisho5/ffmpeg-skill) | Local editing with FFmpeg | Free | 🧪 Unproven |
 | [Claude Shorts](https://github.com/AgriciDaniel/claude-shorts) | Clips from long videos | Free* | 🧪 Unproven |
 | [explainroo](https://github.com/vincentsch/explainroo) | Narrated explainer videos | Free* | 🧪 Unproven |
@@ -1134,7 +1134,7 @@ npx skills add heygen-com/hyperframes
 <details>
 <summary><b>Lemo-Opuscar</b>: short films made only with code</summary>
 
-**Rating:** ⭐ Recommended · **Cost:** Free, no paid services · **Works with:** Claude Code (plugin); in other agents, copy `plugin/skills/lemo-opuscar/` into the skills folder
+**Rating:** 🧪 Unproven · **Cost:** Free, no paid services · **Works with:** Claude Code (plugin); in other agents, copy `plugin/skills/lemo-opuscar/` into the skills folder
 
 The agent directs, draws, scores, mixes and renders a whole short film in code, in dozens of film styles.
 
@@ -1327,7 +1327,7 @@ An index of open-source video skills and kits for agents, with a test ranking th
 |---|---|---|---|
 | [Claude Video](https://github.com/bradautomates/claude-video) | The agent watches any video: frames and transcript | Free* | ⭐ Recommended |
 | [Baoyu YouTube Transcript](https://github.com/JimLiu/baoyu-skills) | Transcript in full sentences, with chapters and speakers | Free | ⭐ Recommended |
-| [YouTube Clipper](https://github.com/op7418/Youtube-clipper-skill) | Captioned clips from long videos | Free | ✅ Situational |
+| [YouTube Clipper](https://github.com/op7418/Youtube-clipper-skill) | Captioned clips from long videos | Free | 🧪 Unproven |
 | [YouTube Agent Skill](https://github.com/Jakeschincariol/youtube-agent-skill) | Script, title, retention and more for your channel | Free | 🧪 Unproven |
 
 > [!TIP]
@@ -1416,7 +1416,7 @@ npx skills add JimLiu/baoyu-skills --skill baoyu-youtube-transcript
 <details>
 <summary><b>YouTube Clipper</b>: captioned clips from long videos</summary>
 
-**Rating:** ✅ Situational · **Cost:** Free and local · **Works with:** Claude Code, Cursor, Codex, Copilot and others
+**Rating:** 🧪 Unproven · **Cost:** Free and local · **Works with:** Claude Code, Cursor, Codex, Copilot and others
 
 Turns a long YouTube video into captioned clips, ready for Shorts, Reels and TikTok.
 
@@ -1432,6 +1432,7 @@ Turns a long YouTube video into captioned clips, ready for Shorts, Reels and Tik
 > - **Built for a Chinese audience:** the instructions are in Chinese, the bilingual subtitles are Chinese–English and the summaries target Xiaohongshu, Douyin and WeChat. For Portuguese-language content, [Claude Shorts](#video) tends to work better.
 > - **Rights:** only clip videos you have the right to use.
 > - **Copies:** other repositories redistribute versions of it. Install from `op7418`.
+> - **No updates:** the repository has not changed since it was published on January 22, 2026.
 
 **Install**
 
@@ -1737,7 +1738,7 @@ Researches what people posted about a topic in the last 30 days, ranked by real 
 | Skill | What it does | Cost | Rating |
 |---|---|---|---|
 | [Corey Haines Marketing Skills](https://github.com/coreyhaines31/marketingskills) | A pack of dozens of marketing skills | Free | ⭐ Recommended |
-| [Marketing Psychology](https://github.com/coreyhaines31/marketingskills) | Psychology and biases applied to marketing | Free | ✅ Situational |
+| [Marketing Psychology](https://github.com/coreyhaines31/marketingskills) | Psychology and biases applied to marketing | Free | ⭐ Recommended |
 
 <details>
 <summary><b>Corey Haines Marketing Skills</b>: dozens of marketing skills</summary>
@@ -1779,7 +1780,7 @@ npx skills add coreyhaines31/marketingskills --skill <name>
 <details>
 <summary><b>Marketing Psychology</b>: psychology and biases for marketing</summary>
 
-**Rating:** ✅ Situational · **Cost:** Free · **Works with:** Claude Code, Codex, Cursor and others
+**Rating:** ⭐ Recommended · **Cost:** Free · **Works with:** Claude Code, Codex, Cursor and others
 
 More than 70 mental models and behavioral science principles applied to marketing. Part of the Corey Haines Marketing Skills pack.
 
@@ -1805,12 +1806,12 @@ npx skills add https://github.com/coreyhaines31/marketingskills --skill marketin
 
 | Skill | What it does | Cost | Rating |
 |---|---|---|---|
-| [ECC](https://github.com/affaan-m/ECC) | A complete agent system | Free | ✅ Situational |
+| [ECC](https://github.com/affaan-m/ECC) | A complete agent system | Free | ⭐ Recommended |
 
 <details>
 <summary><b>ECC (Everything Claude Code)</b>: a complete agent system</summary>
 
-**Rating:** ✅ Situational · **Cost:** Free (not made by Anthropic) · **Works with:** Claude Code, Codex, Cursor, OpenCode, Gemini, Zed, GitHub Copilot and others
+**Rating:** ⭐ Recommended · **Cost:** Free (not made by Anthropic) · **Works with:** Claude Code, Codex, Cursor, OpenCode, Gemini, Zed, GitHub Copilot and others
 
 Turns Claude Code into a complete, opinionated agent system, much larger in scope than a single skill.
 
