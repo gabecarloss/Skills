@@ -33,5 +33,55 @@
     "decisao": "bloqueada",
     "data": "2026-12-08",
     "motivo": "baixa e executa script direto"
+  },
+  "cloudflare/skills": {
+    "decisao": "aprovada",
+    "data": "2026-12-08",
+    "motivo": "Repositório oficial da Cloudflare com skills de instruções verificáveis (CLI cf, Turnstile, Cloudflare One), instalação clara e sem equivalente no README."
+  },
+  "supabase/agent-skills": {
+    "decisao": "aprovada",
+    "data": "2026-12-08",
+    "motivo": "Skills da Supabase com armadilhas de segurança e RLS verificáveis, instalação clara e foco específico que o Context7 não cobre."
+  },
+  "firecrawl/firecrawl-workflows": {
+    "decisao": "aprovada",
+    "data": "2026-12-08",
+    "motivo": "Fluxos concretos de auditoria de SEO, QA, pesquisa e leads com comandos e regras verificáveis, instalação clara e sem equivalente no README."
+  },
+  "currents-dev/playwright-best-practices-skill": {
+    "decisao": "aprovada",
+    "data": "2026-12-08",
+    "motivo": "Guia de escrita, depuração e CI de testes Playwright com gatilhos claros e instalação documentada; aprovada no limite, porque o dossiê só mostra o índice das referências."
+  },
+  "addyosmani/agent-skills": {
+    "decisao": "rejeitada",
+    "data": "2026-12-08",
+    "motivo": "A varredura achou achados médios em hooks (rm -rf, /etc/passwd, DNS, IP de metadados) que não dá para tratar como inofensivos, e o pacote de ciclo de engenharia se sobrepõe ao Superpowers."
+  },
+  "obsidianmd/obsidian-skills": {
+    "decisao": "rejeitada",
+    "data": "2026-12-08",
+    "motivo": "Este é o repositório do Obsidian Skills, que já está no README."
+  },
+  "shadcn-ui/ui": {
+    "decisao": "rejeitada",
+    "data": "2026-12-08",
+    "motivo": "O dossiê é do repositório da biblioteca de componentes e não mostra SKILL.md nem instalação de skill, e a varredura parcial deixou achados médios sem explicação."
+  },
+  "uizze/uizze": {
+    "decisao": "rejeitada",
+    "data": "2026-12-08",
+    "motivo": "Duplica Hallmark e Taste Skill (UI sem cara de IA), tem marketing difícil de verificar, cópias repetidas da mesma skill e achados médios (chave Azure em lockfile, MCP pago) sem explicação."
+  },
+  "tt-a1i/archify": {
+    "decisao": "bloqueada",
+    "data": "2026-12-08",
+    "motivo": "baixa e executa script direto"
+  },
+  "github/awesome-copilot": {
+    "decisao": "bloqueada",
+    "data": "2026-12-08",
+    "motivo": "baixa e executa script direto"
   }
 }
