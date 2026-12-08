@@ -63,16 +63,6 @@ Coleção pessoal de skills para agentes de código (Claude Code, Codex, Cursor 
 | Saber o que estão falando de um tema agora | [last30days](#last30days) | ✅ |
 | Fazer o marketing do meu produto | [Corey Haines Marketing Skills](#corey-haines-marketing-skills) | ⭐ |
 
-### Kit básico sugerido
-
-Se você está começando, estas cinco cobrem o dia a dia de quem programa com agente:
-
-1. **[find-skills](#find-skills)**: para achar o resto quando precisar
-2. **[Grilling](#grilling-grill-me-e-grill-with-docs)**: para o agente entender o pedido antes de codar
-3. **[Ponytail](#ponytail)**: para manter o código enxuto
-4. **[agent-browser](#agent-browser)**: para o agente testar o que construiu
-5. **Uma** skill de design: [Impeccable](#impeccable) ou [Taste Skill](#taste-skill)
-
 ---
 
 ## Escolha uma (não instale juntas)
