@@ -1,2 +1,4 @@
 .bot/
 node_modules/
+.claude/skills/ponytail/
+.claude/skills/ponytail-review/

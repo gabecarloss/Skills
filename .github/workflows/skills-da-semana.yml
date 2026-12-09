@@ -32,14 +32,20 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           npm install -g @anthropic-ai/claude-code@2.1.337 --no-audit --no-fund
 
+      - name: Testar os filtros
+        run: npm test
+
       - name: Baixar o histórico
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p .bot
-          gh api "repos/$GITHUB_REPOSITORY/contents/historico.json?ref=bot-state" --jq .content \
-            | base64 -d > .bot/historico.json 2>/dev/null \
-            || echo '{}' > .bot/historico.json
+          # {} só quando ainda não há histórico (404). Outro erro para aqui: o job pr gravaria por cima um histórico vazio.
+          if ! gh api -H 'Accept: application/vnd.github.raw' "repos/$GITHUB_REPOSITORY/contents/historico.json?ref=bot-state" \
+               > .bot/historico.json 2> "$RUNNER_TEMP/erro-historico"; then
+            grep -q 'HTTP 404' "$RUNNER_TEMP/erro-historico" || { cat "$RUNNER_TEMP/erro-historico"; exit 1; }
+            echo '{}' > .bot/historico.json
+          fi
 
       - name: Buscar, filtrar e escanear
         env:

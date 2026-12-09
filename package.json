@@ -6,6 +6,7 @@
   "scripts": {
     "descobrir": "node scripts/descobrir.mjs",
     "publicar": "node scripts/publicar.mjs",
+    "test": "node --test scripts/*.test.mjs",
     "local": "node scripts/descobrir.mjs && bash scripts/avaliar.sh && node scripts/publicar.mjs --local"
   },
   "devDependencies": {

@@ -2,14 +2,11 @@
 // e atualiza o histórico. Não usa IA nem segredos.
 // Uso: node scripts/publicar.mjs [--local]   (--local grava .bot/README.md e não mexe no README)
 import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
+import { categorias, secao, arquivoDossie, textoSimples, SELOS, ORDEM_SELO, SELO_RE, LINHA_SELO, validarCard } from './readme.mjs';
 
 const MAX_APROVADAS = 3;
 const NOTA_MINIMA = 10; // só entra com nota máxima nos 5 critérios
-// Selos: o Claude propõe, o script limita. ⭐ exige adoção ampla e algum tempo de vida.
-const SELOS = { recomendada: '⭐ Recommended', util: '✅ Situational', pouco_avaliada: '🧪 Unproven' };
-const ORDEM_SELO = ['⭐ Recommended', '✅ Situational', '🧪 Unproven'];
-const LINHA_SELO = /^\*\*Rating:\*\* (⭐ Recommended|✅ Situational|🧪 Unproven) · \*\*Cost:\*\*/;
-const FIM_SECAO = '\n[↑ Back to top](#contents)';
+// ⭐ exige adoção ampla e algum tempo de vida
 const ESTRELA_MIN_INSTALACOES = 50_000;
 const ESTRELA_MIN_DIAS = 90;
 const OUT = '.bot';
@@ -21,13 +18,10 @@ const cand = ler(`${OUT}/candidates.json`, null);
 if (!cand) { console.error('Rode antes o scripts/descobrir.mjs'); process.exit(1); }
 const res = ler(`${OUT}/resultado.json`, null);
 const historico = ler(`${OUT}/historico.json`, {});
-const resumoReadme = existsSync(`${OUT}/resumo-readme.md`) ? readFileSync(`${OUT}/resumo-readme.md`, 'utf8') : '';
-
 const norm = s => s.replace(/\s+/g, ' ').trim();
+const resumoReadme = existsSync(`${OUT}/resumo-readme.md`) ? norm(readFileSync(`${OUT}/resumo-readme.md`, 'utf8')) : '';
 let readme = readFileSync('README.md', 'utf8');
 
-// Categorias = itens de "Detalhes por categoria" no Índice, ex.: "   - [🎨 Frontend](#frontend)"
-const categorias = new Map([...readme.matchAll(/^   - \[(\S+) ([^\]]+)\]\(#[^)]+\)$/gm)].map(m => [m[2], m[1]]));
 // Nome da skill no <summary><b>Nome</b>: ...</summary> do bloco
 const nomeDoCard = card => card.match(/^<summary><b>([^<]+)<\/b>/m)?.[1].trim() ?? '';
 const TOKEN = /sk-ant-[\w-]{10,}|\bgh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|[A-Za-z0-9+/]{80,}={0,2}/;
@@ -36,6 +30,7 @@ const aprovadas = [];
 const rejeitadas = [];
 const cardsInvalidos = []; // aprovadas cujo card falhou só no formato: não entram no histórico
 const falhas = [];
+const vistos = new Set(); // repos já respondidos: uma resposta repetida do Claude é ignorada
 
 if (cand.candidatos.length && (!res || res.is_error || !res.structured_output)) {
   falhas.push(`The Claude review failed (${res?.subtype ?? 'no result'}). Nothing was published.`);
@@ -44,13 +39,19 @@ if (cand.candidatos.length && (!res || res.is_error || !res.structured_output)) 
 for (const a of res?.structured_output?.candidatos ?? []) {
   const c = cand.candidatos.find(x => x.repo.toLowerCase() === a.repo.toLowerCase());
   if (!c) { falhas.push(`Claude returned a repository that was not a candidate: ${a.repo}`); continue; }
-  const dossie = norm(readFileSync(`${OUT}/dossies/${c.repo.replace('/', '__')}.md`, 'utf8'));
+  if (vistos.has(c.repo)) continue;
+  vistos.add(c.repo);
+  const dossie = norm(readFileSync(`${OUT}/dossies/${arquivoDossie(c.repo)}`, 'utf8'));
 
   // Trecho que não existe no dossiê (ou no resumo do README, para "não duplica") zera a nota
   const avisos = [];
+  if (new Set(a.criterios.map(k => k.criterio)).size < 5) {
+    avisos.push('the review repeated a criterion instead of scoring all five');
+    a.criterios.forEach(k => (k.nota = 0));
+  }
   for (const k of a.criterios) {
     const t = norm(k.trecho ?? '');
-    const achou = t.length >= 10 && (dossie.includes(t) || (k.criterio === 'nao_duplica' && norm(resumoReadme).includes(t)));
+    const achou = t.length >= 10 && (dossie.includes(t) || (k.criterio === 'nao_duplica' && resumoReadme.includes(t)));
     if (!achou && k.nota > 0) { avisos.push(`evidence for "${k.criterio}" not found in the dossier`); k.nota = 0; }
   }
   const notas = a.criterios.map(k => k.nota);
@@ -69,7 +70,7 @@ for (const a of res?.structured_output?.candidatos ?? []) {
   const dias = (Date.now() - Date.parse(c.criado)) / 864e5;
   if (selo === 'recomendada' && (c.instalacoes < ESTRELA_MIN_INSTALACOES || !(dias >= ESTRELA_MIN_DIAS))) selo = 'util';
   // A linha de selo do card passa a refletir o selo final
-  const card = a.card.trim().split('\n').map(l => LINHA_SELO.test(l) ? l.replace(/(⭐ Recommended|✅ Situational|🧪 Unproven)/, SELOS[selo]) : l).join('\n');
+  const card = a.card.trim().split('\n').map(l => LINHA_SELO.test(l) ? l.replace(SELO_RE, SELOS[selo]) : l).join('\n');
   aprovadas.push({ ...base, card, nome, selo, categoria: a.categoria, para_que: a.para_que.trim(), custo: a.custo.trim() });
 }
 
@@ -77,78 +78,71 @@ aprovadas.sort((x, y) => y.soma - x.soma || y.estrelas - x.estrelas);
 const excedentes = aprovadas.splice(MAX_APROVADAS);
 
 function validarExtras(a) {
-  if (!categorias.has(a.categoria)) return `unknown category: ${a.categoria}`;
+  if (!categorias(readme).has(a.categoria)) return `unknown category: ${a.categoria}`;
   for (const [campo, v] of [['para_que', a.para_que], ['custo', a.custo]])
     if (!v?.trim() || v.length > 90 || /[|\n<>]|https?:/.test(v)) return `"${campo}" is empty, too long or has forbidden characters`;
   const nome = nomeDoCard(a.card);
-  if (readme.includes(`<summary><b>${nome}</b>`)) return `an entry named "${nome}" already exists`;
-  return null;
-}
-
-// O card é um bloco <details> completo, no formato do README
-function validarCard(card, repo) {
-  if (!card || card.length > 6000) return 'empty or too long';
-  const t = card.trim();
-  const linhas = t.split('\n');
-  if (linhas[0] !== '<details>' || linhas.at(-1) !== '</details>') return 'not a single <details> block';
-  if (!/^<summary><b>[^<]{2,60}<\/b>: [^<]{3,80}<\/summary>$/.test(linhas[1])) return 'bad <summary> line';
-  if (!linhas.some(l => LINHA_SELO.test(l))) return 'missing the "**Rating:** … · **Cost:**" line';
-  for (const parte of ['**What it does:**', '**When to use:**', '**Install**'])
-    if (!t.includes(parte)) return `missing "${parte}"`;
-  const fora = t.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '');
-  if (/^#{1,6} /m.test(fora)) return 'contains a heading';
-  // Só as tags do próprio bloco: nada de <img>, <a>, <script> etc.
-  const tag = [...fora.matchAll(/<\/?([a-zA-Z][\w-]*)/g)].map(m => m[1].toLowerCase()).find(x => !['details', 'summary', 'b'].includes(x));
-  if (tag) return `HTML tag not allowed: <${tag}>`;
-  if ((fora.match(/<details>/g) ?? []).length !== 1) return 'nested <details>';
-  const repoLinha = linhas.slice(0, -1).filter(l => l.trim()).at(-1);
-  const m = repoLinha.match(/^\*\*Repository:\*\* \[[^\]]+\]\(https:\/\/github\.com\/([^)\s]+)\)/);
-  if (!m || m[1].toLowerCase() !== repo.toLowerCase()) return `last line is not "**Repository:**" linking ${repo}`;
-  const repoUrl = `https://github.com/${repo.toLowerCase()}`;
-  for (const [url] of t.matchAll(/https?:\/\/[^\s)`'"<>]+/g)) {
-    const u = url.toLowerCase().replace(/\.git$/, '');
-    if (!(u === repoUrl || u.startsWith(repoUrl + '/') || u.startsWith('https://skills.sh/')))
-      return `link not allowed: ${url}`;
-  }
+  if (readme.includes(`<summary><b>${nome}</b>`) || aprovadas.some(x => x.nome === nome)) return `an entry named "${nome}" already exists`;
   return null;
 }
 
 // ---------- README: linha na tabela e bloco <details> na seção da categoria, na ordem dos selos ----------
 const pesoSelo = texto => { const i = ORDEM_SELO.findIndex(r => texto.includes(r)); return i < 0 ? 9 : i; };
 for (const a of aprovadas) {
-  const ini = readme.indexOf(`\n## ${a.categoria}\n`);
-  const fim = readme.indexOf(FIM_SECAO, ini);
-  let secao = readme.slice(ini, fim);
+  let { ini, fim, texto } = secao(readme, a.categoria);
   const peso = ORDEM_SELO.indexOf(SELOS[a.selo]);
 
   // Linha da tabela: antes da primeira linha com selo pior (ou no fim da tabela)
   const linha = `| [${a.nome}](https://github.com/${a.repo}) | ${a.para_que} | ${a.custo} | ${SELOS[a.selo]} |`;
-  const linhas = secao.split('\n');
+  const linhas = texto.split('\n');
   const idxTabela = linhas.map((l, i) => (l.startsWith('| [') ? i : -1)).filter(i => i >= 0);
   if (idxTabela.length) {
     const pior = idxTabela.find(i => pesoSelo(linhas[i]) > peso);
     linhas.splice(pior ?? idxTabela.at(-1) + 1, 0, linha);
   } else {
-    linhas.splice(2, 0, '| Skill | What it does | Cost | Rating |', '|---|---|---|---|', linha, '');
+    linhas.splice(3, 0, '| Skill | What it does | Cost | Rating |', '|---|---|---|---|', linha, '');
   }
-  secao = linhas.join('\n');
+  texto = linhas.join('\n');
 
   // Bloco <details>: antes do primeiro bloco com selo pior (ou no fim da seção)
-  const blocos = [...secao.matchAll(/<details>[\s\S]*?<\/details>/g)];
+  const blocos = [...texto.matchAll(/<details>[\s\S]*?<\/details>/g)];
   const alvo = blocos.find(b => pesoSelo(b[0].match(/\*\*Rating:\*\* ([^·]+)·/)?.[1] ?? '') > peso);
-  if (alvo) secao = secao.slice(0, alvo.index) + a.card + '\n\n' + secao.slice(alvo.index);
-  else secao = secao.replace(/\n*$/, '') + `\n\n${a.card}\n`;
-  readme = readme.slice(0, ini) + secao + readme.slice(fim);
+  if (alvo) texto = texto.slice(0, alvo.index) + a.card + '\n\n' + texto.slice(alvo.index);
+  else texto = texto.replace(/\n*$/, '') + `\n\n${a.card}\n`;
+  readme = readme.slice(0, ini) + texto + readme.slice(fim);
 }
-if (aprovadas.length) writeFileSync(LOCAL ? `${OUT}/README.md` : 'README.md', readme);
+const erroReadme = aprovadas.length ? conferirReadme(readme) : null;
+if (erroReadme) falhas.push(`The updated README failed the structure check (${erroReadme}). Nothing was published.`);
+else if (aprovadas.length) writeFileSync(LOCAL ? `${OUT}/README.md` : 'README.md', readme);
+
+// Antes de gravar: linhas da tabela e cards na mesma ordem, com o mesmo selo e repo, e sem nomes repetidos
+// shortcut: sem testes unitários, esta checagem barra README corrompido; criar node --test se a lógica de inserção crescer.
+function conferirReadme(md) {
+  const nomes = [...md.matchAll(/^<summary><b>([^<]+)<\/b>/gm)].map(m => m[1]);
+  const repetido = nomes.find((n, i) => nomes.indexOf(n) !== i);
+  if (repetido) return `duplicate entry "${repetido}"`;
+  for (const cat of categorias(md).keys()) {
+    const { texto } = secao(md, cat);
+    const linhas = texto.split('\n').filter(l => l.startsWith('| ['));
+    const cards = texto.match(/<details>[\s\S]*?<\/details>/g) ?? [];
+    if (linhas.length !== cards.length) return `${cat}: ${linhas.length} table rows, ${cards.length} entries`;
+    for (const [i, l] of linhas.entries()) {
+      const repo = l.match(/^\| \[[^\]]+\]\(https:\/\/github\.com\/([^)]+)\)/)?.[1].toLowerCase();
+      const repoCard = cards[i].match(/\*\*Repository:\*\* \[[^\]]+\]\(https:\/\/github\.com\/([^)\s]+)\)/)?.[1].toLowerCase();
+      const selo = ORDEM_SELO.find(x => l.endsWith(`| ${x} |`));
+      if (!repo || repo !== repoCard || !cards[i].includes(`**Rating:** ${selo} ·`)) return `${cat}: row ${i + 1} does not match its entry`;
+    }
+  }
+  return null;
+}
 
 // ---------- Corpo do PR e resumo (em inglês, como o README) ----------
 const L = [];
 L.push(`## 🆕 Weekly skills (${hoje})`, '', 'Suggestions from the weekly bot, already rated and placed in their category. Merging this pull request adds them to the README.', '');
 if (falhas.length) L.push('### ⚠️ Problems', ...falhas.map(f => `- ${f}`), '');
 L.push(`### ✅ Approved (${aprovadas.length})`);
-aprovadas.forEach(a => L.push(`- ${SELOS[a.selo]} · **[${a.repo}](https://github.com/${a.repo})** → ${a.categoria} (${a.soma}/10): ${a.motivo}` +
-  (a.concorrente ? ` Overlaps with: ${a.concorrente}.` : '') + (a.achados_medios ? ` Medium findings: ${a.achados_medios}` : '')));
+aprovadas.forEach(a => L.push(`- ${SELOS[a.selo]} · **[${a.repo}](https://github.com/${a.repo})** → ${a.categoria} (${a.soma}/10): ${textoSimples(a.motivo)}` +
+  (a.concorrente ? ` Overlaps with: ${textoSimples(a.concorrente)}.` : '') + (a.achados_medios ? ` Medium findings: ${textoSimples(a.achados_medios)}` : '')));
 if (!aprovadas.length) L.push('- none');
 if (excedentes.length) L.push('', `Also passed, held for next week (limit of ${MAX_APROVADAS}): ${excedentes.map(e => e.repo).join(', ')}`);
 const radar = cand.radar ?? [];
@@ -159,12 +153,14 @@ if (radar.length) {
 }
 if (cardsInvalidos.length) {
   L.push('', `### ⚠️ Approved, but the entry failed formatting checks (${cardsInvalidos.length})`, 'They will be reviewed again next week.');
-  cardsInvalidos.forEach(c => L.push(`- ${c.repo} (${c.soma}/10): ${c.erro}`));
+  cardsInvalidos.forEach(c => L.push(`- ${c.repo} (${c.soma}/10): ${textoSimples(c.erro)}`));
 }
 L.push('', `### ❌ Rejected in review (${rejeitadas.length})`);
-rejeitadas.forEach(r => L.push(`- ${r.repo} (${r.soma}/10): ${r.motivo}`));
+rejeitadas.forEach(r => L.push(`- ${r.repo} (${r.soma}/10): ${textoSimples(r.motivo)}`));
+const naoRevisados = cand.candidatos.filter(c => !vistos.has(c.repo)).map(c => c.repo);
+if (naoRevisados.length) L.push('', `Not reviewed by Claude, back next week: ${naoRevisados.join(', ')}`);
 L.push('', `### ⛔ Blocked by the security scan (${cand.bloqueados.length})`);
-cand.bloqueados.forEach(b => L.push(`- ${b.repo}: ${b.achados.slice(0, 3).map(a => `${a.o_que} in \`${a.arquivo}\``).join('; ')}`));
+cand.bloqueados.forEach(b => L.push(`- ${b.repo}: ${b.achados.slice(0, 3).map(a => `${a.o_que} in \`${a.arquivo.replaceAll('`', '')}\``).join('; ')}`));
 L.push('', `### 🔁 Possible copies (${cand.copias.length})`);
 cand.copias.forEach(c => L.push(`- ${c.repo} → looks like a copy of ${c.de}`));
 L.push('', `**Filtered by metrics:** ${cand.filtrados.length} · **Skipped (history):** ${cand.pulados.length} · **Queued for next weeks:** ${cand.excedentes.length}`);

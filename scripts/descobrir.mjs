@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
+import { categorias, secao, textoSimples } from './readme.mjs';
 
 // ---------- Ajuste aqui ----------
 const MIN_STARS = 1000;         // e também...
@@ -13,12 +14,12 @@ const MIN_INSTALLS_OFICIAL = 1000; // orgs confiáveis: dispensadas das estrelas
 const MIN_AGE_DAYS = 21;
 const MAX_IDLE_DAYS = 180;
 const MAX_CANDIDATES = 10;
-const HIST_DAYS = 30;
+const HIST_DAYS = 30;            // rejeitadas e aprovadas voltam a ser avaliadas depois disso
 // "Para você olhar": populares fora do skills.sh, só listados no PR (sem Claude, sem varredura)
 const RADAR_MAX = 5;
 const RADAR_STARS_TOPICO = 5000;  // tópico do GitHub: só estrelas, então régua maior...
 const RADAR_IDADE_TOPICO = 90;    // ...e mais tempo de vida (estrela comprada aparece em repo novo)
-const MARKETPLACE = 'anthropics/claude-plugins-official'; // marketplace oficial: estar lá já passou por revisão // rejeitadas e aprovadas voltam a ser avaliadas depois disso
+const MARKETPLACE = 'anthropics/claude-plugins-official'; // marketplace oficial: estar lá já passou por revisão
 const TERMS = ['frontend', 'design', 'testing', 'browser', 'security', 'refactor', 'database',
   'api', 'documentation', 'video', 'audio', 'marketing', 'obsidian', 'productivity'];
 const TOPICS = ['claude-skills', 'agent-skills', 'claude-code-skills', 'claude-code-plugin'];
@@ -87,8 +88,9 @@ const known = new Set([
 
 const historico = existsSync(OUT + '/historico.json')
   ? JSON.parse(readFileSync(OUT + '/historico.json', 'utf8')) : {};
+// O publicar grava pelo nome atual do GitHub; a fonte pode trazer o nome antigo
 const pularPorHistorico = repo => {
-  const h = historico[repo];
+  const h = historico[repo] ?? historico[meta.get(repo)?.nameWithOwner?.toLowerCase()];
   if (!h) return null;
   if (h.decisao === 'bloqueada') return `bloqueada em ${h.data}`;
   if ((now - Date.parse(h.data)) / DAY < HIST_DAYS) return `${h.decisao} em ${h.data}`;
@@ -114,6 +116,8 @@ for (const t of TERMS) {
     for (const s of await skillsSh(t)) add(s.source, 'skills.sh', s.name, s.installs);
   } catch (e) { erros.push(`skills.sh "${t}": ${e.message}`); }
 }
+// Sem o skills.sh não há contagem de instalações, e todo candidato cairia no filtro
+if (erros.length === TERMS.length) { console.error(erros.join('\n')); process.exit(1); }
 const desde = new Date(now - 365 * DAY).toISOString().slice(0, 10);
 for (const t of TOPICS) {
   const q = encodeURIComponent(`topic:${t} stars:>=${MIN_STARS} created:>=${desde} fork:false archived:false`);
@@ -131,7 +135,6 @@ try {
     if (r) add(r[1], 'marketplace oficial');
   }
 } catch (e) { erros.push(`marketplace oficial: ${e.message}`); }
-if (erros.length === TERMS.length + TOPICS.length) { console.error(erros.join('\n')); process.exit(1); }
 console.log(`${found.size} repositórios encontrados nas fontes`);
 
 // ---------- 3. Metadados (GraphQL, 50 por vez) ----------
@@ -148,6 +151,7 @@ for (let i = 0; i < repos.length; i += 50) {
   const d = await getJson('https://api.github.com/graphql', {
     method: 'POST', headers: ghHeaders, body: JSON.stringify({ query: `{ ${q} }` }),
   });
+  if (!d.data) erros.push(`GraphQL: ${d.errors?.[0]?.message ?? 'resposta sem dados'}`);
   parte.forEach((r, j) => { if (d.data?.[`r${j}`]) meta.set(r, d.data[`r${j}`]); });
 }
 // Repos que chegaram sem instalações (marketplace ou tópicos) podem estar no skills.sh sem ter
@@ -227,7 +231,7 @@ for (const [full, e] of found) {
   if (soFaltaInstalacao && ((doMarketplace && m.stargazerCount >= MIN_STARS)
       || (m.stargazerCount >= RADAR_STARS_TOPICO && age >= RADAR_IDADE_TOPICO))) {
     radar.push({ repo: m.nameWithOwner, estrelas: m.stargazerCount, criado: m.createdAt.slice(0, 10), marketplace: doMarketplace,
-      descricao: (m.description ?? '').replace(/https?:\/\/\S+/g, '').replace(/[\[\]<>|`*_#\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 140) });
+      descricao: textoSimples(m.description).slice(0, 140) });
     continue;
   }
   if (motivos.length) { filtrados.push({ repo: m.nameWithOwner, motivos }); continue; }
@@ -252,24 +256,24 @@ if (!SEM_VARREDURA) {
   const base = join(process.env.RUNNER_TEMP || tmpdir(), 'skillshub-clones');
   rmSync(base, { recursive: true, force: true });
   mkdirSync(base, { recursive: true });
-  for (const c of [...candidatos]) {
+  candidatos = candidatos.filter(c => {
     const r = varrer(c, base, OUT + '/dossies');
-    if (r.erro) { c.erro = r.erro; }
-    c.achados = r.achados;
-    if (r.bloqueado) { bloqueados.push({ repo: c.repo, achados: r.achados.filter(a => a.nivel === 'alto') }); }
-  }
+    if (r.erro) erros.push(`${c.repo}: ${r.erro}`);
+    if (r.bloqueado) bloqueados.push({ repo: c.repo, achados: r.achados.filter(a => a.nivel === 'alto') });
+    return !r.erro && !r.bloqueado;
+  });
   rmSync(base, { recursive: true, force: true });
-  candidatos = candidatos.filter(c => !c.erro && !bloqueados.some(b => b.repo === c.repo));
 }
 
 // ---------- 6. Resultado ----------
+// Exemplos antes do candidates.json: um exemplo sumido entra em erros
+writeFileSync(OUT + '/resumo-readme.md', resumoReadme(readme));
+writeFileSync(OUT + '/exemplos-cards.md', ['Web Design Guidelines', 'FFmpeg Skill'].map(t => card(readme, t)).join('\n\n---\n\n'));
 const resultado = {
   gerado: new Date().toISOString(), candidatos, bloqueados, copias, pulados,
   excedentes, filtrados, radar, erros,
 };
 writeFileSync(OUT + '/candidates.json', JSON.stringify(resultado, null, 2));
-writeFileSync(OUT + '/resumo-readme.md', resumoReadme(readme));
-writeFileSync(OUT + '/exemplos-cards.md', ['Web Design Guidelines', 'FFmpeg Skill'].map(t => card(readme, t)).join('\n\n---\n\n'));
 
 const porMotivo = {};
 filtrados.forEach(f => f.motivos.forEach(m => (porMotivo[m] = (porMotivo[m] ?? 0) + 1)));
@@ -281,11 +285,9 @@ if (erros.length) console.log('Erros:', erros);
 // Linhas da "Visão geral" do README: nome, para quê e selo. Bem menor que o README inteiro.
 function resumoReadme(md) {
   // Tabelas das categorias: "## Categoria" seguido das linhas "| [Nome](link) | O que faz | Custo | Selo |"
-  const cats = [...md.matchAll(/^   - \[\S+ ([^\]]+)\]\(#[^)]+\)$/gm)].map(m => m[1]);
+  const cats = [...categorias(md).keys()];
   const partes = cats.map(c => {
-    const ini = md.indexOf(`\n## ${c}\n`);
-    const fim = md.indexOf('\n[↑ Back to top](#contents)', ini);
-    const linhas = ini < 0 ? [] : md.slice(ini, fim).split('\n').filter(l => l.startsWith('| [')).map(l => l.replace(/\]\([^)]*\)/g, ']'));
+    const linhas = secao(md, c).texto.split('\n').filter(l => l.startsWith('| [')).map(l => l.replace(/\]\([^)]*\)/g, ']'));
     return `#### ${c}\n${linhas.join('\n') || '(none yet)'}`;
   });
   return '# Skills already in the README\n\n' + partes.join('\n\n') + '\n\n## Available categories\n' + cats.map(c => `- ${c}`).join('\n') + '\n';
@@ -294,7 +296,7 @@ function resumoReadme(md) {
 // Um bloco <details> do README, pelo nome no <summary>
 function card(md, nome) {
   const i = md.indexOf(`<summary><b>${nome}</b>`);
-  if (i < 0) return '';
+  if (i < 0) { erros.push(`exemplo "${nome}" não está mais no README: atualize os exemplos-cards`); return ''; }
   const ini = md.lastIndexOf('<details>', i);
   const fim = md.indexOf('</details>', i) + '</details>'.length;
   return md.slice(ini, fim).trim();

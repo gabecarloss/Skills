@@ -44,41 +44,41 @@ A **skill** is a package of instructions, sometimes with scripts, that teaches a
 
 ## Find a skill by goal
 
-| I want to… | Use | Rating |
-|---|---|---|
-| Audit the security of my code | [Cloudflare Security Audit](#security) | ⭐ Recommended |
-| Build a new UI that does not look AI-made | [Taste Skill](#frontend) (more polished) or [Hallmark](#frontend) (faster) | ⭐ Recommended |
-| Review and refine an existing UI | [Impeccable](#frontend) | ⭐ Recommended |
-| Check a UI against best practices and accessibility | [Web Design Guidelines](#frontend) | ⭐ Recommended |
-| Fluid, Apple-style animations and gestures | [Apple Design](#frontend) | ⭐ Recommended |
-| Have the agent use current browser features instead of libraries | [Modern Web Guidance](#frontend) | ⭐ Recommended |
-| A consistent look from the start | [Awesome DESIGN.md](#frontend) | ✅ Situational |
-| Correct 3D code | [Three.js Skills](#frontend) | ✅ Situational |
-| Have the agent test the app in a browser | [agent-browser](#testing) or [Playwright CLI](#testing) | ⭐ Recommended |
-| Less unnecessary code | [Ponytail](#code-quality) | ⭐ Recommended |
-| Have the agent use current library documentation | [Context7](#code-quality) | ⭐ Recommended |
-| Clarify the request before the agent writes code | [Grilling](#workflow-and-engineering) or [Brainstorming](#workflow-and-engineering) | ⭐ Recommended |
-| Write a ready-to-paste prompt for another AI tool | [Prompt Master](#workflow-and-engineering) | ✅ Situational |
-| Have the agent follow an engineering process | [Superpowers](#workflow-and-engineering) (automatic) or [Matt Pocock Skills](#workflow-and-engineering) (on demand) | ⭐ Recommended |
-| Create or improve my own skills | [Skill Creator](#workflow-and-engineering) | ⭐ Recommended |
-| Understand a large codebase | [Graphify](#workflow-and-engineering) | ✅ Situational |
-| Memory across sessions | [claude-mem](#workflow-and-engineering) | ✅ Situational |
-| Discover new skills | [find-skills](#workflow-and-engineering) | ⭐ Recommended |
-| Measure the quality of a chatbot, RAG app or agent I am building | [DeepEval](#ai-and-machine-learning) | ✅ Situational |
-| Train, evaluate or publish models on Hugging Face | [Hugging Face Skills](#ai-and-machine-learning) | ✅ Situational |
-| Make video with code | [Remotion Skills](#video) or [HyperFrames](#video) | ⭐ Recommended |
-| A short film with a striking look | [Lemo-Opuscar](#video) | 🧪 Unproven |
-| Cut clips from long videos | [Claude Shorts](#video) or [YouTube Clipper](#youtube) | 🧪 Unproven |
-| Have the agent watch a video (frames and speech) | [Claude Video](#youtube) | ⭐ Recommended |
-| Get the transcript of a YouTube video | [Baoyu YouTube Transcript](#youtube) | ⭐ Recommended |
-| Script, title and retention for my channel | [YouTube Agent Skill](#youtube) | 🧪 Unproven |
-| Sound effects from text | [Earshot](#audio) | 🧪 Unproven |
-| Make a text sound less AI-written | [Humanizer](#productivity) | ⭐ Recommended |
-| Have the agent work in my Obsidian vault | [Obsidian Skills](#productivity) | ⭐ Recommended |
-| Read or create PDF, Word, PowerPoint and Excel files | [Document skills](#productivity) | ⭐ Recommended |
-| Learn a topic over several weeks | [teach](#productivity) | ✅ Situational |
-| Find out what people are saying about a topic right now | [last30days](#productivity) | ✅ Situational |
-| Market my product | [Corey Haines Marketing Skills](#marketing) | ⭐ Recommended |
+| I want to… | Use |
+|---|---|
+| Audit the security of my code | [Cloudflare Security Audit](#security) |
+| Build a new UI that does not look AI-made | [Taste Skill](#frontend) (more polished) or [Hallmark](#frontend) (faster) |
+| Review and refine an existing UI | [Impeccable](#frontend) |
+| Check a UI against best practices and accessibility | [Web Design Guidelines](#frontend) |
+| Fluid, Apple-style animations and gestures | [Apple Design](#frontend) |
+| Have the agent use current browser features instead of libraries | [Modern Web Guidance](#frontend) |
+| A consistent look from the start | [Awesome DESIGN.md](#frontend) |
+| Correct 3D code | [Three.js Skills](#frontend) |
+| Have the agent test the app in a browser | [agent-browser](#testing) or [Playwright CLI](#testing) |
+| Less unnecessary code | [Ponytail](#code-quality) |
+| Have the agent use current library documentation | [Context7](#code-quality) |
+| Clarify the request before the agent writes code | [Grilling](#workflow-and-engineering) or [Brainstorming](#workflow-and-engineering) |
+| Write a ready-to-paste prompt for another AI tool | [Prompt Master](#workflow-and-engineering) |
+| Have the agent follow an engineering process | [Superpowers](#workflow-and-engineering) (automatic) or [Matt Pocock Skills](#workflow-and-engineering) (on demand) |
+| Create or improve my own skills | [Skill Creator](#workflow-and-engineering) |
+| Understand a large codebase | [Graphify](#workflow-and-engineering) |
+| Memory across sessions | [claude-mem](#workflow-and-engineering) |
+| Discover new skills | [find-skills](#workflow-and-engineering) |
+| Measure the quality of a chatbot, RAG app or agent I am building | [DeepEval](#ai-and-machine-learning) |
+| Train, evaluate or publish models on Hugging Face | [Hugging Face Skills](#ai-and-machine-learning) |
+| Make video with code | [Remotion Skills](#video) or [HyperFrames](#video) |
+| A short film with a striking look | [Lemo-Opuscar](#video) |
+| Cut clips from long videos | [Claude Shorts](#video) or [YouTube Clipper](#youtube) |
+| Have the agent watch a video (frames and speech) | [Claude Video](#youtube) |
+| Get the transcript of a YouTube video | [Baoyu YouTube Transcript](#youtube) |
+| Script, title and retention for my channel | [YouTube Agent Skill](#youtube) |
+| Sound effects from text | [Earshot](#audio) |
+| Make a text sound less AI-written | [Humanizer](#productivity) |
+| Have the agent work in my Obsidian vault | [Obsidian Skills](#productivity) |
+| Read or create PDF, Word, PowerPoint and Excel files | [Document skills](#productivity) |
+| Learn a topic over several weeks | [teach](#productivity) |
+| Find out what people are saying about a topic right now | [last30days](#productivity) |
+| Market my product | [Corey Haines Marketing Skills](#marketing) |
 
 ## Pick one, not both
 

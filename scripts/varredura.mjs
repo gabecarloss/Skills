@@ -4,7 +4,8 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, lstatSync, readlinkSync, writeFileSync, rmSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
-import { join, relative, isAbsolute, resolve, extname, basename, dirname } from 'node:path';
+import { join, relative, isAbsolute, resolve, basename, dirname } from 'node:path';
+import { arquivoDossie } from './readme.mjs';
 
 const AGENTSHIELD = 'node_modules/ecc-agentshield/dist/index.js';
 const MAX_DOSSIE = 40_000;
@@ -102,11 +103,10 @@ function agentshield(dir, home) {
   const achados = [];
   for (const f of rep.findings ?? []) {
     if (AS_IGNORAR.test(f.id)) continue;
-    const nivel = 'médio';
     const chave = `${f.title}|${f.file}`;
     if (vistos.has(chave)) continue;
     vistos.add(chave);
-    achados.push({ nivel, o_que: `AgentShield: ${f.title}`, arquivo: f.file, trecho: (f.evidence ?? '').slice(0, 200) });
+    achados.push({ nivel: 'médio', o_que: `AgentShield: ${f.title}`, arquivo: f.file, trecho: (f.evidence ?? '').slice(0, 200) });
   }
   if (!rep.summary?.filesScanned) achados.push({ nivel: 'info', o_que: 'AgentShield não encontrou arquivos de agente para analisar', arquivo: '-' });
   return achados;
@@ -148,12 +148,12 @@ function dossie(c, dir, arquivos, achados) {
       blocos.push(bloco('package.json (só "scripts")', JSON.stringify(s, null, 2)));
     } catch {}
   }
-  for (const a of lista) {
+  for (const [i, a] of lista.entries()) {
     const limite = ehReadme(a) ? 7_000 : ehManifesto(a) ? 2_500 : 6_000;
     let t = readFileSync(join(dir, a.rel), 'utf8');
     if (t.length > limite) t = t.slice(0, limite) + '\n[... cortado ...]';
     const b = bloco(a.rel, limpa(t));
-    if (total + b.length > MAX_DOSSIE) { blocos.push(`\n[Dossiê cortado em ${MAX_DOSSIE / 1000} KB. Ficaram de fora: ${lista.length - blocos.length} arquivos.]`); break; }
+    if (total + b.length > MAX_DOSSIE) { blocos.push(`\n[Dossiê cortado em ${MAX_DOSSIE / 1000} KB. Ficaram de fora: ${lista.length - i} arquivos.]`); break; }
     blocos.push(b);
     total += b.length;
   }
@@ -183,6 +183,6 @@ export function varrerPasta(c, dir, home, dossies) {
   const { achados, arquivos } = regexScan(dir);
   achados.push(...agentshield(dir, home));
   const bloqueado = achados.some(a => a.nivel === 'alto');
-  if (!bloqueado) writeFileSync(join(dossies, c.repo.replace('/', '__') + '.md'), dossie(c, dir, arquivos, achados));
+  if (!bloqueado) writeFileSync(join(dossies, arquivoDossie(c.repo)), dossie(c, dir, arquivos, achados));
   return { achados, bloqueado };
 }
