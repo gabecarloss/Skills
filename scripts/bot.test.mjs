@@ -5,7 +5,7 @@ import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, symlinkSync, rmSyn
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { validarCard } from './readme.mjs';
-import { varrerPasta } from './varredura.mjs';
+import { varrerPasta } from './scan.mjs';
 
 const card = readFileSync('README.md', 'utf8').match(/<details>\n<summary><b>Web Design Guidelines<\/b>[\s\S]*?<\/details>/)[0];
 const repo = card.match(/\*\*Repository:\*\* \[[^\]]+\]\(https:\/\/github\.com\/([^)\s]+)\)/)[1];

@@ -15,7 +15,7 @@ export const arquivoDossie = repo => repo.replace('/', '__') + '.md';
 // Texto de terceiros (GitHub, Claude) que vai para o PR: sem links, markdown nem HTML
 export const textoSimples = s => (s ?? '').replace(/https?:\/\/\S+/g, '').replace(/[\[\]<>|`*_#\\]/g, '').replace(/\s+/g, ' ').trim();
 
-// Selos: o Claude propõe, o publicar limita. A ordem é a do README (melhor primeiro).
+// Selos: o Claude propõe, o publish.mjs limita. A ordem é a do README (melhor primeiro).
 export const SELOS = { recomendada: '⭐ Recommended', util: '✅ Situational', pouco_avaliada: '🧪 Unproven' };
 export const ORDEM_SELO = Object.values(SELOS);
 export const SELO_RE = new RegExp(ORDEM_SELO.join('|'));

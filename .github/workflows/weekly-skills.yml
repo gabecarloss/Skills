@@ -50,7 +50,7 @@ jobs:
       - name: Buscar, filtrar e escanear
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: node scripts/descobrir.mjs
+        run: node scripts/discover.mjs
 
       - name: Avaliar com Claude
         env:
@@ -64,7 +64,7 @@ jobs:
           fi
           echo "::add-mask::$CLAUDE_CODE_OAUTH_TOKEN"
           export CLAUDE_CODE_OAUTH_TOKEN
-          bash scripts/avaliar.sh
+          bash scripts/review.sh
 
       - name: Guardar resultado
         if: always()
@@ -97,7 +97,7 @@ jobs:
 
       - name: Conferir a avaliação e montar o PR
         id: publicar
-        run: node scripts/publicar.mjs
+        run: node scripts/publish.mjs
 
       - name: Salvar o histórico no branch bot-state
         run: |

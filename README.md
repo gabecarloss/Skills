@@ -1872,7 +1872,7 @@ The bot only reads repositories. It never installs or runs anything it finds.
 
 At most three approved skills a week arrive as a pull request, already placed in the right category and with a rating set by the criteria. ⭐ Recommended goes only to skills with at least 50,000 installs, at least 90 days of history, a recognized maintainer and some evidence that they work beyond the author's word. Popular skills that are not on skills.sh cannot have their usage measured, so the pull request lists them separately for manual review.
 
-The bot's code is in [`scripts/`](scripts/) and [`.github/workflows/skills-da-semana.yml`](.github/workflows/skills-da-semana.yml).
+The bot's code is in [`scripts/`](scripts/) and [`.github/workflows/weekly-skills.yml`](.github/workflows/weekly-skills.yml).
 
 ## Disclaimer
 

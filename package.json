@@ -4,10 +4,10 @@
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
-    "descobrir": "node scripts/descobrir.mjs",
-    "publicar": "node scripts/publicar.mjs",
+    "discover": "node scripts/discover.mjs",
+    "release": "node scripts/publish.mjs",
     "test": "node --test scripts/*.test.mjs",
-    "local": "node scripts/descobrir.mjs && bash scripts/avaliar.sh && node scripts/publicar.mjs --local"
+    "local": "node scripts/discover.mjs && bash scripts/review.sh && node scripts/publish.mjs --local"
   },
   "devDependencies": {
     "ecc-agentshield": "1.6.0"

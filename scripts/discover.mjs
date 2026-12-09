@@ -1,6 +1,6 @@
 // Busca skills novas, filtra por métricas, faz varredura estática e gera dossiês.
 // Nunca instala nem executa código dos repositórios encontrados.
-// Uso: node scripts/descobrir.mjs [--sem-varredura]
+// Uso: node scripts/discover.mjs [--sem-varredura]
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -88,7 +88,7 @@ const known = new Set([
 
 const historico = existsSync(OUT + '/historico.json')
   ? JSON.parse(readFileSync(OUT + '/historico.json', 'utf8')) : {};
-// O publicar grava pelo nome atual do GitHub; a fonte pode trazer o nome antigo
+// O publish.mjs grava pelo nome atual do GitHub; a fonte pode trazer o nome antigo
 const pularPorHistorico = repo => {
   const h = historico[repo] ?? historico[meta.get(repo)?.nameWithOwner?.toLowerCase()];
   if (!h) return null;
@@ -252,7 +252,7 @@ candidatos = candidatos.slice(0, MAX_CANDIDATES);
 // ---------- 5. Varredura e dossiês ----------
 const bloqueados = [];
 if (!SEM_VARREDURA) {
-  const { varrer } = await import('./varredura.mjs');
+  const { varrer } = await import('./scan.mjs');
   const base = join(process.env.RUNNER_TEMP || tmpdir(), 'skillshub-clones');
   rmSync(base, { recursive: true, force: true });
   mkdirSync(base, { recursive: true });

@@ -19,7 +19,7 @@ claude -p "$prompt" \
   --model sonnet \
   --tools Read,Skill \
   --permission-mode dontAsk \
-  --settings .github/bot/permissoes.json \
+  --settings .github/bot/permissions.json \
   --setting-sources project \
   --strict-mcp-config \
   --json-schema "$(cat .github/bot/schema.json)" \

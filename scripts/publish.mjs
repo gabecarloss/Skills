@@ -1,6 +1,6 @@
 // Confere a avaliação do Claude, insere os cards aprovados no README, escreve o pr-body
 // e atualiza o histórico. Não usa IA nem segredos.
-// Uso: node scripts/publicar.mjs [--local]   (--local grava .bot/README.md e não mexe no README)
+// Uso: node scripts/publish.mjs [--local]   (--local grava .bot/README.md e não mexe no README)
 import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
 import { categorias, secao, arquivoDossie, textoSimples, SELOS, ORDEM_SELO, SELO_RE, LINHA_SELO, validarCard } from './readme.mjs';
 
@@ -15,7 +15,7 @@ const hoje = new Date().toISOString().slice(0, 10);
 
 const ler = (p, padrao) => (existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : padrao);
 const cand = ler(`${OUT}/candidates.json`, null);
-if (!cand) { console.error('Rode antes o scripts/descobrir.mjs'); process.exit(1); }
+if (!cand) { console.error('Rode antes o scripts/discover.mjs'); process.exit(1); }
 const res = ler(`${OUT}/resultado.json`, null);
 const historico = ler(`${OUT}/historico.json`, {});
 const norm = s => s.replace(/\s+/g, ' ').trim();
